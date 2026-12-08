@@ -1,0 +1,12 @@
+  [dentro]    OK [alto]
+  [principal] OK [alto]
+--- 1. restriccion diferida ---
+  riesgo  = alto
+  calidad = regular
+  [OK] riesgo = alto (bajo descartado: fuente corta)
+  [OK] calidad != buena (revisada)
+--- 2. variable vacia ---
+  imposible = null
+  [OK] imposible quedo vacia
+  [OK] otra no existe: ausente, no null
+ok

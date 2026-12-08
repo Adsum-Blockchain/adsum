@@ -1,0 +1,21 @@
+#español
+funcion principal(): Vacio {
+    sea fuente: Texto = "contexto compartido"
+    neuronal evaluar(fuente) {
+        variable color {
+            dominio: ["rojo", "azul"]
+            restriccion: color != "rojo" si modo == "estricto"
+        }
+        variable talla {
+            dominio: ["pequeña", "grande"]
+            restriccion: talla != "pequeña" si modo == "estricto"
+        }
+        variable modo {
+            dominio: ["flexible", "estricto"]
+            restriccion: modo == "estricto"
+        }
+    }
+    sea juicio = resolver(color, talla, modo)
+    escribir(json_a_texto(juicio))
+    escribir("\n")
+}

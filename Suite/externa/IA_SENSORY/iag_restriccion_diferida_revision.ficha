@@ -1,0 +1,3 @@
+{
+  "descripcion": "La variable declarada primero se vuelve a juzgar cuando la variable posterior fija el contexto."
+}

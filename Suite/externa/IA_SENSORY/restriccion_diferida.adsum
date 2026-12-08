@@ -1,0 +1,103 @@
+#español
+
+funcion principal(): Vacio {
+    peligroso {
+        // --- 1. Restricción diferida y revisión ---
+        sea j1: ValorJSON = pensar_con_revision("test")
+        escribir("  [principal] ")
+        sondear(j1, "riesgo")        
+        sea riesgo: Texto = valor(j1, "riesgo")
+        sea calidad: Texto = valor(j1, "calidad")
+        escribir("--- 1. restriccion diferida ---\n  riesgo  = ")
+        escribir(riesgo)
+        escribir("\n  calidad = ")
+        escribir(calidad)
+        escribir("\n")
+        si riesgo == "alto" {
+            escribir("  [OK] riesgo = alto (bajo descartado: fuente corta)\n")
+        } sino {
+            escribir("  [FALLO] riesgo debia ser alto\n")
+        }
+        si calidad == "buena" {
+            escribir("  [FALLO] calidad no puede ser buena si riesgo es alto\n")
+        } sino {
+            escribir("  [OK] calidad != buena (revisada)\n")
+        }
+
+        // --- 2. Variable vacía ---
+        sea j2: ValorJSON = pensar_imposible("test")
+        sea imposible: Texto = valor(j2, "imposible")
+        escribir("--- 2. variable vacia ---\n  imposible = ")
+        escribir(imposible)
+        escribir("\n")
+        si imposible == "null" {
+            escribir("  [OK] imposible quedo vacia\n")
+        } sino {
+            escribir("  [FALLO] imposible debia quedar vacia\n")
+        }
+        si valor(j2, "otra") == "(ausente)" {
+            escribir("  [OK] otra no existe: ausente, no null\n")
+        } sino {
+            escribir("  [FALLO] otra debia estar ausente\n")
+        }        
+        escribir("ok\n")
+    }
+    salir(0)
+}
+
+// El valor de una variable del juicio: "null" si quedó vacía,
+// "(ausente)" si el juicio no la tiene.
+funcion valor(juicio: ValorJSON, nombre: Texto): Texto {
+    sea v: ValorJSON = json_buscar_clave(juicio, nombre)
+    si json_existe(v) {
+        si json_es_nulo(v) {
+            retornar "null"
+        }
+        retornar json_extraer_texto(v)
+    }
+    retornar "(ausente)"
+}
+
+// Busca y escribe sin devolver nada: el texto no sale de esta función.
+funcion sondear(juicio: ValorJSON, nombre: Texto): Vacio {
+    sea v: ValorJSON = json_buscar_clave(juicio, nombre)
+    si json_es_nulo(v) {
+        escribir("NULO\n")
+    } sino {
+        escribir("OK [")
+        escribir(json_extraer_texto(v))
+        escribir("]\n")
+    }
+}
+
+// calidad se declara antes que riesgo y lo nombra: es diferida.
+// riesgo solo puede ser "alto" con una fuente corta, así que si la
+// primera pasada elige "buena", la revisión debe cambiarla.
+funcion pensar_con_revision(fuente: Texto): ValorJSON {
+    neuronal evaluar(fuente) {
+        variable calidad {
+            dominio:     ["buena", "regular", "deficiente"]
+            restriccion: calidad != "buena" si riesgo == "alto"
+        }
+        variable riesgo {
+            dominio:     ["alto", "bajo"]
+            restriccion: riesgo != "bajo" si longitud(fuente) < 10
+        }
+    }
+    sea j: ValorJSON = resolver(calidad, riesgo)
+    escribir("  [dentro]    ")
+    sondear(j, "riesgo")
+    retornar j
+}
+
+// imposible solo puede ser "a" y su restricción excluye "a": ningún
+// candidato la cumple y queda vacía.
+funcion pensar_imposible(fuente: Texto): ValorJSON {
+    neuronal evaluar(fuente) {
+        variable imposible {
+            dominio:     ["a"]
+            restriccion: imposible != "a"
+        }
+    }
+    retornar resolver(imposible)
+}

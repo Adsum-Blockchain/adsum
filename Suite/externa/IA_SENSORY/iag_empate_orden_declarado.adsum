@@ -1,0 +1,13 @@
+#español
+funcion principal(): Vacio {
+    sea fuente: Texto = "sin memoria inicial"
+    neuronal evaluar(fuente) {
+        variable opcion {
+            dominio: ["tercero", "primero", "segundo"]
+            restriccion: opcion != "imposible"
+        }
+    }
+    sea juicio = resolver(opcion)
+    escribir(json_a_texto(juicio))
+    escribir("\n")
+}

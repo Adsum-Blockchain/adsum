@@ -1,0 +1,13 @@
+#español
+funcion principal(): Vacio {
+    sea fuente: Texto = "umbral numérico"
+    neuronal evaluar(fuente) {
+        variable umbral {
+            dominio: [1, 2, 3, 4, 5]
+            restriccion: umbral >= 4
+        }
+    }
+    sea juicio = resolver(umbral)
+    escribir(json_a_texto(juicio))
+    escribir("\n")
+}

@@ -1,0 +1,3 @@
+{
+  "descripcion": "Dos variables anteriores dependen de una tercera declarada después; ambas se revisan con el mismo contexto."
+}

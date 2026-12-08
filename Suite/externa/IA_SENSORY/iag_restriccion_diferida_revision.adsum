@@ -1,0 +1,17 @@
+#español
+funcion principal(): Vacio {
+    sea fuente: Texto = "entrada de prueba"
+    neuronal evaluar(fuente) {
+        variable calidad {
+            dominio: ["buena", "regular", "deficiente"]
+            restriccion: calidad != "buena" si riesgo == "alto"
+        }
+        variable riesgo {
+            dominio: ["bajo", "medio", "alto"]
+            restriccion: riesgo == "alto"
+        }
+    }
+    sea juicio = resolver(calidad, riesgo)
+    escribir(json_a_texto(juicio))
+    escribir("\n")
+}

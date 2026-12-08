@@ -1,0 +1,13 @@
+#español
+funcion principal(): Vacio {
+    sea fuente: Texto = "magnitudes científicas"
+    neuronal evaluar(fuente) {
+        variable cantidad {
+            dominio: [1E20, 2E20, 3E20]
+            restriccion: cantidad >= 2E20
+        }
+    }
+    sea juicio = resolver(cantidad)
+    escribir(json_a_texto(juicio))
+    escribir("\n")
+}

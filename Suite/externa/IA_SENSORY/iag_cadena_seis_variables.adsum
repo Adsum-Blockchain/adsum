@@ -1,0 +1,33 @@
+#español
+funcion principal(): Vacio {
+    sea fuente: Texto = "cadena de decisiones"
+    neuronal evaluar(fuente) {
+        variable a {
+            dominio: ["a0", "a1"]
+            restriccion: a != "a0" si b == "b1"
+        }
+        variable b {
+            dominio: ["b0", "b1"]
+            restriccion: b != "b0" si c == "c1"
+        }
+        variable c {
+            dominio: ["c0", "c1"]
+            restriccion: c == "c1"
+        }
+        variable d {
+            dominio: [1, 2]
+            restriccion: d == 2
+        }
+        variable e {
+            dominio: ["e0", "e1"]
+            restriccion: e == "e1"
+        }
+        variable f {
+            dominio: [10, 20]
+            restriccion: f >= 20
+        }
+    }
+    sea juicio = resolver(a, b, c, d, e, f)
+    escribir(json_a_texto(juicio))
+    escribir("\n")
+}

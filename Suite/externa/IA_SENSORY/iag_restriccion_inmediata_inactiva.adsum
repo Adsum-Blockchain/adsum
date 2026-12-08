@@ -1,0 +1,13 @@
+#español
+funcion principal(): Vacio {
+    sea fuente: Texto = "este texto supera diez caracteres"
+    neuronal evaluar(fuente) {
+        variable riesgo {
+            dominio: ["bajo", "medio", "alto"]
+            restriccion: riesgo != "bajo" si longitud(fuente) < 10
+        }
+    }
+    sea juicio = resolver(riesgo)
+    escribir(json_a_texto(juicio))
+    escribir("\n")
+}

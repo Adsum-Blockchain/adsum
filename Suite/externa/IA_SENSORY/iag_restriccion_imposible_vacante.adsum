@@ -1,0 +1,13 @@
+#español
+funcion principal(): Vacio {
+    sea fuente: Texto = "sin candidato válido"
+    neuronal evaluar(fuente) {
+        variable opcion {
+            dominio: ["unica"]
+            restriccion: opcion != "unica"
+        }
+    }
+    sea juicio = resolver(opcion)
+    escribir(json_a_texto(juicio))
+    escribir("\n")
+}
