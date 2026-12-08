@@ -1,0 +1,356 @@
+English
+
+END USER LICENSE AGREEMENT (EULA) – ADSUM 2.3.0
+Copyright (c) 2026 Andrés Riascos. All rights reserved.
+
+1. LICENSE OF USE: The Author grants the User a free, non-exclusive and non-transferable license to use the Adsum compiler solely in its executable binary form.
+
+2. OWNERSHIP OF RESULTING SOFTWARE: The User is the absolute owner of any software, source code or binary generated through the use of Adsum. The User has the right to distribute, sell or license their own creations under any legal terms, without obligation to pay royalties to the Author of Adsum.
+
+3. REVERSE ENGINEERING RESTRICTIONS: The User is expressly prohibited from:
+   a) Decompiling, disassembling or reverse engineering the Adsum compiler or any of its binary components.
+   b) Attempting to obtain, reconstruct or derive the compiler's source code from its executable or binary files.
+   c) Modifying, altering, interfering with or transforming the internal operation of the compiler by manipulating its executable or binary files.
+   d) Removing, modifying or circumventing any protection, identification or integrity mechanisms incorporated into the compiler.
+   These restrictions shall apply to the extent permitted by applicable law and without prejudice to any legally non-waivable exceptions.
+
+4. REDISTRIBUTION OF THE COMPILER: Free redistribution of the Adsum compiler is permitted, including its executable binary independently, without any obligation to include other files from the original package. Modifying or altering the executable binary or any original Adsum files is expressly prohibited. The terms of this license are available within the compiler through the `adsum2 --EULA` option.
+
+5. LIMITATION OF LIABILITY: The software is provided "AS-IS". The Author does not guarantee that the cryptographic or networking functions are free of errors. In no event shall the Author be liable for direct or indirect damages arising from the use of this compiler.
+
+
+---
+
+
+Chinese (Simplified)
+
+最终用户许可协议 (EULA) – ADSUM 2.3.0
+Copyright (c) 2026 Andrés Riascos。保留所有权利。
+
+1. 使用许可：作者授予用户一项免费、非独占且不可转让的许可，仅可在可执行二进制形式下使用 Adsum 编译器。
+
+2. 生成软件的所有权：用户对通过使用 Adsum 生成的任何软件、源代码或二进制文件拥有完全所有权。用户有权在任何合法条款下分发、销售或许可其自身创作，无需向 Adsum 作者支付任何版税。
+
+3. 反向工程限制：用户明确不得：
+   a) 对 Adsum 编译器或其任何二进制组件进行反编译、反汇编或逆向工程。
+   b) 试图从编译器的可执行文件或二进制文件中获取、重建或推导其源代码。
+   c) 通过操纵编译器的可执行文件或二进制文件，修改、改变、干预或转换编译器的内部运行。
+   d) 删除、修改或规避编译器中包含的任何保护、识别或完整性机制。
+   这些限制应在适用法律允许的范围内适用，且不影响法律规定的不可放弃的例外。
+
+4. 编译器的再分发：允许免费再分发 Adsum 编译器，包括单独分发其可执行二进制文件，无需包含原始软件包中的其他文件。明确禁止修改或更改可执行二进制文件或任何 Adsum 原始文件。本许可协议的条款可通过编译器内的 `adsum2 --EULA` 选项查阅。
+
+5. 责任限制：本软件按“原样”(AS-IS) 提供。作者不保证加密或网络功能不存在错误。在任何情况下，作者均不对因使用本编译器而产生的直接或间接损害承担责任。
+
+
+---
+
+
+Hindi
+
+अंतिम उपयोगकर्ता लाइसेंस समझौता (EULA) – ADSUM 2.3.0
+Copyright (c) 2026 Andrés Riascos। सर्वाधिकार सुरक्षित।
+
+1. उपयोग लाइसेंस: लेखक उपयोगकर्ता को Adsum कंपाइलर का उपयोग केवल उसके निष्पादन योग्य बाइनरी रूप में करने के लिए एक निःशुल्क, गैर-विशिष्ट और गैर-हस्तांतरणीय लाइसेंस प्रदान करता है।
+
+2. उत्पन्न सॉफ़्टवेयर का स्वामित्व: उपयोगकर्ता Adsum के उपयोग से उत्पन्न किसी भी सॉफ़्टवेयर, स्रोत कोड या बाइनरी का पूर्ण स्वामी होगा। उपयोगकर्ता को अपनी रचनाओं को किसी भी कानूनी शर्तों के तहत वितरित, बेचने या लाइसेंस देने का अधिकार है, और Adsum के लेखक को किसी रॉयल्टी का भुगतान करने की आवश्यकता नहीं होगी।
+
+3. रिवर्स इंजीनियरिंग पर प्रतिबंध: उपयोगकर्ता के लिए निम्नलिखित कार्य स्पष्ट रूप से निषिद्ध हैं:
+   a) Adsum कंपाइलर या उसके किसी भी बाइनरी घटक को डी-कंपाइल, डिसअसेंबल या रिवर्स इंजीनियर करना।
+   b) कंपाइलर की निष्पादन योग्य या बाइनरी फ़ाइलों से उसके स्रोत कोड को प्राप्त करने, पुनर्निर्मित करने या व्युत्पन्न करने का प्रयास करना।
+   c) कंपाइलर की निष्पादन योग्य या बाइनरी फ़ाइलों में हेरफेर करके उसके आंतरिक संचालन को संशोधित, परिवर्तित, बाधित या रूपांतरित करना।
+   d) कंपाइलर में शामिल किसी भी सुरक्षा, पहचान या अखंडता तंत्र को हटाना, संशोधित करना या दरकिनार करना।
+   ये प्रतिबंध लागू कानून द्वारा अनुमत सीमा तक लागू होंगे और कानून द्वारा अनिवार्य रूप से संरक्षित अपवादों को प्रभावित नहीं करेंगे।
+
+4. कंपाइलर का पुनर्वितरण: Adsum कंपाइलर का निःशुल्क पुनर्वितरण अनुमत है, जिसमें उसके निष्पादन योग्य बाइनरी को स्वतंत्र रूप से वितरित करना भी शामिल है। मूल पैकेज की अन्य फ़ाइलों को शामिल करना आवश्यक नहीं है। निष्पादन योग्य बाइनरी या Adsum की किसी भी मूल फ़ाइल में संशोधन या बदलाव करना निषिद्ध है। इस लाइसेंस की शर्तें कंपाइलर में `adsum2 --EULA` विकल्प के माध्यम से उपलब्ध हैं।
+
+5. दायित्व की सीमा: सॉफ़्टवेयर "जैसा है" (AS-IS) आधार पर प्रदान किया जाता है। लेखक यह गारंटी नहीं देता कि क्रिप्टोग्राफिक या नेटवर्क कार्य त्रुटिरहित हैं। किसी भी स्थिति में लेखक इस कंपाइलर के उपयोग से उत्पन्न प्रत्यक्ष या अप्रत्यक्ष क्षति के लिए उत्तरदायी नहीं होगा।
+
+
+---
+
+
+Arabic
+
+اتفاقية ترخيص المستخدم النهائي (EULA) – ADSUM 2.3.0
+Copyright (c) 2026 Andrés Riascos. جميع الحقوق محفوظة.
+
+1. ترخيص الاستخدام: يمنح المؤلف المستخدم ترخيصًا مجانيًا وغير حصري وغير قابل للتحويل لاستخدام مترجم Adsum فقط بصيغته الثنائية التنفيذية.
+
+2. ملكية البرمجيات الناتجة: يكون المستخدم المالك المطلق لأي برنامج أو كود مصدري أو ملف ثنائي يتم إنشاؤه باستخدام Adsum. ويحق للمستخدم توزيع أو بيع أو ترخيص إبداعاته الخاصة بموجب أي شروط قانونية دون التزام بدفع أي إتاوات لمؤلف Adsum.
+
+3. قيود الهندسة العكسية: يُحظر على المستخدم صراحةً ما يلي:
+   a) فك ترجمة مترجم Adsum أو أي من مكوناته الثنائية، أو تفكيكه، أو إجراء هندسة عكسية عليه.
+   b) محاولة الحصول على الكود المصدري للمترجم أو إعادة بنائه أو اشتقاقه من ملفاته التنفيذية أو الثنائية.
+   c) تعديل التشغيل الداخلي للمترجم أو تغييره أو التدخل فيه أو تحويله من خلال التلاعب بملفاته التنفيذية أو الثنائية.
+   d) إزالة أو تعديل أو تجاوز أي آليات حماية أو تعريف أو سلامة مدمجة في المترجم.
+تُطبق هذه القيود بالقدر الذي يسمح به القانون المعمول به، دون المساس بأي استثناءات لا يجوز التنازل عنها قانونًا.
+
+4. إعادة توزيع المترجم: يُسمح بإعادة توزيع مترجم Adsum مجانًا، بما في ذلك توزيع ملفه التنفيذي الثنائي بشكل مستقل، دون أي التزام بتضمين الملفات الأخرى من الحزمة الأصلية. يُحظر صراحةً تعديل الملف التنفيذي الثنائي أو أي من ملفات Adsum الأصلية أو تغييرها. تتوفر شروط هذه الرخصة داخل المترجم من خلال الخيار `adsum2 --EULA`.
+
+5. تحديد المسؤولية: يتم توفير البرنامج "كما هو" (AS-IS). لا يضمن المؤلف أن وظائف التشفير أو الشبكة خالية من الأخطاء. ولا يتحمل المؤلف في أي حال من الأحوال المسؤولية عن أي أضرار مباشرة أو غير مباشرة ناتجة عن استخدام هذا المترجم.
+
+
+---
+
+
+Español
+
+ACUERDO DE LICENCIA DE USUARIO FINAL (EULA) - ADSUM 2.3.0
+Copyright (c) 2026 Andrés Riascos. Todos los derechos reservados.
+
+1. LICENCIA DE USO: El Autor otorga al Usuario una licencia gratuita, no exclusiva y no transferible para utilizar el compilador Adsum únicamente en su formato binario ejecutable.
+
+2. PROPIEDAD DEL SOFTWARE RESULTANTE: El Usuario es el dueño absoluto de cualquier software, código fuente o binario generado mediante el uso de Adsum. El Usuario tiene derecho a distribuir, vender o licenciar sus propias creaciones bajo cualquier término legal, sin obligación de pagar regalías al Autor de Adsum.
+
+3. RESTRICCIONES DE INGENIERÍA INVERSA: Queda expresamente prohibido al Usuario:
+   a) Descompilar, desensamblar o realizar ingeniería inversa sobre el compilador Adsum o cualquiera de sus componentes binarios.
+   b) Intentar obtener, reconstruir o derivar el código fuente del compilador a partir de sus archivos ejecutables o binarios.
+   c) Modificar, alterar, intervenir o transformar el funcionamiento interno del compilador mediante la manipulación de sus archivos ejecutables o binarios.
+   d) Eliminar, modificar o eludir los mecanismos de protección, identificación o integridad incorporados en el compilador.
+   Estas restricciones se aplicarán en la medida permitida por la legislación vigente y sin perjuicio de las excepciones que sean legalmente irrenunciables.
+
+4. REDISTRIBUCIÓN DEL COMPILADOR: Se permite la redistribución gratuita del compilador Adsum, incluido su ejecutable binario de forma independiente, sin obligación de incluir otros archivos del paquete original. Queda expresamente prohibido modificar o alterar el ejecutable binario o cualquiera de los archivos originales de Adsum. Los términos de esta licencia estarán disponibles dentro del compilador mediante la opción `adsum2 --EULA`.
+
+5. LIMITACIÓN DE RESPONSABILIDAD: El software se proporciona "tal cual" (AS-IS). 
+   El Autor no garantiza que las funciones criptográficas o de red estén libres de errores. En ningún caso el Autor será responsable de daños directos o indirectos derivados del uso de este compilador.
+
+
+---
+
+
+Bengali
+
+চূড়ান্ত ব্যবহারকারী লাইসেন্স চুক্তি (EULA) – ADSUM 2.3.0
+Copyright (c) 2026 Andrés Riascos। সর্বস্বত্ব সংরক্ষিত।
+
+1. ব্যবহার লাইসেন্স: লেখক ব্যবহারকারীকে Adsum কম্পাইলার শুধুমাত্র তার নির্বাহযোগ্য বাইনারি রূপে ব্যবহারের জন্য একটি বিনামূল্যের, অ-একচেটিয়া এবং অ-হস্তান্তরযোগ্য লাইসেন্স প্রদান করেন।
+
+2. উৎপন্ন সফটওয়্যারের মালিকানা: Adsum ব্যবহারের মাধ্যমে উৎপন্ন যেকোনো সফটওয়্যার, সোর্স কোড বা বাইনারির সম্পূর্ণ মালিক ব্যবহারকারী। ব্যবহারকারী তার নিজস্ব সৃষ্টিগুলি যে কোনো আইনি শর্তে বিতরণ, বিক্রয় বা লাইসেন্স দিতে পারবেন এবং Adsum-এর লেখককে কোনো রয়্যালটি প্রদান করতে হবে না।
+
+3. রিভার্স ইঞ্জিনিয়ারিং সীমাবদ্ধতা: ব্যবহারকারীর জন্য নিম্নলিখিত কাজগুলি স্পষ্টভাবে নিষিদ্ধ:
+   a) Adsum কম্পাইলার বা এর যেকোনো বাইনারি উপাদান ডিকম্পাইল, ডিসঅ্যাসেম্বল বা রিভার্স ইঞ্জিনিয়ার করা।
+   b) কম্পাইলারের এক্সিকিউটেবল বা বাইনারি ফাইল থেকে এর সোর্স কোড সংগ্রহ, পুনর্গঠন বা উদ্ভাবনের চেষ্টা করা।
+   c) কম্পাইলারের এক্সিকিউটেবল বা বাইনারি ফাইল পরিবর্তন করে এর অভ্যন্তরীণ কার্যক্রম পরিবর্তন, বিকৃত, বাধাগ্রস্ত বা রূপান্তর করা।
+   d) কম্পাইলারে অন্তর্ভুক্ত কোনো সুরক্ষা, শনাক্তকরণ বা অখণ্ডতা ব্যবস্থা অপসারণ, পরিবর্তন বা এড়িয়ে যাওয়া।
+   এই বিধিনিষেধগুলি প্রযোজ্য আইনে অনুমোদিত সীমার মধ্যে কার্যকর হবে এবং আইনগতভাবে অমোচনীয় ব্যতিক্রমগুলিকে প্রভাবিত করবে না।
+
+4. কম্পাইলারের পুনর্বিতরণ: Adsum কম্পাইলার বিনামূল্যে পুনর্বিতরণ করা যাবে, যার মধ্যে এর নির্বাহযোগ্য বাইনারি ফাইলটি স্বাধীনভাবে বিতরণ করাও অন্তর্ভুক্ত; মূল প্যাকেজের অন্যান্য ফাইল অন্তর্ভুক্ত করার কোনো বাধ্যবাধকতা নেই। নির্বাহযোগ্য বাইনারি ফাইল বা Adsum-এর যেকোনো মূল ফাইল পরিবর্তন বা বিকৃত করা নিষিদ্ধ। এই লাইসেন্সের শর্তাবলি কম্পাইলারের মধ্যে `adsum2 --EULA` বিকল্পের মাধ্যমে পাওয়া যাবে।
+
+5. দায়বদ্ধতার সীমাবদ্ধতা: সফটওয়্যারটি "যেমন আছে" (AS-IS) ভিত্তিতে সরবরাহ করা হয়। লেখক গ্যারান্টি দেন না যে ক্রিপ্টোগ্রাফিক বা নেটওয়ার্ক ফাংশন ত্রুটিমুক্ত। কোনো অবস্থাতেই এই কম্পাইলারের ব্যবহারের ফলে সৃষ্ট প্রত্যক্ষ বা পরোক্ষ ক্ষতির জন্য লেখক দায়ী থাকবেন না।
+
+
+---
+
+
+Portuguese
+
+ACORDO DE LICENÇA DE USUÁRIO FINAL (EULA) – ADSUM 2.3.0
+Copyright (c) 2026 Andrés Riascos. Todos os direitos reservados.
+
+1. LICENÇA DE USO: O Autor concede ao Usuário uma licença gratuita, não exclusiva e intransferível para utilizar o compilador Adsum exclusivamente em seu formato binário executável.
+
+2. PROPRIEDADE DO SOFTWARE RESULTANTE: O Usuário é o proprietário absoluto de qualquer software, código-fonte ou binário gerado por meio do uso do Adsum. O Usuário tem o direito de distribuir, vender ou licenciar suas próprias criações sob qualquer termo legal, sem obrigação de pagar royalties ao Autor do Adsum.
+
+3. RESTRIÇÕES DE ENGENHARIA REVERSA: É expressamente proibido ao Usuário:
+   a) Descompilar, desmontar ou realizar engenharia reversa do compilador Adsum ou de qualquer um de seus componentes binários.
+   b) Tentar obter, reconstruir ou derivar o código-fonte do compilador a partir de seus arquivos executáveis ou binários.
+   c) Modificar, alterar, interferir ou transformar o funcionamento interno do compilador por meio da manipulação de seus arquivos executáveis ou binários.
+   d) Remover, modificar ou contornar quaisquer mecanismos de proteção, identificação ou integridade incorporados ao compilador.
+   Estas restrições serão aplicadas na medida permitida pela legislação aplicável, sem prejuízo das exceções legalmente irrenunciáveis.
+
+4. REDISTRIBUIÇÃO DO COMPILADOR: É permitida a redistribuição gratuita do compilador Adsum, inclusive de seu executável binário de forma independente, sem obrigação de incluir outros arquivos do pacote original. É proibido modificar ou alterar o executável binário ou qualquer arquivo original do Adsum. Os termos desta licença estarão disponíveis dentro do compilador por meio da opção `adsum2 --EULA`.
+
+5. LIMITAÇÃO DE RESPONSABILIDADE: O software é fornecido "no estado em que se encontra" (AS-IS). O Autor não garante que as funções criptográficas ou de rede estejam livres de erros. Em nenhuma circunstância o Autor será responsável por danos diretos ou indiretos decorrentes do uso deste compilador.
+
+
+---
+
+
+Russian
+
+ЛИЦЕНЗИОННОЕ СОГЛАШЕНИЕ С КОНЕЧНЫМ ПОЛЬЗОВАТЕЛЕМ (EULA) – ADSUM 2.3.0
+Copyright (c) 2026 Andrés Riascos. Все права защищены.
+
+1. ЛИЦЕНЗИЯ НА ИСПОЛЬЗОВАНИЕ: Автор предоставляет Пользователю бесплатную, неисключительную и непередаваемую лицензию на использование компилятора Adsum исключительно в его исполняемой бинарной форме.
+
+2. ПРАВО СОБСТВЕННОСТИ НА СОЗДАННОЕ ПО: Пользователь является полным владельцем любого программного обеспечения, исходного кода или бинарного файла, созданного с использованием Adsum. Пользователь вправе распространять, продавать или лицензировать свои собственные разработки на любых законных условиях без обязательства выплачивать Автору Adsum какие-либо роялти.
+
+3. ОГРАНИЧЕНИЯ НА ОБРАТНУЮ ИНЖЕНЕРИЮ: Пользователю прямо запрещается:
+   a) Декомпилировать, дизассемблировать или осуществлять обратную инженерию компилятора Adsum или любых его бинарных компонентов.
+   b) Пытаться получить, восстановить или вывести исходный код компилятора из его исполняемых или бинарных файлов.
+   c) Изменять, преобразовывать, нарушать или вмешиваться во внутреннюю работу компилятора путем манипуляций с его исполняемыми или бинарными файлами.
+   d) Удалять, изменять или обходить любые механизмы защиты, идентификации или целостности, встроенные в компилятор.
+   Эти ограничения применяются в пределах, разрешенных действующим законодательством, без ущерба для исключений, от которых невозможно отказаться в силу закона.
+
+4. РАСПРОСТРАНЕНИЕ КОМПИЛЯТОРА: Бесплатное распространение компилятора Adsum разрешено, включая отдельное распространение его исполняемого бинарного файла, без обязательства включать другие файлы из оригинального пакета. Запрещается изменять или модифицировать исполняемый бинарный файл либо любые оригинальные файлы Adsum. Условия данной лицензии доступны непосредственно в компиляторе с помощью параметра `adsum2 --EULA`.
+
+5. ОГРАНИЧЕНИЕ ОТВЕТСТВЕННОСТИ: Программное обеспечение предоставляется «как есть» (AS-IS). Автор не гарантирует отсутствие ошибок в криптографических или сетевых функциях. Ни при каких обстоятельствах Автор не несёт ответственности за прямой или косвенный ущерб, возникший в результате использования данного компилятора.
+
+
+---
+
+
+Japanese
+
+エンドユーザー使用許諾契約 (EULA) – ADSUM 2.3.0
+Copyright (c) 2026 Andrés Riascos. すべての権利を留保します。
+
+1. 使用許諾: 著者は、Adsum コンパイラを実行可能なバイナリ形式においてのみ使用するための、無償、非独占的かつ譲渡不能なライセンスをユーザーに付与します。
+
+2. 生成ソフトウェアの所有権: Adsum の使用によって生成されたあらゆるソフトウェア、ソースコードまたはバイナリの完全な所有者はユーザーです。ユーザーは、自身の成果物をいかなる法的条件の下でも配布、販売またはライセンスする権利を有し、Adsum の著者にロイヤリティを支払う義務はありません。
+
+3. リバースエンジニアリングの制限: ユーザーは以下の行為を明示的に禁止されます。
+   a) Adsum コンパイラまたはそのバイナリコンポーネントのいずれかを逆コンパイル、逆アセンブル、またはリバースエンジニアリングすること。
+   b) コンパイラの実行可能ファイルまたはバイナリファイルから、そのソースコードを取得、再構築、または導出しようとすること。
+   c) コンパイラの実行可能ファイルまたはバイナリファイルを操作して、内部動作を変更、改変、妨害、または変換すること。
+   d) コンパイラに組み込まれた保護、識別、または完全性を確保する仕組みを削除、変更、または回避すること。
+   これらの制限は、適用される法律で認められる範囲で適用され、法律上放棄できない例外を妨げるものではありません。
+
+4. コンパイラの再配布: Adsum コンパイラは無償で再配布することができ、実行可能なバイナリファイルを単独で配布することも許可されます。その際、元のパッケージに含まれる他のファイルを同梱する義務はありません。実行可能なバイナリファイルまたは Adsum のオリジナルファイルを変更または改変することは禁止されています。本ライセンスの条項は、コンパイラ内の `adsum2 --EULA` オプションから確認できます。
+
+5. 責任の制限: 本ソフトウェアは「現状のまま」(AS-IS) 提供されます。著者は暗号機能またはネットワーク機能に誤りがないことを保証しません。いかなる場合も、本コンパイラの使用に起因する直接的または間接的損害について著者は責任を負いません。
+
+
+---
+
+
+Indonesio
+
+PERJANJIAN LISENSI PENGGUNA AKHIR (EULA) – ADSUM 2.3.0
+Copyright (c) 2026 Andrés Riascos. Seluruh hak dilindungi.
+
+1. LISENSI PENGGUNAAN: Penulis memberikan kepada Pengguna lisensi gratis, non-eksklusif, dan tidak dapat dialihkan untuk menggunakan kompiler Adsum hanya dalam bentuk biner yang dapat dieksekusi.
+
+2. KEPEMILIKAN PERANGKAT LUNAK YANG DIHASILKAN: Pengguna adalah pemilik mutlak dari setiap perangkat lunak, kode sumber, atau biner yang dihasilkan melalui penggunaan Adsum. Pengguna berhak untuk mendistribusikan, menjual, atau melisensikan karyanya sendiri berdasarkan ketentuan hukum apa pun, tanpa kewajiban membayar royalti kepada Penulis Adsum.
+
+3. PEMBATASAN REKAYASA BALIK: Pengguna secara tegas dilarang untuk:
+   a) Mendekompilasi, membongkar, atau melakukan rekayasa balik terhadap kompiler Adsum atau komponen binernya.
+   b) Mencoba memperoleh, merekonstruksi, atau menurunkan kode sumber kompiler dari file eksekusi atau binernya.
+   c) Memodifikasi, mengubah, mengintervensi, atau mentransformasi operasi internal kompiler dengan memanipulasi file eksekusi atau binernya.
+   d) Menghapus, mengubah, atau menghindari mekanisme perlindungan, identifikasi, atau integritas yang tertanam dalam kompiler.
+   Pembatasan ini berlaku sejauh diizinkan oleh hukum yang berlaku dan tanpa mengesampingkan pengecualian yang secara hukum tidak dapat dikesampingkan.
+
+4. DISTRIBUSI ULANG KOMPILER: Distribusi ulang kompiler Adsum secara gratis diperbolehkan, termasuk distribusi file biner yang dapat dieksekusi secara terpisah, tanpa kewajiban menyertakan file lain dari paket asli. Dilarang memodifikasi atau mengubah file biner yang dapat dieksekusi maupun file asli Adsum lainnya. Ketentuan lisensi ini tersedia di dalam kompiler melalui opsi `adsum2 --EULA`.
+
+5. BATASAN TANGGUNG JAWAB: Perangkat lunak disediakan "sebagaimana adanya" (AS-IS). Penulis tidak menjamin bahwa fungsi kriptografi atau jaringan bebas dari kesalahan. Dalam keadaan apa pun Penulis tidak bertanggung jawab atas kerugian langsung maupun tidak langsung yang timbul dari penggunaan kompiler ini.
+
+
+---
+
+
+Francés
+
+ACCORD DE LICENCE UTILISATEUR FINAL (EULA) – ADSUM 2.3.0
+Copyright (c) 2026 Andrés Riascos. Tous droits réservés.
+
+1. LICENCE D’UTILISATION : L’Auteur accorde à l’Utilisateur une licence gratuite, non exclusive et non transférable pour utiliser le compilateur Adsum uniquement sous sa forme binaire exécutable.
+
+2. PROPRIÉTÉ DU LOGICIEL RÉSULTANT : L’Utilisateur est le propriétaire absolu de tout logiciel, code source ou binaire généré par l’utilisation d’Adsum. L’Utilisateur a le droit de distribuer, vendre ou concéder sous licence ses propres créations selon toute condition légale, sans obligation de verser des redevances à l’Auteur d’Adsum.
+
+3. RESTRICTIONS RELATIVES À L’INGÉNIERIE INVERSE : Il est expressément interdit à l’Utilisateur de :
+   a) Décompiler, désassembler ou effectuer une ingénierie inverse du compilateur Adsum ou de l’un quelconque de ses composants binaires.
+   b) Tenter d’obtenir, de reconstruire ou de déduire le code source du compilateur à partir de ses fichiers exécutables ou binaires.
+   c) Modifier, altérer, perturber ou transformer le fonctionnement interne du compilateur en manipulant ses fichiers exécutables ou binaires.
+   d) Supprimer, modifier ou contourner tout mécanisme de protection, d’identification ou d’intégrité intégré au compilateur.
+   Ces restrictions s’appliquent dans la mesure autorisée par la législation applicable, sans préjudice des exceptions auxquelles il ne peut être légalement renoncé.
+
+4. REDISTRIBUTION DU COMPILATEUR : La redistribution gratuite du compilateur Adsum est autorisée, y compris la distribution indépendante de son fichier binaire exécutable, sans obligation d’inclure les autres fichiers du paquet d’origine. Il est interdit de modifier ou d’altérer le fichier binaire exécutable ou tout fichier original d’Adsum. Les conditions de cette licence sont accessibles dans le compilateur au moyen de l’option `adsum2 --EULA`.
+
+5. LIMITATION DE RESPONSABILITÉ : Le logiciel est fourni « tel quel » (AS-IS). L’Auteur ne garantit pas que les fonctions cryptographiques ou réseau soient exemptes d’erreurs. En aucun cas l’Auteur ne pourra être tenu responsable des dommages directs ou indirects résultant de l’utilisation de ce compilateur.
+
+
+---
+
+
+Alemán
+
+ENDNUTZER-LIZENZVEREINBARUNG (EULA) – ADSUM 2.3.0
+Copyright (c) 2026 Andrés Riascos. Alle Rechte vorbehalten.
+
+1. NUTZUNGSLIZENZ: Der Autor gewährt dem Nutzer eine kostenlose, nicht-exklusive und nicht übertragbare Lizenz zur Nutzung des Adsum-Compilers ausschließlich in seiner ausführbaren Binärform.
+
+2. EIGENTUM AN DER ERSTELLTEN SOFTWARE: Der Nutzer ist der alleinige Eigentümer jeglicher Software, Quellcodes oder Binärdateien, die durch die Nutzung von Adsum erzeugt werden. Der Nutzer ist berechtigt, seine eigenen Werke unter beliebigen rechtlichen Bedingungen zu verbreiten, zu verkaufen oder zu lizenzieren, ohne dem Autor von Adsum Lizenzgebühren zahlen zu müssen.
+
+3. EINSCHRÄNKUNGEN DES REVERSE ENGINEERING: Dem Nutzer ist ausdrücklich untersagt:
+   a) Den Adsum-Compiler oder eine seiner Binärkomponenten zu dekompilieren, zu disassemblieren oder Reverse Engineering daran durchzuführen.
+   b) Zu versuchen, den Quellcode des Compilers aus seinen ausführbaren Dateien oder Binärdateien zu erhalten, wiederherzustellen oder abzuleiten.
+   c) Die interne Funktionsweise des Compilers durch Manipulation seiner ausführbaren Dateien oder Binärdateien zu verändern, zu beeinträchtigen oder umzugestalten.
+   d) Schutz-, Identifizierungs- oder Integritätsmechanismen, die in den Compiler integriert sind, zu entfernen, zu verändern oder zu umgehen.
+   Diese Einschränkungen gelten im gesetzlich zulässigen Umfang und lassen gesetzlich unabdingbare Ausnahmen unberührt.
+
+4. WEITERVERBREITUNG DES COMPILERS: Die kostenlose Weiterverbreitung des Adsum-Compilers ist gestattet, einschließlich der unabhängigen Weitergabe seiner ausführbaren Binärdatei, ohne dass andere Dateien des Originalpakets beigefügt werden müssen. Es ist untersagt, die ausführbare Binärdatei oder beliebige Originaldateien von Adsum zu verändern oder zu bearbeiten. Die Bedingungen dieser Lizenz sind innerhalb des Compilers über die Option `adsum2 --EULA` verfügbar.
+
+5. HAFTUNGSBESCHRÄNKUNG: Die Software wird „wie besehen“ (AS-IS) bereitgestellt. Der Autor übernimmt keine Gewähr dafür, dass die kryptografischen oder Netzwerkfunktionen fehlerfrei sind. In keinem Fall haftet der Autor für direkte oder indirekte Schäden, die aus der Nutzung dieses Compilers entstehen.
+
+
+---
+
+
+Turco
+
+SON KULLANICI LİSANS SÖZLEŞMESİ (EULA) – ADSUM 2.3.0
+Copyright (c) 2026 Andrés Riascos. Tüm hakları saklıdır.
+
+1. KULLANIM LİSANSI: Yazar, Kullanıcıya Adsum derleyicisini yalnızca çalıştırılabilir ikili biçiminde kullanması için ücretsiz, münhasır olmayan ve devredilemez bir lisans verir.
+
+2. ORTAYA ÇIKAN YAZILIMIN MÜLKİYETİ: Kullanıcı, Adsum kullanılarak oluşturulan her türlü yazılımın, kaynak kodun veya ikili dosyanın mutlak sahibidir. Kullanıcı, kendi oluşturduğu ürünleri herhangi bir yasal şart altında dağıtma, satma veya lisanslama hakkına sahiptir ve Adsum’un Yazarına herhangi bir telif ücreti ödeme yükümlülüğü yoktur.
+
+3. TERSİNE MÜHENDİSLİK KISITLAMALARI: Kullanıcının aşağıdakileri yapması açıkça yasaktır:
+   a) Adsum derleyicisini veya herhangi bir ikili bileşenini dekompile etmek, ayrıştırmak ya da tersine mühendislik yapmak.
+   b) Derleyicinin kaynak kodunu yürütülebilir veya ikili dosyalarından elde etmeye, yeniden oluşturmaya ya da türetmeye çalışmak.
+   c) Yürütülebilir veya ikili dosyalarını manipüle ederek derleyicinin iç işleyişini değiştirmek, bozmak, müdahale etmek veya dönüştürmek.
+   d) Derleyiciye dahil edilmiş herhangi bir koruma, tanımlama veya bütünlük mekanizmasını kaldırmak, değiştirmek ya da aşmak.
+   Bu kısıtlamalar, yürürlükteki yasaların izin verdiği ölçüde uygulanır ve yasalar uyarınca vazgeçilemeyen istisnalara halel getirmez.
+
+4. DERLEYİCİNİN YENİDEN DAĞITIMI: Adsum derleyicisinin ücretsiz olarak yeniden dağıtılmasına, yürütülebilir ikili dosyasının bağımsız olarak dağıtılması da dahil olmak üzere, izin verilir. Orijinal paketteki diğer dosyaların eklenmesi zorunlu değildir. Yürütülebilir ikili dosyanın veya Adsum'a ait herhangi bir orijinal dosyanın değiştirilmesi ya da üzerinde değişiklik yapılması yasaktır. Bu lisansın koşullarına derleyici içerisindeki `adsum2 --EULA` seçeneği aracılığıyla erişilebilir.
+
+5. SORUMLULUĞUN SINIRLANDIRILMASI: Yazılım "olduğu gibi" (AS-IS) sağlanır. Yazar, kriptografik veya ağ işlevlerinin hatasız olduğunu garanti etmez. Bu derleyicinin kullanımından doğan doğrudan veya dolaylı zararlardan hiçbir durumda Yazar sorumlu tutulamaz.
+
+
+---
+
+
+Coreano
+
+최종 사용자 라이선스 계약 (EULA) – ADSUM 2.3.0
+Copyright (c) 2026 Andrés Riascos. 모든 권리 보유.
+
+1. 사용 라이선스: 저자는 사용자에게 Adsum 컴파일러를 실행 가능한 바이너리 형식으로만 사용할 수 있는 무료, 비독점적이며 양도 불가능한 라이선스를 부여합니다.
+
+2. 생성된 소프트웨어의 소유권: 사용자는 Adsum 사용을 통해 생성된 모든 소프트웨어, 소스 코드 또는 바이너리에 대한 절대적인 소유자입니다. 사용자는 자신의 창작물을 어떠한 법적 조건 하에서도 배포, 판매 또는 라이선스할 권리가 있으며, Adsum 저자에게 로열티를 지불할 의무가 없습니다.
+
+3. 리버스 엔지니어링 제한: 사용자에게 다음 행위가 명시적으로 금지됩니다.
+   a) Adsum 컴파일러 또는 그 바이너리 구성 요소를 디컴파일, 디스어셈블하거나 리버스 엔지니어링하는 행위.
+   b) 컴파일러의 실행 파일 또는 바이너리 파일로부터 소스 코드를 얻거나, 재구성하거나, 도출하려고 시도하는 행위.
+   c) 실행 파일 또는 바이너리 파일을 조작하여 컴파일러의 내부 작동을 수정, 변경, 방해 또는 변형하는 행위.
+   d) 컴파일러에 포함된 보호, 식별 또는 무결성 메커니즘을 제거, 수정 또는 우회하는 행위.
+   이러한 제한은 관련 법률이 허용하는 범위에서 적용되며, 법률상 포기할 수 없는 예외를 침해하지 않습니다.
+
+4. 컴파일러 재배포: Adsum 컴파일러는 무료로 재배포할 수 있으며, 실행 가능한 바이너리 파일만 독립적으로 배포하는 것도 허용됩니다. 원본 패키지의 다른 파일을 포함할 의무는 없습니다. 실행 가능한 바이너리 파일 또는 Adsum의 원본 파일을 수정하거나 변경하는 행위는 금지됩니다. 본 라이선스의 조건은 컴파일러 내부의 `adsum2 --EULA` 옵션을 통해 확인할 수 있습니다.
+
+5. 책임의 제한: 본 소프트웨어는 "있는 그대로"(AS-IS) 제공됩니다. 저자는 암호화 또는 네트워크 기능에 오류가 없음을 보장하지 않습니다. 어떠한 경우에도 본 컴파일러의 사용으로 인해 발생하는 직접적 또는 간접적 손해에 대해 저자는 책임을 지지 않습니다.
+
+
+---
+
+
+Italiano
+
+ACCORDO DI LICENZA CON L’UTENTE FINALE (EULA) – ADSUM 2.3.0
+Copyright (c) 2026 Andrés Riascos. Tutti i diritti riservati.
+
+1. LICENZA D’USO: L’Autore concede all’Utente una licenza gratuita, non esclusiva e non trasferibile per utilizzare il compilatore Adsum esclusivamente nel suo formato binario eseguibile.
+
+2. PROPRIETÀ DEL SOFTWARE RISULTANTE: L’Utente è il proprietario assoluto di qualsiasi software, codice sorgente o binario generato mediante l’uso di Adsum. L’Utente ha il diritto di distribuire, vendere o concedere in licenza le proprie creazioni secondo qualsiasi termine legale, senza obbligo di pagare royalties all’Autore di Adsum.
+
+3. RESTRIZIONI DI INGEGNERIA INVERSA: All’Utente è espressamente vietato:
+   a) Decompilare, disassemblare o effettuare ingegneria inversa sul compilatore Adsum o su uno qualsiasi dei suoi componenti binari.
+   b) Tentare di ottenere, ricostruire o derivare il codice sorgente del compilatore dai suoi file eseguibili o binari.
+   c) Modificare, alterare, interferire con o trasformare il funzionamento interno del compilatore manipolando i suoi file eseguibili o binari.
+   d) Rimuovere, modificare o eludere qualsiasi meccanismo di protezione, identificazione o integrità incorporato nel compilatore.
+   Queste restrizioni si applicano nella misura consentita dalla legge applicabile e fatti salvi gli eventuali casi di eccezione legalmente inderogabili.
+
+4. RIDISTRIBUZIONE DEL COMPILATORE: È consentita la ridistribuzione gratuita del compilatore Adsum, inclusa la distribuzione indipendente del suo file binario eseguibile, senza alcun obbligo di includere gli altri file del pacchetto originale. È vietato modificare o alterare il file binario eseguibile o qualsiasi file originale di Adsum. I termini della presente licenza sono disponibili all'interno del compilatore tramite l'opzione `adsum2 --EULA`.
+
+5. LIMITAZIONE DI RESPONSABILITÀ: Il software è fornito "così com’è" (AS-IS). L’Autore non garantisce che le funzioni crittografiche o di rete siano prive di errori. In nessun caso l’Autore sarà responsabile per danni diretti o indiretti derivanti dall’uso di questo compilatore.
