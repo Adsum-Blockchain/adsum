@@ -1,0 +1,3 @@
+{
+  "descripcion": "Completa una transferencia de 512 bytes y, en el mismo proceso, inicia otra transferencia de 384 bytes con identificadores distintos. Comprueba que el segundo mensaje reemplaza el estado anterior sin mezclar fragmentos ni conservar longitud/contenido de la primera."
+}

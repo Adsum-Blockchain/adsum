@@ -1,0 +1,61 @@
+#español
+funcion principal(): Entero32 {
+    erfr_escribir_id_nodo(77)
+    erfr_escribir_medio(1)
+    erfr_escribir_contexto(1)
+    sea priv = hex_a_clave_privada("9d61b19deffd5a60ba844af492ec2cc44449c5697b326919703bac031cae7f60")
+    sea pub = derivar_clave_publica(priv)
+    sea u = udp_crear()
+    sea b = udp_enlazar(u, 39435)
+    udp_configurar_timeout(1000)
+    sea msg = "DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD"
+    sea n_d0a = erfr_firmar_fragmento(msg, longitud(msg), priv, 5, 1, 0)
+    si n_d0a <= 0 { escribir("SIGN_FAIL_d0a\n") retornar 10 }
+    sea s_d0a = udp_enviar(u, erfr_buffer_tx(), n_d0a, 16777343, 39435)
+    si s_d0a != n_d0a { escribir("SEND_FAIL_d0a\n") retornar 20 }
+    sea r_d0a = erfr_recibir(u)
+    si r_d0a != s_d0a { escribir("RECV_FAIL_d0a\n") retornar 30 }
+    peligroso { si erfr_verificar(erfr_buffer_rx(), r_d0a, pub) != 1 { escribir("VERIFY_FAIL_d0a\n") retornar 40 } }
+    sea left_d0a = erfr_guardar_fragmento(erfr_buffer_rx(), r_d0a)
+    si left_d0a != 3 { escribir("LEFT_FAIL_d0a\n") retornar 50 }
+    sea n_d0b = erfr_firmar_fragmento(msg, longitud(msg), priv, 5, 1, 0)
+    si n_d0b <= 0 { escribir("SIGN_FAIL_d0b\n") retornar 10 }
+    sea s_d0b = udp_enviar(u, erfr_buffer_tx(), n_d0b, 16777343, 39435)
+    si s_d0b != n_d0b { escribir("SEND_FAIL_d0b\n") retornar 20 }
+    sea r_d0b = erfr_recibir(u)
+    si r_d0b != s_d0b { escribir("RECV_FAIL_d0b\n") retornar 30 }
+    peligroso { si erfr_verificar(erfr_buffer_rx(), r_d0b, pub) != 1 { escribir("VERIFY_FAIL_d0b\n") retornar 40 } }
+    sea left_d0b = erfr_guardar_fragmento(erfr_buffer_rx(), r_d0b)
+    si left_d0b != 3 { escribir("LEFT_FAIL_d0b\n") retornar 50 }
+    sea n_d1 = erfr_firmar_fragmento(msg, longitud(msg), priv, 5, 1, 1)
+    si n_d1 <= 0 { escribir("SIGN_FAIL_d1\n") retornar 10 }
+    sea s_d1 = udp_enviar(u, erfr_buffer_tx(), n_d1, 16777343, 39435)
+    si s_d1 != n_d1 { escribir("SEND_FAIL_d1\n") retornar 20 }
+    sea r_d1 = erfr_recibir(u)
+    si r_d1 != s_d1 { escribir("RECV_FAIL_d1\n") retornar 30 }
+    peligroso { si erfr_verificar(erfr_buffer_rx(), r_d1, pub) != 1 { escribir("VERIFY_FAIL_d1\n") retornar 40 } }
+    sea left_d1 = erfr_guardar_fragmento(erfr_buffer_rx(), r_d1)
+    si left_d1 != 2 { escribir("LEFT_FAIL_d1\n") retornar 50 }
+    sea n_d2 = erfr_firmar_fragmento(msg, longitud(msg), priv, 5, 1, 2)
+    si n_d2 <= 0 { escribir("SIGN_FAIL_d2\n") retornar 10 }
+    sea s_d2 = udp_enviar(u, erfr_buffer_tx(), n_d2, 16777343, 39435)
+    si s_d2 != n_d2 { escribir("SEND_FAIL_d2\n") retornar 20 }
+    sea r_d2 = erfr_recibir(u)
+    si r_d2 != s_d2 { escribir("RECV_FAIL_d2\n") retornar 30 }
+    peligroso { si erfr_verificar(erfr_buffer_rx(), r_d2, pub) != 1 { escribir("VERIFY_FAIL_d2\n") retornar 40 } }
+    sea left_d2 = erfr_guardar_fragmento(erfr_buffer_rx(), r_d2)
+    si left_d2 != 1 { escribir("LEFT_FAIL_d2\n") retornar 50 }
+    sea n_d3 = erfr_firmar_fragmento(msg, longitud(msg), priv, 5, 1, 3)
+    si n_d3 <= 0 { escribir("SIGN_FAIL_d3\n") retornar 10 }
+    sea s_d3 = udp_enviar(u, erfr_buffer_tx(), n_d3, 16777343, 39435)
+    si s_d3 != n_d3 { escribir("SEND_FAIL_d3\n") retornar 20 }
+    sea r_d3 = erfr_recibir(u)
+    si r_d3 != s_d3 { escribir("RECV_FAIL_d3\n") retornar 30 }
+    peligroso { si erfr_verificar(erfr_buffer_rx(), r_d3, pub) != 1 { escribir("VERIFY_FAIL_d3\n") retornar 40 } }
+    sea left_d3 = erfr_guardar_fragmento(erfr_buffer_rx(), r_d3)
+    si left_d3 != 0 { escribir("LEFT_FAIL_d3\n") retornar 50 }
+    si erfr_mensaje_longitud() != 512 { escribir("LENGTH_FAIL\n") retornar 60 }
+    si erfr_mensaje() != msg { escribir("CONTENT_FAIL\n") retornar 61 }
+    escribir("ERFR_DUPLICADO=IDEMPOTENTE\n")
+    retornar 0
+}

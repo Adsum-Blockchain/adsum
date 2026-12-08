@@ -1,0 +1,3 @@
+{
+  "descripcion": "Recibe los cuatro fragmentos en el orden 2, 0, 3, 1. Comprueba que el contador de pendientes y la reconstrucción dependen del número de secuencia, no del orden de llegada."
+}

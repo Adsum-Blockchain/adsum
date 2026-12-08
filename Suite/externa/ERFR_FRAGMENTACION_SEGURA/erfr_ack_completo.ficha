@@ -1,0 +1,3 @@
+{
+  "descripcion": "Recibe los cuatro fragmentos y construye un ACK selectivo. Comprueba que el ACK confirma las cuatro secuencias y que la reconstrucción está completa."
+}

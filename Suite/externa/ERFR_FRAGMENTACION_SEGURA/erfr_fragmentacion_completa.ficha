@@ -1,0 +1,3 @@
+{
+  "descripcion": "Un mensaje de 512 bytes se divide en cuatro fragmentos ERFR firmados. Cada fragmento viaja por UDP loopback, se recibe, verifica con Ed25519 y almacena; se comprueba el número de fragmentos pendientes, la longitud y el contenido byte a byte."
+}

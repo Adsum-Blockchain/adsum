@@ -1,0 +1,33 @@
+#español
+funcion principal(): Entero32 {
+    erfr_escribir_id_nodo(77)
+    erfr_escribir_medio(1)
+    erfr_escribir_contexto(1)
+    sea priv = hex_a_clave_privada("9d61b19deffd5a60ba844af492ec2cc44449c5697b326919703bac031cae7f60")
+    sea pub = derivar_clave_publica(priv)
+    sea wrong_priv = hex_a_clave_privada("4ccd089b28ff96da9db6c346ec114e0f5b8a319f35aba624da8cf6ed4fb8a6fb")
+    sea wrong_pub = derivar_clave_publica(wrong_priv)
+    sea u = udp_crear()
+    sea b = udp_enlazar(u, 39433)
+    udp_configurar_timeout(1000)
+    sea msg = "FRAGMENTO_AUTENTICADO"
+    sea n = erfr_firmar_fragmento(msg, longitud(msg), priv, 6, 2, 0)
+    si n <= 1 { escribir("SIGN_FAIL\n") retornar 10 }
+    sea s = udp_enviar(u, erfr_buffer_tx(), n, 16777343, 39433)
+    si s != n { escribir("SEND_FAIL\n") retornar 11 }
+    sea r = erfr_recibir(u)
+    si r != s { escribir("RECV_FAIL\n") retornar 12 }
+    peligroso {
+        sea wrong = erfr_verificar(erfr_buffer_rx(), r, wrong_pub)
+        sea truncated = erfr_verificar(erfr_buffer_rx(), r - 1, pub)
+        sea valid = erfr_verificar(erfr_buffer_rx(), r, pub)
+        si wrong != 0 { escribir("WRONG_KEY_ACCEPTED\n") retornar 13 }
+        si truncated != 0 { escribir("TRUNCATED_ACCEPTED\n") retornar 14 }
+        si valid != 1 { escribir("VALID_REJECTED\n") retornar 15 }
+    }
+    sea left = erfr_guardar_fragmento(erfr_buffer_rx(), r)
+    si left != 0 { escribir("STORE_FAIL\n") retornar 16 }
+    si erfr_mensaje() != msg { escribir("CONTENT_FAIL\n") retornar 17 }
+    escribir("ERFR_AUTENTICIDAD=VERIFICADA\n")
+    retornar 0
+}

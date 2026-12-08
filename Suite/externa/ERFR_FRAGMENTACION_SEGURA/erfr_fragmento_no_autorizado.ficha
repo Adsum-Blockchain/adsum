@@ -1,0 +1,3 @@
+{
+  "descripcion": "Un fragmento firmado llega por UDP. La verificación lo rechaza con una clave pública distinta y con una longitud truncada; después acepta el paquete íntegro con la clave correcta y permite almacenarlo. No altera bytes dentro del búfer: comprueba autenticidad y rechazo por truncamiento."
+}

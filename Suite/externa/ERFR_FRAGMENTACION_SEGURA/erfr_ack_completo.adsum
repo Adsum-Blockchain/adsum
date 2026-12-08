@@ -1,0 +1,64 @@
+#español
+funcion principal(): Entero32 {
+    erfr_escribir_id_nodo(77)
+    erfr_escribir_medio(1)
+    erfr_escribir_contexto(1)
+    sea priv = hex_a_clave_privada("9d61b19deffd5a60ba844af492ec2cc44449c5697b326919703bac031cae7f60")
+    sea pub = derivar_clave_publica(priv)
+    sea u = udp_crear()
+    sea b = udp_enlazar(u, 39437)
+    udp_configurar_timeout(1000)
+    sea msg = "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC"
+    sea n_c0 = erfr_firmar_fragmento(msg, longitud(msg), priv, 5, 1, 0)
+    si n_c0 <= 0 { escribir("SIGN_FAIL_c0\n") retornar 10 }
+    sea s_c0 = udp_enviar(u, erfr_buffer_tx(), n_c0, 16777343, 39437)
+    si s_c0 != n_c0 { escribir("SEND_FAIL_c0\n") retornar 20 }
+    sea r_c0 = erfr_recibir(u)
+    si r_c0 != s_c0 { escribir("RECV_FAIL_c0\n") retornar 30 }
+    peligroso { si erfr_verificar(erfr_buffer_rx(), r_c0, pub) != 1 { escribir("VERIFY_FAIL_c0\n") retornar 40 } }
+    sea left_c0 = erfr_guardar_fragmento(erfr_buffer_rx(), r_c0)
+    si left_c0 != 3 { escribir("LEFT_FAIL_c0\n") retornar 50 }
+    sea n_c1 = erfr_firmar_fragmento(msg, longitud(msg), priv, 5, 1, 1)
+    si n_c1 <= 0 { escribir("SIGN_FAIL_c1\n") retornar 10 }
+    sea s_c1 = udp_enviar(u, erfr_buffer_tx(), n_c1, 16777343, 39437)
+    si s_c1 != n_c1 { escribir("SEND_FAIL_c1\n") retornar 20 }
+    sea r_c1 = erfr_recibir(u)
+    si r_c1 != s_c1 { escribir("RECV_FAIL_c1\n") retornar 30 }
+    peligroso { si erfr_verificar(erfr_buffer_rx(), r_c1, pub) != 1 { escribir("VERIFY_FAIL_c1\n") retornar 40 } }
+    sea left_c1 = erfr_guardar_fragmento(erfr_buffer_rx(), r_c1)
+    si left_c1 != 2 { escribir("LEFT_FAIL_c1\n") retornar 50 }
+    sea n_c2 = erfr_firmar_fragmento(msg, longitud(msg), priv, 5, 1, 2)
+    si n_c2 <= 0 { escribir("SIGN_FAIL_c2\n") retornar 10 }
+    sea s_c2 = udp_enviar(u, erfr_buffer_tx(), n_c2, 16777343, 39437)
+    si s_c2 != n_c2 { escribir("SEND_FAIL_c2\n") retornar 20 }
+    sea r_c2 = erfr_recibir(u)
+    si r_c2 != s_c2 { escribir("RECV_FAIL_c2\n") retornar 30 }
+    peligroso { si erfr_verificar(erfr_buffer_rx(), r_c2, pub) != 1 { escribir("VERIFY_FAIL_c2\n") retornar 40 } }
+    sea left_c2 = erfr_guardar_fragmento(erfr_buffer_rx(), r_c2)
+    si left_c2 != 1 { escribir("LEFT_FAIL_c2\n") retornar 50 }
+    sea n_c3 = erfr_firmar_fragmento(msg, longitud(msg), priv, 5, 1, 3)
+    si n_c3 <= 0 { escribir("SIGN_FAIL_c3\n") retornar 10 }
+    sea s_c3 = udp_enviar(u, erfr_buffer_tx(), n_c3, 16777343, 39437)
+    si s_c3 != n_c3 { escribir("SEND_FAIL_c3\n") retornar 20 }
+    sea r_c3 = erfr_recibir(u)
+    si r_c3 != s_c3 { escribir("RECV_FAIL_c3\n") retornar 30 }
+    peligroso { si erfr_verificar(erfr_buffer_rx(), r_c3, pub) != 1 { escribir("VERIFY_FAIL_c3\n") retornar 40 } }
+    sea left_c3 = erfr_guardar_fragmento(erfr_buffer_rx(), r_c3)
+    si left_c3 != 0 { escribir("LEFT_FAIL_c3\n") retornar 50 }
+    sea sack_n = erfr_construir_ack_selectivo()
+    si sack_n <= 0 { escribir("SACK_FAIL\n") retornar 60 }
+    sea ack_sent = udp_enviar(u, erfr_buffer_tx(), sack_n, 16777343, 39437)
+    si ack_sent != sack_n { escribir("ACK_SEND_FAIL\n") retornar 61 }
+    sea ack_recv = erfr_recibir(u)
+    si ack_recv != sack_n { escribir("ACK_RECV_FAIL\n") retornar 62 }
+    peligroso {
+        si erfr_ack_confirma(erfr_buffer_rx(), ack_recv, 5, 1, 0) != 1 { escribir("ACK_0_FAIL\n") retornar 63 }
+        si erfr_ack_confirma(erfr_buffer_rx(), ack_recv, 5, 1, 1) != 1 { escribir("ACK_1_FAIL\n") retornar 64 }
+        si erfr_ack_confirma(erfr_buffer_rx(), ack_recv, 5, 1, 2) != 1 { escribir("ACK_2_FAIL\n") retornar 65 }
+        si erfr_ack_confirma(erfr_buffer_rx(), ack_recv, 5, 1, 3) != 1 { escribir("ACK_3_FAIL\n") retornar 66 }
+    }
+    si erfr_mensaje_longitud() != 512 { escribir("LENGTH_FAIL\n") retornar 67 }
+    si erfr_mensaje() != msg { escribir("CONTENT_FAIL\n") retornar 68 }
+    escribir("ERFR_ACK_COMPLETO=VERIFICADO\n")
+    retornar 0
+}

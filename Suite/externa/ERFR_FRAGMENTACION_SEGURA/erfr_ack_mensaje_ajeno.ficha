@@ -1,0 +1,3 @@
+{
+  "descripcion": "Construye un ACK para una transferencia y consulta su validez con los identificadores de esa transferencia y con dos combinaciones ajenas. El ACK solo debe confirmar la secuencia para la pareja correcta."
+}

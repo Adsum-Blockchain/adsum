@@ -1,0 +1,3 @@
+{
+  "descripcion": "Envía y almacena dos veces el mismo fragmento firmado (secuencia 0). La segunda recepción no debe reducir nuevamente los pendientes ni corromper la reconstrucción final."
+}
