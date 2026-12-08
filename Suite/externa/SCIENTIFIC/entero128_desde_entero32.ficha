@@ -1,0 +1,3 @@
+{
+    "descripcion": "entero128_desde_entero64: ocho Entero32, con sus extremos, pasan a Entero128 y se opera exacto con ellos"
+}

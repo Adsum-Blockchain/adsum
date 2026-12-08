@@ -1,0 +1,41 @@
+#español
+
+/*
+    entero128_desde_entero32(n): convierte un Entero32 en un Entero128 con
+    el mismo valor. (En español el nombre dice "entero32", pero recibe un
+    Entero32; en ingles es int128_from_int32.)
+
+    Ocho valores, con los dos extremos de Entero32. De cada uno:
+      - el numero convertido;
+      - su valor absoluto y su signo, leidos del contenedor (tiene que ser
+        un VALOR, operador 8);
+      - su doble y su cuadrado, calculados ya en Entero128. El doble y el
+        cuadrado de los extremos no caben en un Entero32.
+
+    Al final: el convertido es igual al mismo numero escrito como
+    Entero128, y 7 entre 2 es la fraccion exacta 7/2.
+*/
+
+funcion fila(x: Entero128): Vacio {
+    sea mutable signo: Texto = "-"
+    si entero128_signo_a(x) == 1 { signo = "+" }
+    si entero128_operador(x) != 8 { signo = "no es un VALOR" }
+    escribir(entero128_texto(x) + " | valor " + texto(entero128_a(x)) + " signo " + signo)
+    escribir(" | doble " + entero128_texto(x + x) + " | cuadrado " + entero128_texto(x * x) + "\n")
+}
+
+funcion principal(): Vacio {
+    fila(entero128_desde_entero32(0))
+    fila(entero128_desde_entero32(1))
+    fila(entero128_desde_entero32(0 - 1))
+    fila(entero128_desde_entero32(7))
+    fila(entero128_desde_entero32(0 - 7))
+    fila(entero128_desde_entero32(1000000))
+    fila(entero128_desde_entero32(2147483647))
+    fila(entero128_desde_entero32(0 - 2147483647 - 1))
+
+    sea siete: Entero128 = 7
+    si entero128_desde_entero32(7) == siete { escribir("convertido igual al escrito: si\n") } sino { escribir("convertido igual al escrito: no\n") }
+    escribir("7 entre 2: " + entero128_texto(entero128_desde_entero32(7) / entero128_desde_entero32(2)) + "\n")
+    salir(0)
+}

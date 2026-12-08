@@ -1,0 +1,12 @@
+#español
+funcion principal(): Vacio {
+    sea mutable k: Entero32 = 1
+    sea mutable combinacion: Entero128 = 1
+    mientras k <= 30 {
+        combinacion = combinacion * (61 - k) / k
+        k = k + 1
+    }
+    escribir("C60_30=")
+    escribir(entero128_texto(combinacion))
+    escribir("\n")
+}

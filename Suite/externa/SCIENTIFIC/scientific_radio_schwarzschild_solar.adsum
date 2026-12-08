@@ -1,0 +1,15 @@
+#español
+funcion principal(): Vacio {
+    sea g: Entero128 = 6.67430E-11
+    sea masa: Entero128 = 1.989E30
+    sea c: Entero128 = 299792458
+    sea radio_s: Entero128 = 2 * g * masa / (c^2)
+    escribir("SCHWARZSCHILD_SOL=")
+    escribir(entero128_texto(radio_s))
+    escribir("\n")
+    si radio_s * c^2 == 2 * g * masa {
+        escribir("IDENTIDAD=OK\n")
+    } sino {
+        escribir("IDENTIDAD=FAIL\n")
+    }
+}

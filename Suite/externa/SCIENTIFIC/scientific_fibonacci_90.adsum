@@ -1,0 +1,16 @@
+#español
+funcion principal(): Vacio {
+    sea mutable k: Entero32 = 1
+    sea mutable a: Entero128 = 0
+    sea mutable b: Entero128 = 1
+    sea mutable temporal: Entero128 = 0
+    mientras k <= 90 {
+        temporal = a + b
+        a = b
+        b = temporal
+        k = k + 1
+    }
+    escribir("FIBONACCI_90=")
+    escribir(entero128_texto(a))
+    escribir("\n")
+}

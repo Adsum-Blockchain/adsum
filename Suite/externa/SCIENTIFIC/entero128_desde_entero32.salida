@@ -1,0 +1,10 @@
+0 | valor 0 signo + | doble 0 | cuadrado 0
+1 | valor 1 signo + | doble 2 | cuadrado 1
+-1 | valor 1 signo - | doble -2 | cuadrado 1
+7 | valor 7 signo + | doble 14 | cuadrado 49
+-7 | valor 7 signo - | doble -14 | cuadrado 49
+1000000 | valor 1000000 signo + | doble 2000000 | cuadrado 1000000000000
+2147483647 | valor 2147483647 signo + | doble 4294967294 | cuadrado 4611686014132420609
+-2147483648 | valor 2147483648 signo - | doble -4294967296 | cuadrado 4611686018427387904
+convertido igual al escrito: si
+7 entre 2: 7/2

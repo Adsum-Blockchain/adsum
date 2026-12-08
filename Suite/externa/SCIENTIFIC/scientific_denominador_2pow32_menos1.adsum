@@ -1,0 +1,8 @@
+#español
+funcion principal(): Vacio {
+    sea denominador: Entero128 = 2^32 - 1
+    sea fraccion: Entero128 = 1 / denominador
+    escribir("FRACCION=")
+    escribir(entero128_texto(fraccion))
+    escribir("\n")
+}

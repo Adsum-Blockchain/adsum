@@ -1,0 +1,11 @@
+#español
+funcion principal(): Vacio {
+    sea n: Entero128 = 10^18
+    sea a: Entero128 = (n - 1) / n
+    sea b: Entero128 = (n - 2) / (n - 1)
+    si a > b && a != b {
+        escribir("FRACCIONES_CASI_IDENTICAS=ORDEN_EXACTO\n")
+    } sino {
+        escribir("FRACCIONES_CASI_IDENTICAS=FALLO\n")
+    }
+}

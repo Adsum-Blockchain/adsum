@@ -1,0 +1,4 @@
+{
+  "descripcion": "Calcula E=mc² para la masa solar usando explícitamente c≈3×10⁸ m/s; el resultado es exacto para esa aproximación declarada.",
+  "avisos": 1
+}

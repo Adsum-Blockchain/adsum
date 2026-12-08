@@ -1,0 +1,4 @@
+{
+  "descripcion": "Calcula el radio de Schwarzschild de la masa solar y verifica exactamente rₛc²=2GM.",
+  "avisos": 1
+}

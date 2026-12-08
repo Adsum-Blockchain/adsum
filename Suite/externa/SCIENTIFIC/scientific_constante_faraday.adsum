@@ -1,0 +1,9 @@
+#español
+funcion principal(): Vacio {
+    sea avogadro: Entero128 = 6.02214076E23
+    sea carga: Entero128 = 1.602176634E-19
+    sea faraday: Entero128 = avogadro * carga
+    escribir("FARADAY=")
+    escribir(entero128_texto(faraday))
+    escribir("\n")
+}

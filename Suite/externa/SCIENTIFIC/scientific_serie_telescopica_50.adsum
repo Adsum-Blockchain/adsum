@@ -1,0 +1,18 @@
+#español
+funcion principal(): Vacio {
+    sea mutable k: Entero32 = 1
+    sea mutable termino: Entero128 = 1
+    sea mutable suma: Entero128 = 0
+    mientras k <= 50 {
+        termino = 1 / (k * (k + 1))
+        suma = suma + termino
+        k = k + 1
+    }
+    si suma == (50 / 51) {
+        escribir("SERIE_TELESCOPICA=OK\n")
+    } sino {
+        escribir("SERIE_TELESCOPICA=FAIL\n")
+        escribir(entero128_texto(suma))
+        escribir("\n")
+    }
+}

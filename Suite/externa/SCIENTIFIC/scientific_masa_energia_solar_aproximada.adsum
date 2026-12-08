@@ -1,0 +1,9 @@
+#español
+funcion principal(): Vacio {
+    sea masa_sol: Entero128 = 1.989E30
+    sea c_aproximada: Entero128 = 3E8
+    sea energia: Entero128 = masa_sol * c_aproximada^2
+    escribir("ENERGIA_SOL_C_APROX=")
+    escribir(entero128_texto(energia))
+    escribir("\n")
+}

@@ -1,0 +1,409 @@
+=== Division Adsum — Fase 0: politica unica ===
+
+--- 1. exacta: 8 / 4 ---
+  8/4  : = 2   [OK]
+
+--- 2. no exacta: 7 / 2 ---
+  7/2   = 7/2   [OK]
+
+--- 3. singularidad: 7 / 0 -> +infinito ---
+  (debe aparecer UN mensaje de alerta)
+  7/0   = +∞   [OK]
+  [OK] el programa CONTINUO
+
+--- 4. bucle 3x de 7/0: debe ser SILENCIOSO ---
+  (si no aparecio ningun mensaje nuevo: D4 OK)
+
+--- 5. singularidad: -7 / 0 -> -infinito ---
+  (debe aparecer un SEGUNDO mensaje, distinto)
+  -7/0  = -∞   [OK]
+
+--- 6. singularidad: 0 / 0 -> NaN ---
+  (debe aparecer un TERCER mensaje, distinto)
+  0/0   = El cálculo entró en una indeterminación: '0 / 0' no tiene un valor único porque depende del camino del límite, así que se resolvió como NaN que conserva la constancia de lo ocurrido.   [OK]
+  [OK] el programa CONTINUO tras 0/0
+
+--- 7. estres: liberacion de arena por bucle ---
+  pico inicial:   80 bytes
+  tras 1 vuelta:  96 bytes
+  tras 20.000:    96 bytes
+  [OK] el bucle asigna: la medicion no es vacia
+  [OK] 20.000 vueltas cuestan lo mismo que 1 — ESPACIO CONSTANTE
+
+--- 8. sigue vivo ---
+  20/4  = 5   [OK]
+  9 % 4 = 1   [OK]
+
+--- 9. ley de signos ---
+  -7/2  = -7/2   [OK]
+  -8/-4 = 2   [OK]
+  7/-2  = -7/2   [OK]
+  0/-4  = 0   [OK]
+
+--- 10. normalizacion por MCD ---
+  6/4   = 3/2   [OK]
+  3/2   = 3/2   [OK]
+  100/30 = 10/3   [OK]
+  -10/4 = -5/2   [OK]
+  84/36 = 7/3   [OK]
+
+--- 11. multiplicacion (Fase 3a) ---
+  10/3*3     = 10   [OK]
+  3*(10/3)   = 10   [OK]
+  7/2*3/5    = 21/10   [OK]
+  7/2*2/7    = 1   [OK]
+  6/4*2/3    = 1   [OK]
+  10/3*(-3)  = -10   [OK]
+  -7/2*-2/3  = 7/3   [OK]
+  0*(7/2)    = 0   [OK]
+
+--- 12. promocion a forma mixta (antes no-representable) ---
+  (NO debe aparecer alerta aqui: ya no es singularidad)
+  65537/2 * 65539/3 = 715871573+5/6   [OK]
+  10/3*3 de nuevo   = 10   [OK]
+
+--- 13. division de contenedores (Fase 3b) ---
+  (7/2)/(3/5)   = 35/6   [OK]
+  (10/3)/(5/3)  = 2   [OK]
+  (10/3)/5      = 2/3   [OK]
+  7/(7/2)       = 2   [OK]
+  (-10/3)/(5/3) = -2   [OK]
+  (7/2)/0       = +∞   [OK]
+  (SIN alerta nueva: +inf ya aviso)
+  0cont/0cont   = El cálculo entró en una indeterminación: '0 / 0' no tiene un valor único porque depende del camino del límite, así que se resolvió como NaN que conserva la constancia de lo ocurrido.   [OK]
+  (SIN alerta nueva: NaN ya aviso)
+  0/(7/2)       = 0   [OK]
+
+--- 14. propagacion de NaN ---
+  (aqui se crea el NaN: CUARTA alerta no-representable)
+  NaN fuente    = El resultado exacto de la operación es una fracción irreducible cuyos campos no caben en el contenedor (operandos de 32 bits), así que se resolvió como NaN que conserva la constancia de lo ocurrido.   [OK]
+  NaN(2) * 2    = El resultado exacto de la operación es una fracción irreducible cuyos campos no caben en el contenedor (operandos de 32 bits), así que se resolvió como NaN que conserva la constancia de lo ocurrido.   [OK]
+  NaN(2)/(3/5)  = El resultado exacto de la operación es una fracción irreducible cuyos campos no caben en el contenedor (operandos de 32 bits), así que se resolvió como NaN que conserva la constancia de lo ocurrido.   [OK]
+  (SIN alerta nueva)
+
+--- 15. suma (Fase 3c) ---
+  1/2+1/3     = 5/6   [OK]
+  1/6+1/3     = 1/2   [OK]
+  7/2+1/2     = 4   [OK]
+  10/3+2      = 16/3   [OK]
+  -1/2+1/2    = 0   [OK]
+  -2/3+1/3    = -1/3   [OK]
+  1/65537+1/65539 = 131076/4295229443   [OK]
+
+--- 16. resta (Fase 3c) ---
+  7/2-3/2     = 2   [OK]
+  1/2-1/3     = 1/6   [OK]
+  1/3-1/2     = -1/6   [OK]
+  5-7/2       = 3/2   [OK]
+  7/2-7/2     = 0   [OK]
+  NaN(2)+1    = El resultado exacto de la operación es una fracción irreducible cuyos campos no caben en el contenedor (operandos de 32 bits), así que se resolvió como NaN que conserva la constancia de lo ocurrido.   [OK]
+
+--- 17. vista resultado (periodico) ---
+  7/2   (exacto)  = 3.5   [OK]
+  1/3   (periodo) = 0.3P   [OK]
+  17/3  (periodo) = 5.6P   [OK]
+  1/7   (periodo) = 0.142857P   [OK]
+  17/8  (exacto)  = 2.125   [OK]
+  22/7  (periodo) = 3.142857P   [OK]
+  20/4  (entero)  = 5   [OK]
+
+--- 18. forma mixta y decimal de entrada (Fase 1) ---
+  (65537/2 * 65539/3 ya NO es no-representable: promociona)
+  65537/2*65539/3 = 715871573+5/6   [OK]
+  vista resultado = 715871573.83P   [OK]
+  [OK] el programa CONTINUO sin caer en no-representable
+
+  decimal de entrada -> fraccion exacta (sin float):
+  0.1 + 0.2   = 3/10   [OK]
+  vista result  = 0.3   [OK]
+  2.125       = 17/8   [OK]
+  2.0 + 3.0   = 5   [OK]
+
+--- 19. VALOR_ANCHO: entero > 32 bits ---
+  5*10^9        = 5000000000   [OK]
+  vista result  = 5000000000   [OK]
+  -(5*10^9)     = -5000000000   [OK]
+  1e6           = 1000000   [OK]
+
+--- 20. FRACCION_ANCHA: denominador > 32 bits ---
+  1/5e9         = 1/5000000000   [OK]
+  3/15000000003 = 1/5000000001   [OK]
+  -1/5e9        = -1/5000000000   [OK]
+  1/10^20       = 10^-20   [OK]
+
+--- 21. igualdad de contenedores por campos (bug 4.1) ---
+  1/2 vs 2/4 (mismo valor)   [OK]
+  1/2 vs 1/3 (distintos)     [OK]
+  4/2 vs 8/4 (rama VALOR)    [OK]
+
+--- 21b. lectura de MATIZ (entero128_matiz) ---
+  matiz de fraccion (FRACCION no usa matiz)   [OK]
+--- 22. raiz entera: potencia perfecta -> VALOR ---
+  raiz(4)      = 2   [OK]
+
+  raiz(0)      = 0   [OK]
+
+  raiz(46340^2) = 46340   [OK]
+
+--- 22b. raiz entera: no es potencia perfecta -> RADICAL simbolico ---
+  raiz(2)      = √2   [OK]
+
+  raiz(2) campos  = √2   [OK]
+
+--- 22c. raiz de negativo: singularidad EVEN_ROOT_OF_NEGATIVE ---
+  (debe aparecer un QUINTO mensaje, distinto a los 4 de division)
+  raiz(-4)     = El cálculo entró en una singularidad: la raíz de índice par de un número negativo no tiene solución en este sistema numérico — existe en los números complejos, que Adsum todavía no soporta. El valor se resolvió como NaN que conserva la constancia de lo ocurrido.   [OK]
+  [OK] el programa CONTINUO tras raiz de negativo
+
+--- 22d. raiz de negativo otra vez: debe ser SILENCIOSO ---
+  raiz(-9)     = El cálculo entró en una singularidad: la raíz de índice par de un número negativo no tiene solución en este sistema numérico — existe en los números complejos, que Adsum todavía no soporta. El valor se resolvió como NaN que conserva la constancia de lo ocurrido.   [OK]
+  (SIN alerta nueva: D4)
+
+--- 22e. raiz de cualquier indice: raizx(indice, x) ---
+  raizx(3, 8)   = 2   [OK]
+  raizx(3, -8)  = -2   [OK]
+  raizx(3, 5)   = √[3]5   [OK]
+  raizx(3, -5)  = -√[3]5   [OK]
+  raizx(5, 32)  = 2   [OK]
+  raizx(4, -16) = El cálculo entró en una singularidad: la raíz de índice par de un número negativo no tiene solución en este sistema numérico — existe en los números complejos, que Adsum todavía no soporta. El valor se resolvió como NaN que conserva la constancia de lo ocurrido.   [OK]
+  (SIN alerta nueva: 22c ya aviso)
+  raizx(1, 7)   = 7   [OK]
+
+--- 23. llamada como operando (resolved_type) ---
+  raiz(4)+1    = 3   [OK]
+  raiz(9)*2    = 6   [OK]
+  raiz(4)+1/2  = 5/2   [OK]
+
+--- 23b. forma mixta como operando ---
+  (715871573+5/6)+1 = 715871574+5/6   [OK]
+
+--- 23c. radical como operando -> NaN honesto ---
+  raiz(2)+1    = La operación pidió aritmética sobre una forma que este sistema todavía no sabe operar. El valor exacto existe y la regla matemática está definida; lo que falta es su implementación. Se resolvió como NaN que conserva la constancia de lo ocurrido.   [OK]
+
+--- 24. infinito como operando y forma sin aritmetica ---
+  (SIN alertas nuevas: +inf ya aviso en 3, forma-sin-aritmetica en 23c)
+  (7/0)*2    = +∞   [OK]
+  1/(7/0)    = 0   [OK]
+  raiz(2)+1  = La operación pidió aritmética sobre una forma que este sistema todavía no sabe operar. El valor exacto existe y la regla matemática está definida; lo que falta es su implementación. Se resolvió como NaN que conserva la constancia de lo ocurrido.   [OK]
+
+--- 25. potencia que cabe: colapsa a forma plana ---
+  2^10       = 1024   [OK]
+  (-2)^3     = -8   [OK]
+  2^-3       = 1/8   [OK]
+  7^0        = 1   [OK]
+  0^0  (D2)  = 1   [OK]
+  10^19      = 10000000000000000000   [OK]
+  2^-40      = 1/1099511627776   [OK]
+
+--- 25b. potencia que no cabe: POTENCIA con base minima ---
+  2^100      = 2^100   [OK]
+  4^50       = 2^100   [OK]
+  (-2)^101   = -2^101   [OK]
+  10^20      = 10^20   [OK]
+  (-8)^-33   = -2^-99   [OK]
+  2147483647^2147483647  = 2147483647^2147483647   [OK]
+
+--- 25c. mismo valor, mismos campos ---
+  2^100 == 4^50   [OK]
+
+--- 25d. 0 a exponente negativo: +inf, SIN alerta nueva ---
+  0^-5       = +∞   [OK]
+
+--- 25e. coeficiente: POTENCIA_ESCALADA (seccion 29) ---
+  3*2^100    = 3·2^100   [OK]
+
+--- 25f. signo y potencia: -2^2 = -(2^2) ---
+  -2^2       = -4   [OK]
+  (-2)^2     = 4   [OK]
+  3*-2^2     = -12   [OK]
+  -2^100     = -2^100   [OK]
+
+--- 26. potencia por potencia ---
+  2^100*3^50       = 12^50   [OK]
+  2^100*2^28       = 2^128   [OK]
+  2^100*2^-100     = 1   [OK]
+  2^100*-1         = -2^100   [OK]
+  2^100*0          = 0   [OK]
+
+--- 26b. division ---
+  2^100/2^90       = 1024   [OK]
+  2^100/8          = 2^97   [OK]
+  1/2^100          = 2^-100   [OK]
+  2^100/0          = +∞   [OK]
+  (SIN alerta nueva: ya aviso 7/0)
+
+--- 26c. suma y resta ---
+  2^100+1          = 2^100+1   [OK]
+  2^100-5          = 2^100-5   [OK]
+  (2^100+7)-2^100  = 7   [OK]
+  2^100+2^100      = 2^101   [OK]
+  2^64-1           = 18446744073709551615   [OK]
+  -(2^100+3)       = -2^100-3   [OK]
+
+--- 26d. misma base suma con coeficiente; bases distintas, no ---
+  3^70+3^70        = 2·3^70   [OK]
+  ANTES: NaN forma no implementada
+  2^100+3^70        = La operación pidió aritmética sobre una forma que este sistema todavía no sabe operar. El valor exacto existe y la regla matemática está definida; lo que falta es su implementación. Se resolvió como NaN que conserva la constancia de lo ocurrido.   [OK]
+  (bases distintas: sigue siendo forma no implementada, SIN alerta nueva)
+
+--- 26e. base y exponente contenedor ---
+  (7/2)^3          = 343/8   [OK]
+  (2^100)^2        = 2^200   [OK]
+  2^3^2            = 512   [OK]
+  (2^40)^2         = 2^80   [OK]
+  (10^19)^2        = 10^38   [OK]
+  (2^100)^-1       = 2^-100   [OK]
+  (2^2147483647)^3 = El resultado exacto de la operación es una fracción irreducible cuyos campos no caben en el contenedor (operandos de 32 bits), así que se resolvió como NaN que conserva la constancia de lo ocurrido.   [OK]
+  2^(1/2)          = La operación pidió aritmética sobre una forma que este sistema todavía no sabe operar. El valor exacto existe y la regla matemática está definida; lo que falta es su implementación. Se resolvió como NaN que conserva la constancia de lo ocurrido.   [OK]
+  (SIN alerta nueva)
+
+--- 27. infinito en + - * / ---
+  inf+5            = +∞   [OK]
+  -inf-2^100       = -∞   [OK]
+  inf+inf          = +∞   [OK]
+  inf*(-inf)       = -∞   [OK]
+  -inf*-3          = +∞   [OK]
+  (7/2)/inf        = 0   [OK]
+  inf/2            = +∞   [OK]
+  -inf/0           = -∞   [OK]
+  (regla de a/0, SIN alerta nueva: -inf ya aviso en 5)
+  -(inf)           = -∞   [OK]
+
+--- 27b. indeterminaciones con infinito ---
+  (deben aparecer TRES mensajes nuevos: inf-inf, 0*inf, inf/inf)
+  inf-inf          = El cálculo entró en una indeterminación: '∞ − ∞' no tiene un valor único porque depende del camino del límite, así que se resolvió como NaN que conserva la constancia de lo ocurrido.   [OK]
+  inf*0            = El cálculo entró en una indeterminación: '0 · ∞' no tiene un valor único porque depende del camino del límite, así que se resolvió como NaN que conserva la constancia de lo ocurrido.   [OK]
+  inf/(-inf)       = El cálculo entró en una indeterminación: '∞ / ∞' no tiene un valor único porque depende del camino del límite, así que se resolvió como NaN que conserva la constancia de lo ocurrido.   [OK]
+  inf+(-inf)       = El cálculo entró en una indeterminación: '∞ − ∞' no tiene un valor único porque depende del camino del límite, así que se resolvió como NaN que conserva la constancia de lo ocurrido.   [OK]
+  (inf+(-inf): SIN alerta nueva)
+
+--- 27c. potencia con infinito ---
+  inf^0  (1A)      = 1   [OK]
+  (-inf)^3         = -∞   [OK]
+  (-inf)^2         = +∞   [OK]
+  inf^-2           = 0   [OK]
+  (-inf)^(2^100)   = +∞   [OK]
+  (-inf)^(2^100+1) = -∞   [OK]
+  2^inf            = +∞   [OK]
+  (1/2)^inf        = 0   [OK]
+  2^-inf           = 0   [OK]
+  (1/2)^-inf       = +∞   [OK]
+  0^-inf           = +∞   [OK]
+  (regla de a/0, SIN alerta nueva)
+  (deben aparecer DOS mensajes nuevos: 1^inf, (-1)^inf)
+  1^inf            = El cálculo entró en una indeterminación: '1 ^ ∞' no tiene un valor único porque depende del camino del límite, así que se resolvió como NaN que conserva la constancia de lo ocurrido.   [OK]
+  (-1)^inf         = El cálculo entró en una indeterminación: una base negativa elevada a un exponente infinito, como '(−1) ^ ∞', alterna de signo sin acercarse a ningún valor, así que se resolvió como NaN que conserva la constancia de lo ocurrido.   [OK]
+  (-2)^inf         = El cálculo entró en una indeterminación: una base negativa elevada a un exponente infinito, como '(−1) ^ ∞', alterna de signo sin acercarse a ningún valor, así que se resolvió como NaN que conserva la constancia de lo ocurrido.   [OK]
+  (-inf)^inf       = El cálculo entró en una indeterminación: una base negativa elevada a un exponente infinito, como '(−1) ^ ∞', alterna de signo sin acercarse a ningún valor, así que se resolvió como NaN que conserva la constancia de lo ocurrido.   [OK]
+  ((-2)^inf y (-inf)^inf: NaN (-1)^inf, oscila (3A), SIN alerta nueva)
+
+--- 28. comparacion por valor: numeros ---
+  2^100 vs 2^-100          [OK]
+  2^100 vs 3^64            [OK]
+  2^1054 vs 3^665          [OK]
+  2^1000 vs 10^301         [OK]
+  2^100+5 vs 2^100+7       [OK]
+  2^100+7 vs 2^100+7       [OK]
+  -2^101 vs -2^100         [OK]
+  2^100 vs inf             [OK]
+  -inf vs -2^100           [OK]
+  inf vs inf               [OK]
+  1/3 vs 1/2               [OK]
+  1/2 vs 2/4               [OK]
+  3 vs 3                   [OK]
+  2^-100 vs 1/(2^64-1)     [OK]
+  raiz(2) vs 7/5           [OK]
+  raiz(2) vs 3/2           [OK]
+  raizx(4,4) vs raiz(2)    [OK]
+  raizx(3,2) vs raiz(2)    [OK]
+  raizx(3,-2) vs 0         [OK]
+
+--- 28b. comparacion por valor: instantes y duraciones ---
+  2025-12-31 23:59:59 vs 2026-01-01   [OK]
+  2026-10-13 12:00 vs la misma        [OK]
+  1 dia vs 86399.999999999 s          [OK]
+
+--- 28c. comparacion sin valor de verdad ---
+  (debe aparecer UN mensaje nuevo: comparacion sin valor de verdad)
+  NaN vs el mismo NaN      [OK]
+  NaN vs 5                 [OK]
+  (la segunda SIN alerta nueva)
+
+--- 29. constantes cientificas ---
+  Avogadro          = 6.02214076·10^23   [OK]
+  masa del Sol      = 1.989·10^30   [OK]
+  Planck            = 6.62607015·10^-34   [OK]
+  -masa electron    = -9.1093837·10^-31   [OK]
+
+--- 29b. coeficiente fraccionario ---
+  (1/3)*10^30       = (1/3)·10^30   [OK]
+
+--- 29c. operaciones con coeficiente ---
+  Avogadro*2        = 1.204428152·10^24   [OK]
+  Avogadro^2        = 3.62661793332533776·10^47   [OK]
+  Avogadro^-1       = (25/150553519)·10^-17   [OK]
+  Planck*Avogadro   = 3.9903127128934314·10^-10   [OK]
+  2e25+3e23         = 2.03·10^25   [OK]
+  Avogadro/Avogadro = 1   [OK]
+  Avogadro-Avogadro = 0   [OK]
+  (3*2^100)/3       = 2^100   [OK]
+
+--- 29d. limites declarados (SIN alerta nueva) ---
+  3*2^100+1         = La operación pidió aritmética sobre una forma que este sistema todavía no sabe operar. El valor exacto existe y la regla matemática está definida; lo que falta es su implementación. Se resolvió como NaN que conserva la constancia de lo ocurrido.   [OK]
+  (coeficiente y resto a la vez: decision 4A, forma no implementada)
+  (5*10^19 ya no es limite: se promueve, seccion 30a)
+
+--- 30a. plano por plano -> base 10 ---
+  (debe aparecer UN aviso nuevo: entregado en base 10)
+  5*10^19           = 5·10^19   [OK]
+  10^19*10^19       = 10^38   [OK]
+  2^19*10^19        = 20^19   [OK]
+  602214076*10^15   = 6.02214076·10^23   [OK]
+  (SIN aviso nuevo despues del primero)
+
+--- 30b. plano por plano -> base 2 ---
+  (debe aparecer UN aviso nuevo: entregado en base 2)
+  2^40*2^40         = 2^80   [OK]
+  3*2^63            = 3·2^63   [OK]
+
+--- 30c. sin base que lo escriba (SIN alerta nueva) ---
+  3^30*3^30         = El resultado exacto de la operación es una fracción irreducible cuyos campos no caben en el contenedor (operandos de 32 bits), así que se resolvió como NaN que conserva la constancia de lo ocurrido.   [OK]
+  (3^60: ni base 10 ni base 2 -> no representable)
+
+--- 30d. literales decimales largos ---
+  9.1093837015      = 9+218767403/2000000000   [OK]
+  masa electron     = 9.1093837015·10^-31   [OK]
+  carga elemental   = 1.602176634·10^-19   [OK]
+  0.(23 ceros)16    = 1.6·10^-24   [OK]
+  pi con 28 cifras  = El resultado exacto de la operación es una fracción irreducible cuyos campos no caben en el contenedor (operandos de 32 bits), así que se resolvió como NaN que conserva la constancia de lo ocurrido.   [OK]
+  (28 cifras: ni plano ni potencia -> no representable, SIN alerta nueva)
+
+--- 30e. comparacion con coeficiente ---
+  Avogadro vs masa del Sol     [OK]
+  Avogadro vs promovido        [OK]
+  Planck vs 0                  [OK]
+  5*10^19 vs 10^19             [OK]
+  2^80 promovido vs 2^80       [OK]
+  3*2^63 vs 2^65               [OK]
+
+--- 30f. literal cientifico con E ---
+  (SIN aviso nuevo: el de base 10 ya salio en 30a)
+  6.02214076E23     = 6.02214076·10^23   [OK]
+  6.02214076E23 vs Avogadro     [OK]
+  1.602176634E-19   = 1.602176634·10^-19   [OK]
+  6E23              = 6·10^23   [OK]
+  2.5E+3            = 2500   [OK]
+  25E-1             = 5/2   [OK]
+  1E-30             = 10^-30   [OK]
+  -6.02E23          = -6.02·10^23   [OK]
+  -2.5              = -5/2   [OK]
+  1E9999999999      = El resultado exacto de la operación es una fracción irreducible cuyos campos no caben en el contenedor (operandos de 32 bits), así que se resolvió como NaN que conserva la constancia de lo ocurrido.   [OK]
+  (exponente fuera del molde: no representable, SIN alerta nueva)
+
+Total esperado en stderr: 14 mensajes (+inf, -inf, NaN, no-repr,
+  raiz-de-negativo, forma-sin-aritmetica, inf-inf, 0*inf,
+  inf/inf, 1^inf, (-1)^inf, comparacion-sin-valor-de-verdad,
+  aviso-base-10, aviso-base-2)
+  (secciones 19 y 20 no agregan alertas: 1/10^20 ya es
+   la potencia exacta 10^-20, no un NaN)
+Codigo de salida esperado: 0  (verificar con: echo $?)

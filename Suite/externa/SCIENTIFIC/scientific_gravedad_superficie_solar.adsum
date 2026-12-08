@@ -1,0 +1,15 @@
+#español
+funcion principal(): Vacio {
+    sea g: Entero128 = 6.67430E-11
+    sea masa: Entero128 = 1.989E30
+    sea radio: Entero128 = 6.957E8
+    sea aceleracion: Entero128 = g * masa / (radio^2)
+    escribir("G_SOL=")
+    escribir(entero128_texto(aceleracion))
+    escribir("\n")
+    si aceleracion * (radio^2) == g * masa {
+        escribir("IDENTIDAD=OK\n")
+    } sino {
+        escribir("IDENTIDAD=FAIL\n")
+    }
+}

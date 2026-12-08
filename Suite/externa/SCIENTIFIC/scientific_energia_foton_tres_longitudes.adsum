@@ -1,0 +1,18 @@
+#español
+funcion principal(): Vacio {
+    sea h: Entero128 = 6.62607015E-34
+    sea c: Entero128 = 299792458
+    sea l400: Entero128 = 400E-9
+    sea l500: Entero128 = 500E-9
+    sea l700: Entero128 = 700E-9
+    sea e400: Entero128 = h * c / l400
+    sea e500: Entero128 = h * c / l500
+    sea e700: Entero128 = h * c / l700
+    escribir("400nm=")
+    escribir(entero128_texto(e400))
+    escribir("\n500nm=")
+    escribir(entero128_texto(e500))
+    escribir("\n700nm=")
+    escribir(entero128_texto(e700))
+    escribir("\n")
+}

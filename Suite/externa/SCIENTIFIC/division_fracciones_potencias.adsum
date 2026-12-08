@@ -1,0 +1,1132 @@
+#español
+
+/*
+    Prueba de la Division Adsum — Fase 0 (politica unica de contenedor)
+    Autor: Andres Riascos
+
+    Reemplaza a prueba_int128.adsum (Fase A), escrito para la era
+    "Int128 = entero de 128 bits". Ese modelo murio: Int128 es ahora
+    el CONTENEDOR DE EXPRESIONES del modelo Riascos, y TODA division
+    produce un contenedor. Este test verifica la semantica nueva
+    leyendo los CAMPOS del contenedor con los accesores del manifiesto.
+
+    Valores del enum Operator (sci/int128_spec.py):
+        FRACCION           = 2
+        INFINITO_EXTENDIDO = 3
+        NAN                = 5
+        VALOR              = 8
+    Signo: 1 = positivo, 0 = negativo.
+
+    Tabla oraculo:
+
+      expresion | operador | A | B | signo_a
+      ----------+----------+---+---+--------
+        8 / 4   |    8     | 2 | 0 |   1     (exacta -> VALOR)
+        7 / 2   |    2     | 7 | 2 |   1     (no exacta -> FRACCION)
+        7 / 0   |    3     | 0 | 0 |   1     (+infinito, R-extendida)
+       -7 / 0   |    3     | 0 | 0 |   0     (-infinito)
+        0 / 0   |    5     | 1 | 0 |   1     (NaN, A = id sombra
+                                              DIV_ZERO_BY_ZERO = 1)
+
+    Comportamiento (decisiones D2 y D4 REVISADAS):
+      - El programa NUNCA muere: tras 0/0 la ejecucion continua.
+      - Alerta UNA SOLA VEZ POR TIPO: la primera 7/0 imprime el
+        mensaje de +infinito; las siguientes (incluido el bucle de 3)
+        son SILENCIOSAS. -7/0 y 0/0 imprimen la suya (tipos nuevos).
+        TOTAL ESPERADO EN STDERR: 5 mensajes distintos (+inf, -inf,
+        NaN de 0/0, no-representable, raiz par de negativo). Ver el
+        recuento del final del archivo, que es el vigente.
+
+    Limite de Fase 0 (documentado, no bug):
+      - Division normal con operandos NEGATIVOS: indefinida hasta la
+        Fase 1 (ley de signos, Sub-paso 2). El bloque esta escrito y
+        COMENTADO al final — descomentar al cerrar la Fase 1.
+      - El operador % sigue en la ruta vieja sin guardia (deuda
+        registrada): este test NO hace x % 0.
+
+    Codigo de salida esperado: 0
+*/
+
+funcion imprimir_contenedor(etiqueta: Texto, v: Entero128): Vacio {
+    escribir(etiqueta)
+    escribir(" = ")
+    escribir(entero128_texto(v))
+    escribir("\n")
+}
+
+funcion imprimir_resultado(etiqueta: Texto, v: Entero128): Vacio {
+    escribir(etiqueta)
+    escribir(" = ")
+    escribir(entero128_resultado(v))
+    escribir("\n")
+}
+
+// =================================================================
+// VERIFICADORES — el oraculo deja de ser el ojo del lector.
+// Antes, cada caso imprimia "esperado: ..." al lado del resultado y
+// la comparacion la hacia una persona. Con ~83 casos eso falla: la
+// linea del periodico (715871573.8333...P contra 715871573.83P)
+// llevaba varias corridas pasando por buena.
+// ESTADO DE LA MIGRACION: completa. 
+// =================================================================
+
+funcion verificar(etiqueta: Texto, v: Entero128,
+                  op_esp: Entero32, a_esp: Entero32,
+                  b_esp: Entero32, signo_esp: Entero32): Vacio {
+    escribir(etiqueta)
+    escribir(" = ")
+    escribir(entero128_texto(v))
+    si entero128_operador(v) == op_esp && entero128_a(v) == a_esp && entero128_b(v) == b_esp && entero128_signo_a(v) == signo_esp {
+        escribir("   [OK]\n")
+    } sino {
+        escribir("   [FALLO] esperado op=")
+        escribir(texto(op_esp))
+        escribir(" A=")
+        escribir(texto(a_esp))
+        escribir(" B=")
+        escribir(texto(b_esp))
+        escribir(" signo=")
+        escribir(texto(signo_esp))
+        escribir(" | obtenido op=")
+        escribir(texto(entero128_operador(v)))
+        escribir(" A=")
+        escribir(texto(entero128_a(v)))
+        escribir(" B=")
+        escribir(texto(entero128_b(v)))
+        escribir(" signo=")
+        escribir(texto(entero128_signo_a(v)))
+        escribir("\n")
+    }
+}
+
+// Forma mixta: unico caso que usa el campo C. El operador es
+// siempre 9 (FRACCION_MIXTA), por eso no se pasa como parametro —
+// asi el verificador se queda en 6 argumentos, que es el maximo
+// que la ABI pasa por registro.
+funcion verificar_mixta(etiqueta: Texto, v: Entero128,
+                        a_esp: Entero32, b_esp: Entero32,
+                        c_esp: Entero32, signo_esp: Entero32): Vacio {
+    escribir(etiqueta)
+    escribir(" = ")
+    escribir(entero128_texto(v))
+    si entero128_operador(v) == 9 && entero128_a(v) == a_esp && entero128_b(v) == b_esp && entero128_c(v) == c_esp && entero128_signo_a(v) == signo_esp {
+        escribir("   [OK]\n")
+    } sino {
+        escribir("   [FALLO] esperado op=9 A=")
+        escribir(texto(a_esp))
+        escribir(" B=")
+        escribir(texto(b_esp))
+        escribir(" C=")
+        escribir(texto(c_esp))
+        escribir(" signo=")
+        escribir(texto(signo_esp))
+        escribir(" | obtenido op=")
+        escribir(texto(entero128_operador(v)))
+        escribir(" A=")
+        escribir(texto(entero128_a(v)))
+        escribir(" B=")
+        escribir(texto(entero128_b(v)))
+        escribir(" C=")
+        escribir(texto(entero128_c(v)))
+        escribir(" signo=")
+        escribir(texto(entero128_signo_a(v)))
+        escribir("\n")
+    }
+}
+
+// Vista exacta como texto (√2, +∞, -∞).
+funcion verificar_texto(etiqueta: Texto, v: Entero128, esperado: Texto): Vacio {
+    escribir(etiqueta)
+    escribir(" = ")
+    escribir(entero128_texto(v))
+    si comparar_texto(entero128_texto(v), esperado) == 1 {
+        escribir("   [OK]\n")
+    } sino {
+        escribir("   [FALLO] esperado ")
+        escribir(esperado)
+        escribir("\n")
+    }
+}
+
+// Vista resultado (division larga): 3.5, 0.3P, 2.125...
+funcion verificar_resultado(etiqueta: Texto, v: Entero128, esperado: Texto): Vacio {
+    escribir(etiqueta)
+    escribir(" = ")
+    escribir(entero128_resultado(v))
+    si comparar_texto(entero128_resultado(v), esperado) == 1 {
+        escribir("   [OK]\n")
+    } sino {
+        escribir("   [FALLO] esperado ")
+        escribir(esperado)
+        escribir("\n")
+    }
+}
+
+// =================================================================
+// COMPARACION DE CONTENEDORES (seccion 28). Las seis relaciones se
+// resumen en un codigo: < suma 1, <= 2, > 4, >= 8, == 16, != 32.
+// Cada orden tiene el suyo: menor 35, igual 26, mayor 44, sin valor
+// de verdad 32 (todas falsas salvo !=, decision 6A).
+// =================================================================
+funcion codigo_orden(x: Entero128, y: Entero128): Entero32 {
+    sea mutable s: Entero32 = 0
+    si x < y {
+        s = s + 1
+    }
+    si x <= y {
+        s = s + 2
+    }
+    si x > y {
+        s = s + 4
+    }
+    si x >= y {
+        s = s + 8
+    }
+    si x == y {
+        s = s + 16
+    }
+    si x != y {
+        s = s + 32
+    }
+    retornar s
+}
+
+funcion codigo_orden_instante(x: Instante, y: Instante): Entero32 {
+    sea mutable s: Entero32 = 0
+    si x < y {
+        s = s + 1
+    }
+    si x <= y {
+        s = s + 2
+    }
+    si x > y {
+        s = s + 4
+    }
+    si x >= y {
+        s = s + 8
+    }
+    si x == y {
+        s = s + 16
+    }
+    si x != y {
+        s = s + 32
+    }
+    retornar s
+}
+
+funcion codigo_orden_duracion(x: Duracion, y: Duracion): Entero32 {
+    sea mutable s: Entero32 = 0
+    si x < y {
+        s = s + 1
+    }
+    si x <= y {
+        s = s + 2
+    }
+    si x > y {
+        s = s + 4
+    }
+    si x >= y {
+        s = s + 8
+    }
+    si x == y {
+        s = s + 16
+    }
+    si x != y {
+        s = s + 32
+    }
+    retornar s
+}
+
+funcion verificar_orden(etiqueta: Texto, s: Entero32, esperado: Entero32): Vacio {
+    escribir(etiqueta)
+    si s == esperado {
+        escribir("   [OK]\n")
+    } sino {
+        escribir("   [FALLO] esperado codigo ")
+        escribir(texto(esperado))
+        escribir(" | obtenido ")
+        escribir(texto(s))
+        escribir("\n")
+    }
+}
+
+funcion principal(): Vacio {
+    escribir("=== Division Adsum — Fase 0: politica unica ===\n\n")
+
+    // =============================================================
+    // 1. DIVISION EXACTA -> VALOR
+    // =============================================================
+    escribir("--- 1. exacta: 8 / 4 ---\n")
+    sea r_exacta: Entero128 = 8 / 4
+    verificar("  8/4  :", r_exacta, 8, 2, 0, 1)
+    escribir("\n")
+
+    // =============================================================
+    // 2. DIVISION NO EXACTA -> FRACCION
+    // =============================================================
+    escribir("--- 2. no exacta: 7 / 2 ---\n")
+    sea r_frac: Entero128 = 7 / 2
+    verificar("  7/2  ", r_frac, 2, 7, 2, 1)
+    escribir("\n")
+
+    // =============================================================
+    // 3. a / 0 con a > 0 -> +INFINITO (definida en R-extendida)
+    // =============================================================
+    escribir("--- 3. singularidad: 7 / 0 -> +infinito ---\n")
+    escribir("  (debe aparecer UN mensaje de alerta)\n")
+    sea num_a: Entero32 = 7
+    sea den_0: Entero32 = 0
+    sea r_posinf: Entero128 = num_a / den_0
+    verificar("  7/0  ", r_posinf, 3, 0, 0, 1)
+    escribir("  [OK] el programa CONTINUO\n\n")
+
+    // =============================================================
+    // 4. ALERTA UNA SOLA VEZ POR TIPO 
+    // =============================================================
+    escribir("--- 4. bucle 3x de 7/0: debe ser SILENCIOSO ---\n")
+    sea mutable i: Entero32 = 0
+    mientras i < 3 {
+        sea t: Entero128 = num_a / den_0
+        i = i + 1
+    }
+    escribir("  (si no aparecio ningun mensaje nuevo: D4 OK)\n\n")
+
+    // =============================================================
+    // 5. a / 0 con a < 0 -> -INFINITO
+    // =============================================================
+    escribir("--- 5. singularidad: -7 / 0 -> -infinito ---\n")
+    escribir("  (debe aparecer un SEGUNDO mensaje, distinto)\n")
+    sea num_neg: Entero32 = 0 - 7
+    sea r_neginf: Entero128 = num_neg / den_0
+    verificar("  -7/0 ", r_neginf, 3, 0, 0, 0)
+    escribir("\n")
+
+    // =============================================================
+    // 6. 0 / 0 -> NaN (indeterminada genuina)
+    // =============================================================
+    escribir("--- 6. singularidad: 0 / 0 -> NaN ---\n")
+    escribir("  (debe aparecer un TERCER mensaje, distinto)\n")
+    sea num_0: Entero32 = 0
+    sea r_nan: Entero128 = num_0 / den_0
+    verificar("  0/0  ", r_nan, 5, 1, 0, 1)
+    escribir("  [OK] el programa CONTINUO tras 0/0\n\n")
+
+    // =============================================================
+    // 7b. PRUEBA DE ESTRES — LIBERACION DE ARENA POR BUCLE (NIVEL 1)
+    // =============================================================
+    escribir("--- 7. estres: liberacion de arena por bucle ---\n")
+    sea pico_0: Entero32 = arena_pico(0)
+
+    sea mutable k1: Entero32 = 0
+    mientras k1 < 1 {
+        sea t1: Entero128 = 7 / 2
+        k1 = k1 + 1
+    }
+    sea pico_1: Entero32 = arena_pico(0)
+
+    sea mutable k2: Entero32 = 0
+    mientras k2 < 20000 {
+        sea t2: Entero128 = 7 / 2
+        k2 = k2 + 1
+    }
+    sea pico_2: Entero32 = arena_pico(0)
+
+    escribir("  pico inicial:   ")
+    escribir(texto(pico_0))
+    escribir(" bytes\n  tras 1 vuelta:  ")
+    escribir(texto(pico_1))
+    escribir(" bytes\n  tras 20.000:    ")
+    escribir(texto(pico_2))
+    escribir(" bytes\n")
+
+    si pico_1 > pico_0 {
+        escribir("  [OK] el bucle asigna: la medicion no es vacia\n")
+    } sino {
+        escribir("  [FALLO] el bucle no asigno nada: la prueba no mide\n")
+    }
+
+    si pico_2 == pico_1 {
+        escribir("  [OK] 20.000 vueltas cuestan lo mismo que 1 — ESPACIO CONSTANTE\n\n")
+    } sino {
+        escribir("  [FALLO] el coste crece con las vueltas: hay fuga en el bucle\n\n")
+    }
+
+    // =============================================================
+    // 8. EL PROGRAMA SIGUE VIVO Y CALCULANDO BIEN
+    // =============================================================
+    escribir("--- 8. sigue vivo ---\n")
+    sea r_final: Entero128 = 20 / 4
+    verificar("  20/4 ", r_final, 8, 5, 0, 1)
+    verificar_orden("  9 % 4 = 1", 9 % 4, 1)
+    escribir("\n")
+
+    // =============================================================
+    // 9. FASE 1 — LEY DE SIGNOS (Sub-paso 2)
+    // =============================================================
+    escribir("--- 9. ley de signos ---\n")
+    sea f1: Entero128 = (0 - 7) / 2
+    verificar("  -7/2 ", f1, 2, 7, 2, 0)
+    sea f2: Entero128 = (0 - 8) / (0 - 4)
+    verificar("  -8/-4", f2, 8, 2, 0, 1)
+    sea f3: Entero128 = 7 / (0 - 2)
+    verificar("  7/-2 ", f3, 2, 7, 2, 0)
+    sea f4: Entero128 = 0 / (0 - 4)
+    // cero limpio
+    verificar("  0/-4 ", f4, 8, 0, 0, 1)
+    escribir("\n")
+
+    // =============================================================
+    // 10. FASE 2 — NORMALIZACION POR MCD (Sub-paso 3)
+    // =============================================================
+    escribir("--- 10. normalizacion por MCD ---\n")
+    sea n1: Entero128 = 6 / 4
+    verificar("  6/4  ", n1, 2, 3, 2, 1)
+    sea n2: Entero128 = 3 / 2
+    // identico a 6/4
+    verificar("  3/2  ", n2, 2, 3, 2, 1)
+    sea n3: Entero128 = 100 / 30
+    verificar("  100/30", n3, 2, 10, 3, 1)
+    sea n4: Entero128 = (0 - 10) / 4
+    verificar("  -10/4", n4, 2, 5, 2, 0)
+    sea n5: Entero128 = 84 / 36
+    verificar("  84/36", n5, 2, 7, 3, 1)
+    escribir("\n")
+
+    // =============================================================
+    // 11. FASE 3a — MULTIPLICACION: cancelacion cruzada
+    // =============================================================
+    escribir("--- 11. multiplicacion (Fase 3a) ---\n")
+    sea e1: Entero128 = 10 / 3
+    sea m1: Entero128 = e1 * 3
+// <<< EL EMBLEMA: exacto
+    verificar("  10/3*3    ", m1, 8, 10, 0, 1)
+    sea m2: Entero128 = 3 * e1
+    // conmutativo
+    verificar("  3*(10/3)  ", m2, 8, 10, 0, 1)
+    sea m3: Entero128 = (7 / 2) * (3 / 5)
+    verificar("  7/2*3/5   ", m3, 2, 21, 10, 1)
+    sea m4: Entero128 = (7 / 2) * (2 / 7)
+    // inverso -> 1
+    verificar("  7/2*2/7   ", m4, 8, 1, 0, 1)
+    sea m5: Entero128 = (6 / 4) * (2 / 3)
+    // normaliza y cancela
+    verificar("  6/4*2/3   ", m5, 8, 1, 0, 1)
+    sea m6: Entero128 = e1 * (0 - 3)
+    // -10 exacto
+    verificar("  10/3*(-3) ", m6, 8, 10, 0, 0)
+    sea m7: Entero128 = ((0 - 7) / 2) * ((0 - 2) / 3)
+    // neg*neg, cancela el 2
+    verificar("  -7/2*-2/3 ", m7, 2, 7, 3, 1)
+    sea m8: Entero128 = 0 * (7 / 2)
+    // cero limpio
+    verificar("  0*(7/2)   ", m8, 8, 0, 0, 1)
+    escribir("\n")
+
+    // =============================================================
+    // 12. PROMOCION A FORMA MIXTA (Fase 1)
+    // =============================================================
+    escribir("--- 12. promocion a forma mixta (antes no-representable) ---\n")
+    escribir("  (NO debe aparecer alerta aqui: ya no es singularidad)\n")
+    sea g1: Entero128 = 65537 / 2
+    sea g2: Entero128 = 65539 / 3
+    sea gn: Entero128 = g1 * g2
+    // FRACCION_MIXTA
+    verificar_mixta("  65537/2 * 65539/3", gn, 715871573, 5, 6, 1)
+    sea m9: Entero128 = e1 * 3
+    // el programa CONTINUO
+    verificar("  10/3*3 de nuevo  ", m9, 8, 10, 0, 1)
+    escribir("\n")
+
+    // =============================================================
+    // 13. FASE 3b — DIVISION DE CONTENEDORES (por el inverso)
+    // =============================================================
+    escribir("--- 13. division de contenedores (Fase 3b) ---\n")
+    sea d1: Entero128 = (7 / 2) / (3 / 5)
+    verificar("  (7/2)/(3/5)  ", d1, 2, 35, 6, 1)
+    sea d2: Entero128 = (10 / 3) / (5 / 3)
+    // cancela y colapsa
+    verificar("  (10/3)/(5/3) ", d2, 8, 2, 0, 1)
+    sea d3: Entero128 = e1 / 5
+    verificar("  (10/3)/5     ", d3, 2, 2, 3, 1)
+    sea d4: Entero128 = 7 / (7 / 2)
+    // entero / contenedor
+    verificar("  7/(7/2)      ", d4, 8, 2, 0, 1)
+    sea d5: Entero128 = ((0 - 10) / 3) / (5 / 3)
+    // -2
+    verificar("  (-10/3)/(5/3)", d5, 8, 2, 0, 0)
+    sea d6: Entero128 = (7 / 2) / 0
+    verificar("  (7/2)/0      ", d6, 3, 0, 0, 1)
+    escribir("  (SIN alerta nueva: +inf ya aviso)\n")
+    sea z0: Entero128 = 0 / 2
+    sea d7: Entero128 = z0 / z0
+    verificar("  0cont/0cont  ", d7, 5, 1, 0, 1)
+    escribir("  (SIN alerta nueva: NaN ya aviso)\n")
+    sea d8: Entero128 = 0 / (7 / 2)
+    // cero limpio
+    verificar("  0/(7/2)      ", d8, 8, 0, 0, 1)
+    escribir("\n")
+
+    // =============================================================
+    // 14. FASE 3b — PROPAGACION DE NaN
+    // =============================================================
+    escribir("--- 14. propagacion de NaN ---\n")
+    escribir("  (aqui se crea el NaN: CUARTA alerta no-representable)\n")
+    sea nan2: Entero128 = (1 / 65537) + (1 / 65539) + 1
+    // NaN no-representable
+    verificar("  NaN fuente   ", nan2, 5, 2, 0, 1)
+    sea p1: Entero128 = nan2 * 2
+    // id 2 viaja intacto
+    verificar("  NaN(2) * 2   ", p1, 5, 2, 0, 1)
+    sea p2: Entero128 = nan2 / (3 / 5)
+    verificar("  NaN(2)/(3/5) ", p2, 5, 2, 0, 1)
+    escribir("  (SIN alerta nueva)\n")
+    escribir("\n")
+
+    // =============================================================
+    // 15. FASE 3c — SUMA de contenedores
+    // =============================================================
+    escribir("--- 15. suma (Fase 3c) ---\n")
+    sea s1: Entero128 = (1 / 2) + (1 / 3)
+    verificar("  1/2+1/3    ", s1, 2, 5, 6, 1)
+    sea s2: Entero128 = (1 / 6) + (1 / 3)
+    // 3/6 REDUCIDO a 1/2
+    verificar("  1/6+1/3    ", s2, 2, 1, 2, 1)
+    sea s3: Entero128 = (7 / 2) + (1 / 2)
+    // colapsa a 4
+    verificar("  7/2+1/2    ", s3, 8, 4, 0, 1)
+    sea s4: Entero128 = e1 + 2
+    verificar("  10/3+2     ", s4, 2, 16, 3, 1)
+    sea s5: Entero128 = ((0 - 1) / 2) + (1 / 2)
+    // cero limpio
+    verificar("  -1/2+1/2   ", s5, 8, 0, 0, 1)
+    sea s6: Entero128 = ((0 - 2) / 3) + (1 / 3)
+    // -1/3, signo del mayor
+    verificar("  -2/3+1/3   ", s6, 2, 1, 3, 0)
+    sea s7: Entero128 = (1 / 65537) + (1 / 65539)
+    // FRACCION_ANCHA: denominador de 33 bits, cabe ancho
+    verificar_texto("  1/65537+1/65539", s7, "131076/4295229443")
+    escribir("\n")
+
+    // =============================================================
+    // 16. FASE 3c — RESTA (= suma con signo invertido)
+    // =============================================================
+    escribir("--- 16. resta (Fase 3c) ---\n")
+    sea r1: Entero128 = (7 / 2) - (3 / 2)
+        verificar("  7/2-3/2    ", r1, 8, 2, 0, 1)
+    sea r2: Entero128 = (1 / 2) - (1 / 3)
+    verificar("  1/2-1/3    ", r2, 2, 1, 6, 1)
+    sea r3: Entero128 = (1 / 3) - (1 / 2)
+    // -1/6
+    verificar("  1/3-1/2    ", r3, 2, 1, 6, 0)
+    sea r4: Entero128 = 5 - (7 / 2)
+    verificar("  5-7/2      ", r4, 2, 3, 2, 1)
+    sea r5: Entero128 = (7 / 2) - (7 / 2)
+    // cero limpio
+    verificar("  7/2-7/2    ", r5, 8, 0, 0, 1)
+    sea r6: Entero128 = nan2 + 1
+    // propagacion en suma
+    verificar("  NaN(2)+1   ", r6, 5, 2, 0, 1)
+    escribir("\n")
+
+    escribir("--- 17. vista resultado (periodico) ---\n")
+    sea vr1: Entero128 = 7 / 2
+    verificar_resultado("  7/2   (exacto) ", vr1, "3.5")
+    sea vr2: Entero128 = 1 / 3
+    verificar_resultado("  1/3   (periodo)", vr2, "0.3P")
+    sea vr3: Entero128 = 17 / 3
+    verificar_resultado("  17/3  (periodo)", vr3, "5.6P")
+    sea vr4: Entero128 = 1 / 7
+    verificar_resultado("  1/7   (periodo)", vr4, "0.142857P")
+    sea vr5: Entero128 = 17 / 8
+    verificar_resultado("  17/8  (exacto) ", vr5, "2.125")
+    sea vr6: Entero128 = 22 / 7
+    verificar_resultado("  22/7  (periodo)", vr6, "3.142857P")
+    sea vr7: Entero128 = 20 / 4
+    verificar_resultado("  20/4  (entero) ", vr7, "5")
+    escribir("\n")
+
+    escribir("--- 18. forma mixta y decimal de entrada (Fase 1) ---\n")
+    escribir("  (65537/2 * 65539/3 ya NO es no-representable: promociona)\n")
+    sea mx1: Entero128 = (65537 / 2) * (65539 / 3)
+    // FRACCION_MIXTA
+    verificar_mixta("  65537/2*65539/3", mx1, 715871573, 5, 6, 1)
+    verificar_resultado("  vista resultado", mx1, "715871573.83P")
+    escribir("  [OK] el programa CONTINUO sin caer en no-representable\n\n")
+
+    escribir("  decimal de entrada -> fraccion exacta (sin float):\n")
+    sea dec1: Entero128 = 0.1 + 0.2
+    // 3/10, NO 0.30000004
+    verificar("  0.1 + 0.2  ", dec1, 2, 3, 10, 1)
+    verificar_resultado("  vista result ", dec1, "0.3")
+    sea dec2: Entero128 = 2.125
+    // 17/8 exacto
+    verificar("  2.125      ", dec2, 2, 17, 8, 1)
+    sea dec3: Entero128 = 2.0 + 3.0
+    // colapsa a entero 5
+    verificar("  2.0 + 3.0  ", dec3, 8, 5, 0, 1)
+    escribir("\n")
+
+    // =============================================================
+    // 19. VALOR_ANCHO — entero cuya magnitud excede 32 bits
+    //     Productor: la multiplicacion de contenedores. 5.000.000.000
+    //     = 0x1_2A05F200 (33 bits): A (bajo) = 705032704, B (alto) = 1
+    // =============================================================
+    escribir("--- 19. VALOR_ANCHO: entero > 32 bits ---\n")
+    sea w1: Entero128 = 5 * 10^9
+    verificar("  5*10^9       ", w1, 11, 705032704, 1, 1)
+    verificar_resultado("  vista result ", w1, "5000000000")
+    sea w2: Entero128 = 0 - 5 * 10^9
+    verificar("  -(5*10^9)    ", w2, 11, 705032704, 1, 0)
+    // Un entero que SI cabe en 32 bits NO se promueve: sigue VALOR.
+    sea w3: Entero128 = 1000000
+    verificar("  1e6          ", w3, 8, 1000000, 0, 1)
+    escribir("\n")
+
+    // =============================================================
+    // 20. FRACCION_ANCHA — denominador que excede 32 bits
+    //     A = numerador, B = 32 bits bajos del denominador, C = altos.
+    //     verificar() mira op, A, B y signo (no C).
+    // =============================================================
+    escribir("--- 20. FRACCION_ANCHA: denominador > 32 bits ---\n")
+    sea fw1: Entero128 = 1 / (5 * 10^9)
+    verificar("  1/5e9        ", fw1, 12, 1, 705032704, 1)
+    // Reduce por mcd = 3 y el denominador sigue pasando de 32 bits:
+    // 3/15000000003 = 1/5000000001 (B = 705032705, C = 1).
+    sea fw2: Entero128 = 3 / (15 * 10^9 + 3)
+    verificar("  3/15000000003", fw2, 12, 1, 705032705, 1)
+    // Negativa: signo en SIGN_A, denominador siempre positivo.
+    sea fw3: Entero128 = (0 - 1) / (5 * 10^9)
+    verificar("  -1/5e9       ", fw3, 12, 1, 705032704, 0)
+    // Denominador que pasa de 64 bits: ya NO es NaN. 1/10^20 es la
+    // potencia exacta 10^-20 (POTENCIA: op=6, A=10, B=20, SIGN_B
+    // negativo). Antes de la potencia esta linea esperaba NaN.
+    sea fw4: Entero128 = 1 / 10^20
+    verificar("  1/10^20      ", fw4, 6, 10, 20, 1)
+    escribir("\n")
+
+    // =============================================================
+    // 21. IGUALDAD DE CONTENEDORES POR CAMPOS (NIVEL 0 — bug 4.1)
+    // =============================================================
+    escribir("--- 21. igualdad de contenedores por campos (bug 4.1) ---\n")
+
+    sea eq1: Entero128 = 1 / 2
+    sea eq2: Entero128 = 2 / 4
+    // codigo_orden prueba las seis relaciones (== y != incluidas):
+    // 26 = igual, 44 = mayor (ver seccion 28).
+    verificar_orden("  1/2 vs 2/4 (mismo valor)", codigo_orden(eq1, eq2), 26)
+    sea eq3: Entero128 = 1 / 3
+    verificar_orden("  1/2 vs 1/3 (distintos)  ", codigo_orden(eq1, eq3), 44)
+    sea eq4: Entero128 = 4 / 2
+    sea eq5: Entero128 = 8 / 4
+    verificar_orden("  4/2 vs 8/4 (rama VALOR) ", codigo_orden(eq4, eq5), 26)
+
+    escribir("\n--- 21b. lectura de MATIZ (entero128_matiz) ---\n")
+
+    sea frac = 7 / 2
+    verificar_orden("  matiz de fraccion (FRACCION no usa matiz)", entero128_matiz(frac), 0)
+
+    // =============================================================
+    // 22. raiz entera (indice 2) — Newton, pieza nueva
+    // =============================================================
+    escribir("--- 22. raiz entera: potencia perfecta -> VALOR ---\n")
+    sea rz1: Entero128 = raiz(4)
+    verificar("  raiz(4)     ", rz1, 8, 2, 0, 1)
+    escribir("\n")
+
+    sea rz2: Entero128 = raiz(0)
+    // cero limpio
+    verificar("  raiz(0)     ", rz2, 8, 0, 0, 1)
+    escribir("\n")
+
+    sea rz3: Entero128 = raiz(2147395600)
+    // frontera util de Int32
+    verificar("  raiz(46340^2)", rz3, 8, 46340, 0, 1)
+    escribir("\n")
+
+    escribir("--- 22b. raiz entera: no es potencia perfecta -> RADICAL simbolico ---\n")
+    sea rz4: Entero128 = raiz(2)
+    // impresion bonita, emit_presentation.py nuevo
+    verificar_texto("  raiz(2)     ", rz4, "√2")
+    escribir("\n")
+
+    // campos crudos: RADICAL (op=7), indice A=2, radicando B=2
+    verificar("  raiz(2) campos ", rz4, 7, 2, 2, 1)
+    escribir("\n")
+
+    escribir("--- 22c. raiz de negativo: singularidad EVEN_ROOT_OF_NEGATIVE ---\n")
+    escribir("  (debe aparecer un QUINTO mensaje, distinto a los 4 de division)\n")
+    sea rz5: Entero128 = raiz(0 - 4)
+    // NaN, id EVEN_ROOT_OF_NEGATIVE
+    verificar("  raiz(-4)    ", rz5, 5, 3, 0, 1)
+    escribir("  [OK] el programa CONTINUO tras raiz de negativo\n\n")
+
+    escribir("--- 22d. raiz de negativo otra vez: debe ser SILENCIOSO ---\n")
+    sea rz6: Entero128 = raiz(0 - 9)
+    verificar("  raiz(-9)    ", rz6, 5, 3, 0, 1)
+    escribir("  (SIN alerta nueva: D4)\n")
+    escribir("\n")
+
+    escribir("--- 22e. raiz de cualquier indice: raizx(indice, x) ---\n")
+    sea rx1: Entero128 = raizx(3, 8)
+    verificar("  raizx(3, 8)  ", rx1, 8, 2, 0, 1)
+    sea rx2: Entero128 = raizx(3, 0 - 8)
+    // indice impar: raiz real
+    verificar("  raizx(3, -8) ", rx2, 8, 2, 0, 0)
+    sea rx3: Entero128 = raizx(3, 5)
+    // simbolico
+    verificar_texto("  raizx(3, 5)  ", rx3, "√[3]5")
+    sea rx4: Entero128 = raizx(3, 0 - 5)
+    verificar_texto("  raizx(3, -5) ", rx4, "-√[3]5")
+    sea rx5: Entero128 = raizx(5, 32)
+    verificar("  raizx(5, 32) ", rx5, 8, 2, 0, 1)
+    sea rx6: Entero128 = raizx(4, 0 - 16)
+    verificar("  raizx(4, -16)", rx6, 5, 3, 0, 1)
+    escribir("  (SIN alerta nueva: 22c ya aviso)\n")
+    sea rx7: Entero128 = raizx(1, 7)
+    verificar("  raizx(1, 7)  ", rx7, 8, 7, 0, 1)
+    escribir("\n")
+
+    // =============================================================
+    // 23. LLAMADA COMO OPERANDO (correccion de resolved_type)
+    // =============================================================
+    escribir("--- 23. llamada como operando (resolved_type) ---\n")
+    sea c1: Entero128 = raiz(4) + 1
+    // 2+1=3, NO direccion+1
+    verificar("  raiz(4)+1   ", c1, 8, 3, 0, 1)
+
+    sea c2: Entero128 = raiz(9) * 2
+    // 3*2=6
+    verificar("  raiz(9)*2   ", c2, 8, 6, 0, 1)
+
+    sea c3: Entero128 = raiz(4) + (1 / 2)
+    // contenedor + contenedor
+    verificar("  raiz(4)+1/2 ", c3, 2, 5, 2, 1)
+    escribir("\n")
+
+    // =============================================================
+    // 23b. SONDA — FRACCION_MIXTA COMO OPERANDO
+    // =============================================================
+    escribir("--- 23b. forma mixta como operando ---\n")
+    sea c4: Entero128 = mx1 + 1
+    verificar_mixta("  (715871573+5/6)+1", c4, 715871574, 5, 6, 1)
+    escribir("\n")
+
+    // =============================================================
+    // 23c. SONDA — RADICAL COMO OPERANDO
+    // =============================================================
+    escribir("--- 23c. radical como operando -> NaN honesto ---\n")
+    sea c5: Entero128 = rz4 + 1
+    verificar("  raiz(2)+1   ", c5, 5, 11, 0, 1)
+    escribir("\n")
+
+    // =============================================================
+    // 24. LA CAIDA DEJA DE MENTIR
+    // =============================================================
+    escribir("--- 24. infinito como operando y forma sin aritmetica ---\n")
+    escribir("  (SIN alertas nuevas: +inf ya aviso en 3, forma-sin-aritmetica en 23c)\n")
+
+    sea inf24: Entero128 = 7 / 0
+    sea p24a: Entero128 = inf24 * 2
+    // ∞·2) ANTES: 0, luego NaN forma no implementada
+    verificar("  (7/0)*2   ", p24a, 3, 0, 0, 1)
+
+    sea p24b: Entero128 = 1 / inf24
+    // x/∞ = 0 limpio, README 6.4) ANTES: +inf, luego NaN
+    verificar("  1/(7/0)   ", p24b, 8, 0, 0, 1)
+
+    sea rz24: Entero128 = raiz(2)
+    sea p24c: Entero128 = rz24 + 1
+    // ANTES imprimia: 3
+    verificar("  raiz(2)+1 ", p24c, 5, 11, 0, 1)
+    escribir("\n")
+
+    // =============================================================
+    // 25. POTENCIA — operador ^ (sci/power_spec.make_power)
+    // =============================================================
+    escribir("--- 25. potencia que cabe: colapsa a forma plana ---\n")
+    sea pw1: Entero128 = 2^10
+    verificar("  2^10      ", pw1, 8, 1024, 0, 1)
+    sea pw2: Entero128 = (-2)^3
+    verificar("  (-2)^3    ", pw2, 8, 8, 0, 0)
+    sea pw3: Entero128 = 2^-3
+    verificar("  2^-3      ", pw3, 2, 1, 8, 1)
+    sea pw4: Entero128 = 7^0
+    verificar("  7^0       ", pw4, 8, 1, 0, 1)
+    sea pw5: Entero128 = 0^0
+    verificar("  0^0  (D2) ", pw5, 8, 1, 0, 1)
+    sea pw6: Entero128 = 10^19
+    // VALOR_ANCHO, op=11
+    verificar_texto("  10^19     ", pw6, "10000000000000000000")
+    sea pw7: Entero128 = 2^-40
+    // FRACCION_ANCHA, op=12
+    verificar_texto("  2^-40     ", pw7, "1/1099511627776")
+    escribir("\n")
+
+    escribir("--- 25b. potencia que no cabe: POTENCIA con base minima ---\n")
+    sea pw8: Entero128 = 2^100
+    verificar("  2^100     ", pw8, 6, 2, 100, 1)
+    sea pw9: Entero128 = 4^50
+    verificar("  4^50      ", pw9, 6, 2, 100, 1)
+    sea pw10: Entero128 = (-2)^101
+    verificar("  (-2)^101  ", pw10, 6, 2, 101, 0)
+    sea pw11: Entero128 = 10^20
+    verificar("  10^20     ", pw11, 6, 10, 20, 1)
+    sea pw12: Entero128 = (-8)^-33
+    // base minima 2, exponente 33*3
+    verificar_texto("  (-8)^-33  ", pw12, "-2^-99")
+    sea pw13: Entero128 = 2147483647^2147483647
+    // sin calcular nada
+    verificar_texto("  2147483647^2147483647 ", pw13, "2147483647^2147483647")
+    escribir("\n")
+
+    escribir("--- 25c. mismo valor, mismos campos ---\n")
+    si pw8 == pw9 {
+        escribir("  2^100 == 4^50   [OK]\n")
+    } sino {
+        escribir("  2^100 == 4^50   [FALLO]\n")
+    }
+    escribir("\n")
+
+    escribir("--- 25d. 0 a exponente negativo: +inf, SIN alerta nueva ---\n")
+    sea pw14: Entero128 = 0^-5
+    verificar("  0^-5      ", pw14, 3, 0, 0, 1)
+    escribir("\n")
+
+    escribir("--- 25e. coeficiente: POTENCIA_ESCALADA (seccion 29) ---\n")
+    sea pw15: Entero128 = 3 * 2^100
+    verificar_texto("  3*2^100   ", pw15, "3·2^100")
+    escribir("\n")
+    escribir("--- 25f. signo y potencia: -2^2 = -(2^2) ---\n")
+    sea pw16: Entero128 = -2^2
+    verificar("  -2^2      ", pw16, 8, 4, 0, 0)
+    sea pw17: Entero128 = (-2)^2
+    verificar("  (-2)^2    ", pw17, 8, 4, 0, 1)
+    sea pw18: Entero128 = 3 * -2^2
+    verificar("  3*-2^2    ", pw18, 8, 12, 0, 0)
+    sea pw19: Entero128 = -2^100
+    // POTENCIA negativa
+    verificar_texto("  -2^100    ", pw19, "-2^100")
+    escribir("\n")
+    // =============================================================
+    // 26. POTENCIA COMO OPERANDO DE × ÷ + − Y BASE CONTENEDOR
+    // =============================================================
+    escribir("--- 26. potencia por potencia ---\n")
+    sea pq1: Entero128 = 2^100 * 3^50
+    verificar("  2^100*3^50      ", pq1, 6, 12, 50, 1)
+    sea pq2: Entero128 = 2^100 * 2^28
+    verificar("  2^100*2^28      ", pq2, 6, 2, 128, 1)
+    sea pq3: Entero128 = 2^100 * 2^-100
+    verificar("  2^100*2^-100    ", pq3, 8, 1, 0, 1)
+    sea pq4: Entero128 = 2^100 * -1
+    verificar("  2^100*-1        ", pq4, 6, 2, 100, 0)
+    sea pq5: Entero128 = 2^100 * 0
+    verificar("  2^100*0         ", pq5, 8, 0, 0, 1)
+    escribir("\n")
+
+    escribir("--- 26b. division ---\n")
+    sea pq6: Entero128 = 2^100 / 2^90
+    verificar("  2^100/2^90      ", pq6, 8, 1024, 0, 1)
+    sea pq7: Entero128 = 2^100 / 8
+    verificar("  2^100/8         ", pq7, 6, 2, 97, 1)
+    sea pq8: Entero128 = 1 / 2^100
+    verificar_texto("  1/2^100         ", pq8, "2^-100")
+    sea pq9: Entero128 = 2^100 / 0
+    verificar("  2^100/0         ", pq9, 3, 0, 0, 1)
+    escribir("  (SIN alerta nueva: ya aviso 7/0)\n\n")
+
+    escribir("--- 26c. suma y resta ---\n")
+    sea pq10: Entero128 = 2^100 + 1
+    verificar_texto("  2^100+1         ", pq10, "2^100+1")
+    sea pq11: Entero128 = 2^100 - 5
+    verificar_texto("  2^100-5         ", pq11, "2^100-5")
+    sea pq12: Entero128 = (2^100 + 7) - 2^100
+    verificar("  (2^100+7)-2^100 ", pq12, 8, 7, 0, 1)
+    sea pq13: Entero128 = 2^100 + 2^100
+    verificar("  2^100+2^100     ", pq13, 6, 2, 101, 1)
+    sea pq14: Entero128 = 2^64 - 1
+    
+    verificar_texto("  2^64-1          ", pq14, "18446744073709551615")
+    sea pq15: Entero128 = -(2^100 + 3)
+    verificar_texto("  -(2^100+3)      ", pq15, "-2^100-3")
+    escribir("\n")
+
+    escribir("--- 26d. misma base suma con coeficiente; bases distintas, no ---\n")
+    sea pq16: Entero128 = 3^70 + 3^70
+    verificar_texto("  3^70+3^70       ", pq16, "2·3^70")
+    escribir("  ANTES: NaN forma no implementada\n")
+    sea pq17: Entero128 = 2^100 + 3^70
+    verificar("  2^100+3^70       ", pq17, 5, 11, 0, 1)
+    escribir("  (bases distintas: sigue siendo forma no implementada, SIN alerta nueva)\n\n")
+
+    escribir("--- 26e. base y exponente contenedor ---\n")
+    sea pq18: Entero128 = (7/2)^3
+    verificar("  (7/2)^3         ", pq18, 2, 343, 8, 1)
+    sea pq19: Entero128 = (2^100)^2
+    verificar("  (2^100)^2       ", pq19, 6, 2, 200, 1)
+    sea pq20: Entero128 = 2^3^2
+    verificar("  2^3^2           ", pq20, 8, 512, 0, 1)
+    sea pq21: Entero128 = (2^40)^2
+    verificar("  (2^40)^2        ", pq21, 6, 2, 80, 1)
+    sea pq22: Entero128 = (10^19)^2
+    verificar("  (10^19)^2       ", pq22, 6, 10, 38, 1)
+    sea pq23: Entero128 = (2^100)^-1
+    verificar_texto("  (2^100)^-1      ", pq23, "2^-100")
+    sea pq24: Entero128 = (2^2147483647)^3
+    verificar("  (2^2147483647)^3", pq24, 5, 2, 0, 1)
+    sea pq25: Entero128 = 2^(1/2)
+    verificar("  2^(1/2)         ", pq25, 5, 11, 0, 1)
+    escribir("  (SIN alerta nueva)\n")
+    escribir("\n")
+
+    // =============================================================
+    // 27. ARITMETICA CON INFINITO — recta real extendida (infinity_spec)
+    // =============================================================
+    escribir("--- 27. infinito en + - * / ---\n")
+    sea pinf: Entero128 = 7 / 0
+    sea ninf: Entero128 = (0 - 7) / 0
+    sea ix1: Entero128 = pinf + 5
+    verificar("  inf+5           ", ix1, 3, 0, 0, 1)
+    sea ix2: Entero128 = ninf - 2^100
+    verificar("  -inf-2^100      ", ix2, 3, 0, 0, 0)
+    sea ix3: Entero128 = pinf + pinf
+    verificar("  inf+inf         ", ix3, 3, 0, 0, 1)
+    sea ix4: Entero128 = pinf * ninf
+    verificar("  inf*(-inf)      ", ix4, 3, 0, 0, 0)
+    sea ix5: Entero128 = ninf * -3
+    verificar("  -inf*-3         ", ix5, 3, 0, 0, 1)
+    sea ix6: Entero128 = (7 / 2) / pinf
+    verificar("  (7/2)/inf       ", ix6, 8, 0, 0, 1)
+    sea ix7: Entero128 = pinf / 2
+    verificar("  inf/2           ", ix7, 3, 0, 0, 1)
+    sea ix8: Entero128 = ninf / 0
+    verificar("  -inf/0          ", ix8, 3, 0, 0, 0)
+    escribir("  (regla de a/0, SIN alerta nueva: -inf ya aviso en 5)\n")
+    sea ix9: Entero128 = -pinf
+    verificar("  -(inf)          ", ix9, 3, 0, 0, 0)
+    escribir("\n")
+
+    escribir("--- 27b. indeterminaciones con infinito ---\n")
+    escribir("  (deben aparecer TRES mensajes nuevos: inf-inf, 0*inf, inf/inf)\n")
+    sea ix10: Entero128 = pinf - pinf
+    verificar("  inf-inf         ", ix10, 5, 15, 0, 1)
+    sea ix11: Entero128 = pinf * 0
+    verificar("  inf*0           ", ix11, 5, 16, 0, 1)
+    sea ix12: Entero128 = pinf / ninf
+    verificar("  inf/(-inf)      ", ix12, 5, 17, 0, 1)
+    sea ix13: Entero128 = pinf + ninf
+    verificar("  inf+(-inf)      ", ix13, 5, 15, 0, 1)
+    escribir("  (inf+(-inf): SIN alerta nueva)\n")
+    escribir("\n")
+
+    escribir("--- 27c. potencia con infinito ---\n")
+    sea ix14: Entero128 = pinf ^ 0
+    verificar("  inf^0  (1A)     ", ix14, 8, 1, 0, 1)
+    sea ix15: Entero128 = ninf ^ 3
+    verificar("  (-inf)^3        ", ix15, 3, 0, 0, 0)
+    sea ix16: Entero128 = ninf ^ 2
+    verificar("  (-inf)^2        ", ix16, 3, 0, 0, 1)
+    sea ix17: Entero128 = pinf ^ -2
+    verificar("  inf^-2          ", ix17, 8, 0, 0, 1)
+    sea ix18: Entero128 = ninf ^ 2^100
+    verificar("  (-inf)^(2^100)  ", ix18, 3, 0, 0, 1)
+    sea ix19: Entero128 = ninf ^ (2^100 + 1)
+    verificar("  (-inf)^(2^100+1)", ix19, 3, 0, 0, 0)
+    sea ix20: Entero128 = 2 ^ pinf
+    verificar("  2^inf           ", ix20, 3, 0, 0, 1)
+    sea ix21: Entero128 = (1 / 2) ^ pinf
+    verificar("  (1/2)^inf       ", ix21, 8, 0, 0, 1)
+    sea ix22: Entero128 = 2 ^ ninf
+    verificar("  2^-inf          ", ix22, 8, 0, 0, 1)
+    sea ix23: Entero128 = (1 / 2) ^ ninf
+    verificar("  (1/2)^-inf      ", ix23, 3, 0, 0, 1)
+    sea ix24: Entero128 = 0 ^ ninf
+    verificar("  0^-inf          ", ix24, 3, 0, 0, 1)
+    escribir("  (regla de a/0, SIN alerta nueva)\n")
+    escribir("  (deben aparecer DOS mensajes nuevos: 1^inf, (-1)^inf)\n")
+    sea ix25: Entero128 = 1 ^ pinf
+    verificar("  1^inf           ", ix25, 5, 18, 0, 1)
+    sea ix26: Entero128 = (-1) ^ pinf
+    verificar("  (-1)^inf        ", ix26, 5, 19, 0, 1)
+    sea ix27: Entero128 = (-2) ^ pinf
+    verificar("  (-2)^inf        ", ix27, 5, 19, 0, 1)
+    sea ix28: Entero128 = ninf ^ pinf
+    verificar("  (-inf)^inf      ", ix28, 5, 19, 0, 1)
+    escribir("  ((-2)^inf y (-inf)^inf: NaN (-1)^inf, oscila (3A), SIN alerta nueva)\n")
+    escribir("\n")
+    // =============================================================
+    // 28. COMPARACION DE CONTENEDORES POR VALOR (comparison_spec)
+    // =============================================================
+    escribir("--- 28. comparacion por valor: numeros ---\n")
+    verificar_orden("  2^100 vs 2^-100       ", codigo_orden(2^100, 2^-100), 44)
+    verificar_orden("  2^100 vs 3^64         ", codigo_orden(2^100, 3^64), 35)
+    verificar_orden("  2^1054 vs 3^665       ", codigo_orden(2^1054, 3^665), 35)
+    verificar_orden("  2^1000 vs 10^301      ", codigo_orden(2^1000, 10^301), 44)
+    verificar_orden("  2^100+5 vs 2^100+7    ", codigo_orden(2^100 + 5, 2^100 + 7), 35)
+    verificar_orden("  2^100+7 vs 2^100+7    ", codigo_orden(2^100 + 7, 2^100 + 7), 26)
+    verificar_orden("  -2^101 vs -2^100      ", codigo_orden(-2^101, -2^100), 35)
+    verificar_orden("  2^100 vs inf          ", codigo_orden(2^100, pinf), 35)
+    verificar_orden("  -inf vs -2^100        ", codigo_orden(ninf, -2^100), 35)
+    verificar_orden("  inf vs inf            ", codigo_orden(pinf, pinf), 26)
+    verificar_orden("  1/3 vs 1/2            ", codigo_orden(1 / 3, 1 / 2), 35)
+    verificar_orden("  1/2 vs 2/4            ", codigo_orden(1 / 2, 2 / 4), 26)
+    verificar_orden("  3 vs 3                ", codigo_orden(3, 3), 26)
+    verificar_orden("  2^-100 vs 1/(2^64-1)  ", codigo_orden(2^-100, 1 / (2^64 - 1)), 35)
+    verificar_orden("  raiz(2) vs 7/5        ", codigo_orden(raiz(2), 7 / 5), 44)
+    verificar_orden("  raiz(2) vs 3/2        ", codigo_orden(raiz(2), 3 / 2), 35)
+    verificar_orden("  raizx(4,4) vs raiz(2) ", codigo_orden(raizx(4, 4), raiz(2)), 26)
+    verificar_orden("  raizx(3,2) vs raiz(2) ", codigo_orden(raizx(3, 2), raiz(2)), 35)
+    verificar_orden("  raizx(3,-2) vs 0      ", codigo_orden(raizx(3, 0 - 2), 0), 35)
+    escribir("\n")
+
+    escribir("--- 28b. comparacion por valor: instantes y duraciones ---\n")
+    verificar_orden("  2025-12-31 23:59:59 vs 2026-01-01", codigo_orden_instante(fecha(2025, 12, 31, 23, 59, 59), fecha(2026, 1, 1, 0, 0, 0)), 35)
+    verificar_orden("  2026-10-13 12:00 vs la misma     ", codigo_orden_instante(fecha(2026, 10, 13, 12, 0, 0), fecha(2026, 10, 13, 12, 0, 0)), 26)
+    verificar_orden("  1 dia vs 86399.999999999 s       ", codigo_orden_duracion(intervalo(1, 0, 0), intervalo(0, 86399, 999999999)), 44)
+    escribir("\n")
+
+    escribir("--- 28c. comparacion sin valor de verdad ---\n")
+    escribir("  (debe aparecer UN mensaje nuevo: comparacion sin valor de verdad)\n")
+    verificar_orden("  NaN vs el mismo NaN   ", codigo_orden(nan2, nan2), 32)
+    verificar_orden("  NaN vs 5              ", codigo_orden(nan2, 5), 32)
+    escribir("  (la segunda SIN alerta nueva)\n\n")
+    
+    // =============================================================
+    // 29. COEFICIENTE POR POTENCIA — POTENCIA_ESCALADA
+    // =============================================================
+    escribir("--- 29. constantes cientificas ---\n")
+    sea ce1: Entero128 = 6.02214076 * 10^23
+    verificar_texto("  Avogadro         ", ce1, "6.02214076·10^23")
+    sea ce2: Entero128 = 1.989 * 10^30
+    verificar_texto("  masa del Sol     ", ce2, "1.989·10^30")
+    sea ce3: Entero128 = 6.62607015 * 10^-34
+    verificar_texto("  Planck           ", ce3, "6.62607015·10^-34")
+    sea ce4: Entero128 = 0 - 9.1093837 * 10^-31
+    verificar_texto("  -masa electron   ", ce4, "-9.1093837·10^-31")
+    escribir("\n")
+
+    escribir("--- 29b. coeficiente fraccionario ---\n")
+    sea ce5: Entero128 = (1 / 3) * 10^30
+    verificar_texto("  (1/3)*10^30      ", ce5, "(1/3)·10^30")
+    escribir("\n")
+
+    escribir("--- 29c. operaciones con coeficiente ---\n")
+    sea ce6: Entero128 = ce1 * 2
+    verificar_texto("  Avogadro*2       ", ce6, "1.204428152·10^24")
+    sea ce7: Entero128 = ce1 ^ 2
+    verificar_texto("  Avogadro^2       ", ce7, "3.62661793332533776·10^47")
+    sea ce8: Entero128 = ce1 ^ -1
+    verificar_texto("  Avogadro^-1      ", ce8, "(25/150553519)·10^-17")
+    sea ce9: Entero128 = ce3 * ce1
+    verificar_texto("  Planck*Avogadro  ", ce9, "3.9903127128934314·10^-10")
+    sea ce10: Entero128 = 2 * 10^25 + 3 * 10^23
+    verificar_texto("  2e25+3e23        ", ce10, "2.03·10^25")
+    sea ce11: Entero128 = ce1 / ce1
+    verificar("  Avogadro/Avogadro", ce11, 8, 1, 0, 1)
+    sea ce12: Entero128 = ce1 - ce1
+    verificar("  Avogadro-Avogadro", ce12, 8, 0, 0, 1)
+    sea ce13: Entero128 = pw15 / 3
+    verificar("  (3*2^100)/3      ", ce13, 6, 2, 100, 1)
+    escribir("\n")
+
+    escribir("--- 29d. limites declarados (SIN alerta nueva) ---\n")
+    sea ce14: Entero128 = pw15 + 1
+    verificar("  3*2^100+1        ", ce14, 5, 11, 0, 1)
+    escribir("  (coeficiente y resto a la vez: decision 4A, forma no implementada)\n")
+    escribir("  (5*10^19 ya no es limite: se promueve, seccion 30a)\n\n")
+
+    // =============================================================
+    // 30. PROMOCION DE PLANOS (decision D, scaled_power_spec.py)
+    // =============================================================
+    escribir("--- 30a. plano por plano -> base 10 ---\n")
+    escribir("  (debe aparecer UN aviso nuevo: entregado en base 10)\n")
+    sea b19: Entero128 = 10^19
+    sea pf1: Entero128 = 5 * b19
+    verificar_texto("  5*10^19          ", pf1, "5·10^19")
+    sea pf2: Entero128 = b19 * b19
+    verificar_texto("  10^19*10^19      ", pf2, "10^38")
+    sea pf3: Entero128 = 524288 * b19
+    verificar_texto("  2^19*10^19       ", pf3, "20^19")
+    sea b15: Entero128 = 10^15
+    sea pf4: Entero128 = 602214076 * b15
+    verificar_texto("  602214076*10^15  ", pf4, "6.02214076·10^23")
+    escribir("  (SIN aviso nuevo despues del primero)\n\n")
+
+    escribir("--- 30b. plano por plano -> base 2 ---\n")
+    escribir("  (debe aparecer UN aviso nuevo: entregado en base 2)\n")
+    sea b40: Entero128 = 2^40
+    sea pf5: Entero128 = b40 * b40
+    verificar_texto("  2^40*2^40        ", pf5, "2^80")
+    sea b63: Entero128 = 2^63
+    sea pf6: Entero128 = 3 * b63
+    verificar_texto("  3*2^63           ", pf6, "3·2^63")
+    escribir("\n")
+
+    escribir("--- 30c. sin base que lo escriba (SIN alerta nueva) ---\n")
+    sea b30: Entero128 = 3^30
+    sea pf7: Entero128 = b30 * b30
+    verificar("  3^30*3^30        ", pf7, 5, 2, 0, 1)
+    escribir("  (3^60: ni base 10 ni base 2 -> no representable)\n\n")
+
+    escribir("--- 30d. literales decimales largos ---\n")
+    sea dl1: Entero128 = 9.1093837015
+    verificar_texto("  9.1093837015     ", dl1, "9+218767403/2000000000")
+    sea dl2: Entero128 = 9.1093837015 * 10^-31
+    verificar_texto("  masa electron    ", dl2, "9.1093837015·10^-31")
+    sea dl3: Entero128 = 1.602176634 * 10^-19
+    verificar_texto("  carga elemental  ", dl3, "1.602176634·10^-19")
+    sea dl4: Entero128 = 0.0000000000000000000000016
+    verificar_texto("  0.(23 ceros)16   ", dl4, "1.6·10^-24")
+    sea dl5: Entero128 = 3.141592653589793238462643383
+    verificar("  pi con 28 cifras ", dl5, 5, 2, 0, 1)
+    escribir("  (28 cifras: ni plano ni potencia -> no representable, SIN alerta nueva)\n\n")
+
+    escribir("--- 30e. comparacion con coeficiente ---\n")
+    verificar_orden("  Avogadro vs masa del Sol  ", codigo_orden(ce1, ce2), 35)
+    verificar_orden("  Avogadro vs promovido     ", codigo_orden(ce1, pf4), 26)
+    verificar_orden("  Planck vs 0               ", codigo_orden(ce3, 0), 44)
+    verificar_orden("  5*10^19 vs 10^19          ", codigo_orden(pf1, b19), 44)
+    verificar_orden("  2^80 promovido vs 2^80    ", codigo_orden(pf5, 2^80), 26)
+    verificar_orden("  3*2^63 vs 2^65            ", codigo_orden(pf6, 2^65), 35)
+    escribir("\n")
+
+    // =============================================================
+    // 30f. LITERAL CIENTIFICO CON E (decision 5A)
+    //     E mayuscula (S1), signo + o - (S2), tambien sin punto (S3).
+    //     Mismo valor y misma forma que la expresion de la seccion 29;
+    //     si no cabe plano avisa en base 10 como cualquier valor (A),
+    //     aqui sin aviso nuevo porque ya salio en 30a. Exponente fuera
+    //     del molde: NaN no representable (S4A).
+    // =============================================================
+    escribir("--- 30f. literal cientifico con E ---\n")
+    escribir("  (SIN aviso nuevo: el de base 10 ya salio en 30a)\n")
+    sea le1: Entero128 = 6.02214076E23
+    verificar_texto("  6.02214076E23    ", le1, "6.02214076·10^23")
+    verificar_orden("  6.02214076E23 vs Avogadro  ", codigo_orden(le1, ce1), 26)
+    sea le2: Entero128 = 1.602176634E-19
+    verificar_texto("  1.602176634E-19  ", le2, "1.602176634·10^-19")
+    sea le3: Entero128 = 6E23
+    verificar_texto("  6E23             ", le3, "6·10^23")
+    sea le4: Entero128 = 2.5E+3
+    verificar("  2.5E+3           ", le4, 8, 2500, 0, 1)
+    sea le5: Entero128 = 25E-1
+    verificar("  25E-1            ", le5, 2, 5, 2, 1)
+    sea le6: Entero128 = 1E-30
+    verificar_texto("  1E-30            ", le6, "10^-30")
+    sea le7: Entero128 = -6.02E23
+    verificar_texto("  -6.02E23         ", le7, "-6.02·10^23")
+    sea le8: Entero128 = -2.5
+    verificar("  -2.5             ", le8, 2, 5, 2, 0)
+    sea le9: Entero128 = 1E9999999999
+    verificar("  1E9999999999     ", le9, 5, 2, 0, 1)
+    escribir("  (exponente fuera del molde: no representable, SIN alerta nueva)\n\n")
+
+    escribir("Total esperado en stderr: 14 mensajes (+inf, -inf, NaN, no-repr,\n")
+    escribir("  raiz-de-negativo, forma-sin-aritmetica, inf-inf, 0*inf,\n")
+    escribir("  inf/inf, 1^inf, (-1)^inf, comparacion-sin-valor-de-verdad,\n")
+    escribir("  aviso-base-10, aviso-base-2)\n")
+    escribir("  (secciones 19 y 20 no agregan alertas: 1/10^20 ya es\n")
+    escribir("   la potencia exacta 10^-20, no un NaN)\n")
+    escribir("Codigo de salida esperado: 0  (verificar con: echo $?)\n")
+
+    salir(0)
+}

@@ -1,0 +1,3 @@
+{
+  "descripcion": "Calcula exactamente el coeficiente binomial C(60,30) mediante una recurrencia que divide en cada paso."
+}
