@@ -1,0 +1,47 @@
+#español
+
+/*
+    Los tres relojes monotonicos (reloj: segundos; cronometro:
+    milisegundos; temporizador: nanosegundos) y reloj_transcurrido.
+
+    La hora que marcan cambia en cada corrida, asi que el programa no la
+    escribe: escribe 1 o 0 segun se cumpla cada propiedad. Entre las dos
+    lecturas hay un bucle de 200.000 vueltas para que pase tiempo.
+
+      - ningun reloj retrocede
+      - el temporizador, que cuenta nanosegundos, avanza
+      - lo transcurrido no es negativo y es menos de un minuto
+*/
+
+funcion marca(etiqueta: Texto, cumple: Booleano): Vacio {
+    si cumple {
+        escribir(etiqueta + " 1\n")
+    } sino {
+        escribir(etiqueta + " 0\n")
+    }
+}
+
+funcion principal(): Vacio {
+    sea r0: Duracion = reloj()
+    sea c0: Duracion = cronometro()
+    sea t0: Duracion = temporizador()
+
+    sea mutable i: Entero32 = 0
+    sea mutable suma: Entero32 = 0
+    mientras i < 200000 {
+        suma = suma + i % 7
+        i = i + 1
+    }
+
+    sea r1: Duracion = reloj()
+    sea c1: Duracion = cronometro()
+    sea t1: Duracion = temporizador()
+    sea pasado: Duracion = reloj_transcurrido(t0)
+
+    marca("reloj no retrocede", r1 >= r0)
+    marca("cronometro no retrocede", c1 >= c0)
+    marca("temporizador avanza", t1 > t0)
+    marca("transcurrido no es negativo", pasado >= intervalo(0, 0, 0))
+    marca("transcurrido es menos de un minuto", pasado < intervalo(0, 60, 0))
+    salir(0)
+}

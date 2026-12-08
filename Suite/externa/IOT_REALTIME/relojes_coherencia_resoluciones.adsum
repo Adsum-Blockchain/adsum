@@ -1,0 +1,16 @@
+#español
+funcion principal(): Vacio {
+    sea segundos = reloj()
+    sea milisegundos = cronometro()
+    sea nanosegundos = temporizador()
+    si segundos <= milisegundos {
+        si milisegundos <= nanosegundos {
+            escribir("IOT_RELOJES_COHERENTES=VERIFICADO\n")
+        } sino {
+            escribir("IOT_RELOJES_COHERENTES=FALLO\n")
+        }
+    } sino {
+        escribir("IOT_RELOJES_COHERENTES=FALLO\n")
+    }
+    salir(0)
+}

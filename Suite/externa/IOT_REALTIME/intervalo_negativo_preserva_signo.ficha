@@ -1,0 +1,3 @@
+{
+  "descripcion": "La normalización conserva el signo de duraciones negativas y reconoce equivalencias entre días, segundos y nanosegundos."
+}

@@ -1,0 +1,3 @@
+{
+  "descripcion": "Combina intervalo de dos milisegundos con reloj_transcurrido para esperar una ventana temporal mediante un bucle acotado y comprobar que se alcanza el plazo."
+}

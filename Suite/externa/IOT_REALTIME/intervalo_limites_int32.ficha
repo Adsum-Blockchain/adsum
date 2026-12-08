@@ -1,0 +1,3 @@
+{
+  "descripcion": "Construye y representa duraciones usando los extremos Int32 de días y segundos, incluyendo el mínimo negativo."
+}

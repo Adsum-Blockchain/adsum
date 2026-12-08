@@ -1,0 +1,22 @@
+#español
+funcion principal(): Vacio {
+    sea un_dia_a = intervalo(1, 0, 0)
+    sea un_dia_b = intervalo(0, 86400, 0)
+    sea dia_y_hora_a = intervalo(0, 90000, 0)
+    sea dia_y_hora_b = intervalo(1, 3600, 0)
+    sea segundo_a = intervalo(0, 1, 0)
+    sea segundo_b = intervalo(0, 0, 1000000000)
+    sea cero_a = intervalo(0, 0, 0)
+    sea cero_b = intervalo(0, 0, 0)
+    sea mutable ok = verdadero
+    si un_dia_a != un_dia_b { ok = falso }
+    si dia_y_hora_a != dia_y_hora_b { ok = falso }
+    si segundo_a != segundo_b { ok = falso }
+    si cero_a != cero_b { ok = falso }
+    si ok {
+        escribir("IOT_INTERVALO_EQUIVALENCIAS=VERIFICADO\n")
+    } sino {
+        escribir("IOT_INTERVALO_EQUIVALENCIAS=FALLO\n")
+    }
+    salir(0)
+}

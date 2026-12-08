@@ -1,0 +1,3 @@
+{
+  "descripcion": "Las lecturas sucesivas de reloj, cronómetro y temporizador mantienen un orden coherente al expresar el mismo reloj monótono con distintas resoluciones."
+}

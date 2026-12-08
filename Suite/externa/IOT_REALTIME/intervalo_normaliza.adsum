@@ -1,0 +1,23 @@
+#español
+
+/*
+    intervalo(dias, segundos, nanosegundos) crea una duracion y la
+    normaliza: los segundos que pasan de un dia suben a dias y los
+    nanosegundos que pasan de un segundo suben a segundos.
+
+    Cada linea escribe una duracion. Lo esperado se calcula con aritmetica
+    entera (86.400 s = 1 dia; 1.000.000.000 ns = 1 s), fuera de Adsum.
+*/
+
+funcion principal(): Vacio {
+    escribir(texto(intervalo(0, 0, 0)) + "\n")
+    escribir(texto(intervalo(1, 0, 0)) + "\n")
+    escribir(texto(intervalo(0, 90000, 0)) + "\n")
+    escribir(texto(intervalo(0, 86399, 999999999)) + "\n")
+    escribir(texto(intervalo(0, 1, 1500000000)) + "\n")
+    escribir(texto(intervalo(365, 3661, 5)) + "\n")
+    escribir(texto(intervalo(0 - 1, 0, 0)) + "\n")
+    escribir(texto(intervalo(0, 0 - 90, 0)) + "\n")
+    escribir(texto(intervalo(0, 0, 0 - 1)) + "\n")
+    salir(0)
+}

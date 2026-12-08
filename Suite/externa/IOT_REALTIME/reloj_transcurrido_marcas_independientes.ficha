@@ -1,0 +1,3 @@
+{
+  "descripcion": "Dos marcas independientes del temporizador conservan sus propias referencias: la marca anterior debe acumular al menos tanto tiempo transcurrido como la posterior."
+}

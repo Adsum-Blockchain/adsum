@@ -1,0 +1,18 @@
+#español
+funcion principal(): Vacio {
+    sea mutable anterior = temporizador()
+    sea mutable i: Entero32 = 0
+    sea mutable ok = verdadero
+    mientras i < 10000 {
+        sea actual = temporizador()
+        si actual < anterior { ok = falso }
+        anterior = actual
+        i = i + 1
+    }
+    si ok {
+        escribir("IOT_TEMPORIZADOR_10000=VERIFICADO\n")
+    } sino {
+        escribir("IOT_TEMPORIZADOR_10000=FALLO\n")
+    }
+    salir(0)
+}

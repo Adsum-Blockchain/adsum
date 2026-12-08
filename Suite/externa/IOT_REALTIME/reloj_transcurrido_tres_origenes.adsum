@@ -1,0 +1,22 @@
+#español
+funcion principal(): Vacio {
+    sea inicio_segundos = reloj()
+    sea inicio_milisegundos = cronometro()
+    sea inicio_nanosegundos = temporizador()
+    sea mutable n: Entero32 = 0
+    mientras n < 100000 { n = n + 1 }
+    sea desde_segundos = reloj_transcurrido(inicio_segundos)
+    sea desde_milisegundos = reloj_transcurrido(inicio_milisegundos)
+    sea desde_nanosegundos = reloj_transcurrido(inicio_nanosegundos)
+    sea cero = intervalo(0, 0, 0)
+    sea mutable ok = verdadero
+    si desde_segundos < cero { ok = falso }
+    si desde_milisegundos < cero { ok = falso }
+    si desde_nanosegundos < cero { ok = falso }
+    si ok {
+        escribir("IOT_ELAPSED_TRES_ORIGENES=VERIFICADO\n")
+    } sino {
+        escribir("IOT_ELAPSED_TRES_ORIGENES=FALLO\n")
+    }
+    salir(0)
+}

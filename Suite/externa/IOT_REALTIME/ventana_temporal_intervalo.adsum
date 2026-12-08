@@ -1,0 +1,16 @@
+#español
+funcion principal(): Vacio {
+    sea inicio = temporizador()
+    sea plazo = intervalo(0, 0, 2000000)
+    sea mutable i: Entero32 = 0
+    mientras reloj_transcurrido(inicio) < plazo && i < 10000000 {
+        i = i + 1
+    }
+    sea transcurrido = reloj_transcurrido(inicio)
+    si transcurrido >= plazo {
+        escribir("IOT_VENTANA_TEMPORAL=VERIFICADA\n")
+    } sino {
+        escribir("IOT_VENTANA_TEMPORAL=FALLO\n")
+    }
+    salir(0)
+}

@@ -1,0 +1,3 @@
+{
+  "descripcion": "clock_elapsed calcula tiempo transcurrido a partir de lecturas tomadas con las tres resoluciones disponibles y devuelve duraciones no negativas."
+}

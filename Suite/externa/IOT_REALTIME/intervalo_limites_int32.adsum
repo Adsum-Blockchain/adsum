@@ -1,0 +1,12 @@
+#español
+funcion principal(): Vacio {
+    sea dias_max = intervalo(2147483647, 0, 0)
+    sea dias_min = intervalo(-2147483647 - 1, 0, 0)
+    sea segundos_max = intervalo(0, 2147483647, 0)
+    sea segundos_min = intervalo(0, -2147483647 - 1, 0)
+    escribir("DIAS_MAX=" + texto(dias_max) + "\n")
+    escribir("DIAS_MIN=" + texto(dias_min) + "\n")
+    escribir("SEGUNDOS_MAX=" + texto(segundos_max) + "\n")
+    escribir("SEGUNDOS_MIN=" + texto(segundos_min) + "\n")
+    salir(0)
+}

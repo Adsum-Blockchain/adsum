@@ -1,0 +1,16 @@
+#español
+funcion principal(): Vacio {
+    sea inicio_antiguo = temporizador()
+    sea mutable n: Entero32 = 0
+    mientras n < 100000 { n = n + 1 }
+    sea inicio_reciente = temporizador()
+    mientras n < 200000 { n = n + 1 }
+    sea transcurrido_antiguo = reloj_transcurrido(inicio_antiguo)
+    sea transcurrido_reciente = reloj_transcurrido(inicio_reciente)
+    si transcurrido_antiguo >= transcurrido_reciente {
+        escribir("IOT_ELAPSED_MARCAS=VERIFICADO\n")
+    } sino {
+        escribir("IOT_ELAPSED_MARCAS=FALLO\n")
+    }
+    salir(0)
+}

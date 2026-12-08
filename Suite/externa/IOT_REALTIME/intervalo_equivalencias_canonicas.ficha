@@ -1,0 +1,3 @@
+{
+  "descripcion": "Distintas descomposiciones de un día, un día y una hora, un segundo y cero deben producir duraciones iguales tras la normalización."
+}
