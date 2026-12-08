@@ -1,0 +1,25 @@
+#español
+
+/*
+    fecha_en(instante, "etíope"): ocho fechas gregorianas escritas en el
+    calendario etiope (12 meses de 30 dias y un mes 13 de 5 o 6).
+
+    Incluye el milenio etiope (12 de septiembre de 2007 = 1 del mes 1 de
+    2000), la Navidad etiope (7 de enero = 29 del mes 4), y el fin de anio
+    en un anio normal (mes 13 con 5 dias) y en uno bisiesto (6 dias).
+
+    Lo esperado se calcula con la regla aritmetica del calendario etiope
+    sobre el numero de dia juliano, en Python, fuera de Adsum.
+*/
+
+funcion principal(): Vacio {
+    escribir(fecha_en(fecha(2007, 9, 12, 0, 0, 0), "etíope") + "\n")
+    escribir(fecha_en(fecha(2023, 9, 11, 0, 0, 0), "etíope") + "\n")
+    escribir(fecha_en(fecha(2023, 9, 12, 0, 0, 0), "etíope") + "\n")
+    escribir(fecha_en(fecha(2026, 1, 7, 0, 0, 0), "etíope") + "\n")
+    escribir(fecha_en(fecha(2026, 9, 10, 0, 0, 0), "etíope") + "\n")
+    escribir(fecha_en(fecha(2026, 9, 11, 0, 0, 0), "etíope") + "\n")
+    escribir(fecha_en(fecha(2026, 10, 14, 0, 0, 0), "etíope") + "\n")
+    escribir(fecha_en(fecha(1970, 1, 1, 0, 0, 0), "etíope") + "\n")
+    salir(0)
+}

@@ -1,0 +1,30 @@
+#español
+
+/*
+    El contenedor de una fecha guarda los días en 32 bits: hasta 2^32 - 1
+    días, unos 11,76 millones de años a cada lado de 2026. Lo que cae
+    fuera es NaN(TIME_OUT_OF_RANGE), con la alerta una vez; nunca otra
+    fecha ni una duración truncada.
+
+    Lo esperado se calcula con aritmética entera, fuera de Adsum:
+      - 11000000-01-01 está a 4.016.927.518 días: cabe.
+      - 12000000-01-01 está a 4.382.170.018 días: no cabe. Antes daba
+        otra fecha sin aviso.
+      - 11000000-01-01 más 2.000.000.000 días pasa de 2^32 - 1: no cabe.
+      - De -5000000-01-01 a 5000000-01-01 hay 3.652.425.000 días: cabe.
+      - De -11000000-01-01 a 11000000-01-01 hay 8.035.335.000 días: no
+        cabe, aunque las dos fechas sí caben.
+*/
+
+funcion principal(): Vacio {
+    sea lejos: Instante = fecha(11000000, 1, 1, 0, 0, 0)
+    sea atras: Instante = fecha(0 - 11000000, 1, 1, 0, 0, 0)
+    escribir(fecha_iso(lejos) + "\n")
+    escribir(fecha_iso(avanzar(lejos, intervalo(1, 0, 0))) + "\n")
+    escribir(fecha_iso(fecha(12000000, 1, 1, 0, 0, 0)) + "\n")
+    escribir(fecha_iso(fecha(0 - 12000000, 1, 1, 0, 0, 0)) + "\n")
+    escribir(fecha_iso(avanzar(lejos, intervalo(2000000000, 0, 0))) + "\n")
+    escribir(texto(distancia(fecha(5000000, 1, 1, 0, 0, 0), fecha(0 - 5000000, 1, 1, 0, 0, 0))) + "\n")
+    escribir(texto(distancia(lejos, atras)) + "\n")
+    salir(0)
+}

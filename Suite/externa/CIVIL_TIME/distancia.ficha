@@ -1,0 +1,3 @@
+{
+    "descripcion": "distancia: a menos b con signo, y distancia(avanzar(f, d), f) devuelve d"
+}

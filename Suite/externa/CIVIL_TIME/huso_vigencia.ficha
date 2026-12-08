@@ -1,0 +1,3 @@
+{
+    "descripcion": "La vigencia de un huso es [desde, hasta): dentro, la fecha local con su desfase; fuera, la fecha en UTC con la marca UTC y la vigencia escrita. Un huso devuelto por una función sobrevive, y mil husos en un bucle no agotan su arena"
+}

@@ -1,0 +1,9 @@
+2026-12-05 UTC
+2026-12-05 UTC
+2026-12-05 UTC
+2026-12-05 UTC
+2026-12-04 UTC-05:00
+Se pidió un huso horario que no vale: un desfase de un día o más, un desfase con fracción de segundo, o una vigencia que no termina después de empezar. El huso es un NaN, nunca un desfase recortado ni una vigencia inventada; las fechas que lo usen se escriben en UTC, con la marca UTC. Revisa el desfase y la vigencia.
+2026-12-05 UTC
+Se pidió una fecha u hora que no existe en el calendario que la lee: un mes fuera de 1 a 12, un día que su mes no tiene (el 29 de febrero de 1700 no existe en gregoriano; el de 1500 sí existe en juliano), o una hora, minuto o segundo fuera de rango. El valor es un NaN, nunca una fecha corrida a otro día. Revisa la fecha de origen.
+Se pidió una fecha u hora que no existe en el calendario que la lee: un mes fuera de 1 a 12, un día que su mes no tiene (el 29 de febrero de 1700 no existe en gregoriano; el de 1500 sí existe en juliano), o una hora, minuto o segundo fuera de rango. El valor es un NaN, nunca una fecha corrida a otro día. Revisa la fecha de origen.

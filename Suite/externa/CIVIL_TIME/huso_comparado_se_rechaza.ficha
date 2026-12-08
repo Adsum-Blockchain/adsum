@@ -1,0 +1,4 @@
+{
+    "descripcion": "Dos husos horarios no se comparan con ==: el compilador lo rechaza y dice cómo saber si son el mismo",
+    "compila": false
+}

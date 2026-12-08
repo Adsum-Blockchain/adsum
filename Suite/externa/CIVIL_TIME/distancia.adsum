@@ -1,0 +1,30 @@
+#español
+
+/*
+    distancia(a, b) es a menos b, con signo (date_spec, seccion 6): es
+    positiva cuando el PRIMER instante es el posterior.
+
+    Siete restas de instantes (en los dos ordenes, de un instante consigo
+    mismo, de 1970 a 2026 y por febrero bisiesto y no bisiesto) y la
+    propiedad del spec: distancia(avanzar(f, d), f) devuelve d, para
+    cuatro duraciones entre un nanosegundo y 162.187 dias.
+
+    Lo esperado se calcula con datetime de la biblioteca estandar de
+    Python y aritmetica entera, fuera de Adsum.
+*/
+
+funcion principal(): Vacio {
+    escribir(texto(distancia(fecha(2026, 1, 2, 1, 0, 0), fecha(2026, 1, 1, 0, 0, 0))) + "\n")
+    escribir(texto(distancia(fecha(2026, 1, 1, 0, 0, 0), fecha(2026, 1, 2, 1, 0, 0))) + "\n")
+    escribir(texto(distancia(fecha(2026, 6, 15, 12, 0, 34), fecha(2026, 6, 15, 12, 0, 34))) + "\n")
+    escribir(texto(distancia(fecha(2026, 11, 10, 0, 0, 0), fecha(1970, 1, 1, 0, 0, 0))) + "\n")
+    escribir(texto(distancia(fecha(1970, 1, 1, 0, 0, 0), fecha(2026, 11, 10, 0, 0, 0))) + "\n")
+    escribir(texto(distancia(fecha(2026, 3, 1, 0, 0, 0), fecha(2026, 2, 28, 23, 59, 59))) + "\n")
+    escribir(texto(distancia(fecha(2028, 3, 1, 0, 0, 0), fecha(2028, 2, 28, 0, 0, 0))) + "\n")
+    sea base: Instante = fecha(2026, 6, 15, 12, 0, 34)
+    escribir(texto(distancia(avanzar(base, intervalo(0, 0, 1)), base)) + "\n")
+    escribir(texto(distancia(avanzar(base, intervalo(0, 3600, 0)), base)) + "\n")
+    escribir(texto(distancia(avanzar(base, intervalo(1, 0, 0)), base)) + "\n")
+    escribir(texto(distancia(avanzar(base, intervalo(162187, 45, 999999999)), base)) + "\n")
+    salir(0)
+}

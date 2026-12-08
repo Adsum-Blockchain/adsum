@@ -1,0 +1,23 @@
+#español
+
+/*
+    El ejemplo del astronomo (gregorian_julian_spec): del 10 de julio de
+    1582 juliano al 8 de agosto de 2026 gregoriano hay 162187 dias. La
+    resta ingenua, con las dos fechas como gregorianas, da 162197: los
+    10 dias de diferencia son los que salto la reforma.
+
+      - avanzar 162187 dias desde el 10 de julio de 1582 da el 8 de
+        agosto de 2026
+      - retroceder 162187 dias desde el 8 de agosto de 2026 da el 10 de
+        julio de 1582, con su marca "Juliano"
+      - avanzar 162197 dias, la cuenta ingenua, se pasa 10 dias
+
+    Lo esperado sale de gregorian_julian_spec, en Python, fuera de Adsum.
+*/
+
+funcion principal(): Vacio {
+    escribir(fecha_iso(avanzar(fecha(1582, 7, 10, 0, 0, 0), intervalo(162187, 0, 0))) + "\n")
+    escribir(fecha_iso(avanzar(fecha(2026, 8, 8, 0, 0, 0), intervalo(0 - 162187, 0, 0))) + "\n")
+    escribir(fecha_iso(avanzar(fecha(1582, 7, 10, 0, 0, 0), intervalo(162197, 0, 0))) + "\n")
+    salir(0)
+}

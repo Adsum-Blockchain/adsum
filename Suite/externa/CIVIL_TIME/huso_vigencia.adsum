@@ -1,0 +1,50 @@
+#español
+
+/*
+    La vigencia de un huso horario siempre tiene principio y fin, y es
+    [desde, hasta): el horario de verano de Nueva York en 2026, UTC-04:00,
+    rige desde las 07:00 UTC del 8 de marzo hasta las 06:00 UTC del 1 de
+    noviembre. Dentro, fecha_local escribe la fecha local con su desfase;
+    fuera, la fecha en UTC con la marca UTC y la vigencia del huso, para
+    que nadie lea como local una fecha que no lo es. El instante de desde
+    ya es del huso; el de hasta, ya no.
+
+    Los dos husos del año los devuelven funciones: el huso guarda copias
+    de su vigencia, así que sobrevive a la función que lo creó. Un huso
+    nuevo en cada vuelta de un bucle de mil tampoco agota su arena.
+
+    Lo esperado sale de atime/utc_offset_spec.py y date_iso_spec, en
+    Python, fuera de Adsum.
+*/
+
+funcion verano_2026(): Huso {
+    retornar huso_horario(intervalo(0, -14400, 0), fecha(2026, 3, 8, 7, 0, 0), fecha(2026, 11, 1, 6, 0, 0))
+}
+
+funcion invierno_2026(): Huso {
+    retornar huso_horario(intervalo(0, -18000, 0), fecha(2026, 11, 1, 6, 0, 0), fecha(2027, 3, 14, 7, 0, 0))
+}
+
+funcion principal(): Vacio {
+    sea verano: Huso = verano_2026()
+    sea invierno: Huso = invierno_2026()
+    escribir(texto(verano) + "\n")
+    escribir(texto(invierno) + "\n")
+    escribir(fecha_local(fecha(2026, 3, 8, 6, 59, 59), verano) + "\n")
+    escribir(fecha_local(fecha(2026, 3, 8, 7, 0, 0), verano) + "\n")
+    escribir(fecha_local(fecha(2026, 7, 4, 3, 30, 0), verano) + "\n")
+    escribir(fecha_local(fecha(2026, 11, 1, 5, 59, 59), verano) + "\n")
+    escribir(fecha_local(fecha(2026, 11, 1, 6, 0, 0), verano) + "\n")
+    escribir(fecha_local(fecha(2026, 11, 1, 6, 0, 0), invierno) + "\n")
+    escribir(fecha_local(fecha(2026, 12, 25, 3, 0, 0), invierno) + "\n")
+    escribir(fecha_local(fecha(2027, 3, 14, 7, 0, 0), invierno) + "\n")
+    sea mutable i: Entero32 = 0
+    sea mutable ultima: Texto = ""
+    mientras i < 1000 {
+        sea vuelta: Huso = huso_horario(intervalo(0, -18000, 0), fecha(2026, 1, 1, 0, 0, 0), fecha(2027, 1, 1, 0, 0, 0))
+        ultima = fecha_local(fecha(2026, 6, 1, 2, 0, 0), vuelta)
+        i = i + 1
+    }
+    escribir(ultima + "\n")
+    salir(0)
+}

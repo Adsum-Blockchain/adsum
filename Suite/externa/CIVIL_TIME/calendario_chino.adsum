@@ -1,0 +1,36 @@
+#español
+
+/*
+    fecha_en(instante, "chino"): diecisiete fiestas chinas, cada una en su
+    fecha gregoriana publicada, deben caer en su dia del calendario chino:
+
+      Anio Nuevo           dia 1 del mes 1     2024 a 2028
+      Barcos del Dragon    dia 5 del mes 5     2024 a 2027
+      Medio Otonio         dia 15 del mes 8    2024 a 2030
+      Doble Nueve          dia 9 del mes 9     2026
+
+    El calendario chino es astronomico (lunas nuevas y terminos solares),
+    asi que lo esperado no se calcula: son las fechas publicadas de esas
+    fiestas, fuera de Adsum.
+*/
+
+funcion principal(): Vacio {
+    escribir(fecha_en(fecha(2024, 2, 10, 0, 0, 0), "chino") + "\n")
+    escribir(fecha_en(fecha(2025, 1, 29, 0, 0, 0), "chino") + "\n")
+    escribir(fecha_en(fecha(2026, 2, 17, 0, 0, 0), "chino") + "\n")
+    escribir(fecha_en(fecha(2027, 2, 6, 0, 0, 0), "chino") + "\n")
+    escribir(fecha_en(fecha(2028, 1, 26, 0, 0, 0), "chino") + "\n")
+    escribir(fecha_en(fecha(2024, 6, 10, 0, 0, 0), "chino") + "\n")
+    escribir(fecha_en(fecha(2025, 5, 31, 0, 0, 0), "chino") + "\n")
+    escribir(fecha_en(fecha(2026, 6, 19, 0, 0, 0), "chino") + "\n")
+    escribir(fecha_en(fecha(2027, 6, 9, 0, 0, 0), "chino") + "\n")
+    escribir(fecha_en(fecha(2024, 9, 17, 0, 0, 0), "chino") + "\n")
+    escribir(fecha_en(fecha(2025, 10, 6, 0, 0, 0), "chino") + "\n")
+    escribir(fecha_en(fecha(2026, 9, 25, 0, 0, 0), "chino") + "\n")
+    escribir(fecha_en(fecha(2027, 9, 15, 0, 0, 0), "chino") + "\n")
+    escribir(fecha_en(fecha(2028, 10, 3, 0, 0, 0), "chino") + "\n")
+    escribir(fecha_en(fecha(2029, 9, 22, 0, 0, 0), "chino") + "\n")
+    escribir(fecha_en(fecha(2030, 9, 12, 0, 0, 0), "chino") + "\n")
+    escribir(fecha_en(fecha(2026, 10, 18, 0, 0, 0), "chino") + "\n")
+    salir(0)
+}

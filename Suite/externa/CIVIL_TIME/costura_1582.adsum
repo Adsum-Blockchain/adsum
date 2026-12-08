@@ -1,0 +1,38 @@
+#español
+
+/*
+    La fecha civil real cruza sola sus dos fronteras (date_iso_spec,
+    puerta 1): desde el 15 de octubre de 1582 rige el gregoriano y se
+    escribe sin marca; desde el 1 de enero del anio 8 juliano hasta la
+    reforma rige el juliano, con la marca "Juliano"; antes, el gregoriano
+    proleptico con la marca "Gregoriano equivalente". fecha() lee lo
+    tecleado en ese mismo calendario (read_civil_date): lo que se teclea
+    es lo que se ve.
+
+      - el 15 de octubre de 1582 es el primer dia gregoriano
+      - el dia anterior es el 4 de octubre de 1582 juliano
+      - el 3 de agosto de 926 juliano (el 8 de agosto en gregoriano
+        proleptico)
+      - el 12 de octubre de 1492 juliano, la fecha con que se conoce la
+        llegada de Colon (el 21 en gregoriano proleptico)
+      - el 1 de enero del anio 1 es anterior al juliano: equivalente
+      - el 1 de enero del anio 8 es el primer dia juliano (el 30 de
+        diciembre del 7 en gregoriano proleptico); el 29 de diciembre del
+        7 es el ultimo dia equivalente
+      - el anio 150 a.C. se escribe con su signo astronomico: -149
+
+    Lo esperado se calcula con la conversion aritmetica al calendario
+    juliano sobre el numero de dia juliano, en Python, fuera de Adsum.
+*/
+
+funcion principal(): Vacio {
+    escribir(fecha_iso(fecha(1582, 10, 15, 0, 0, 0)) + "\n")
+    escribir(fecha_iso(avanzar(fecha(1582, 10, 15, 0, 0, 0), intervalo(0 - 1, 0, 0))) + "\n")
+    escribir(fecha_iso(fecha(926, 8, 3, 0, 0, 0)) + "\n")
+    escribir(fecha_iso(fecha(1492, 10, 12, 0, 0, 0)) + "\n")
+    escribir(fecha_iso(fecha(1, 1, 1, 0, 0, 0)) + "\n")
+    escribir(fecha_iso(fecha(8, 1, 1, 0, 0, 0)) + "\n")
+    escribir(fecha_iso(fecha(7, 12, 29, 0, 0, 0)) + "\n")
+    escribir(fecha_iso(fecha(0 - 149, 1, 1, 0, 0, 0)) + "\n")
+    salir(0)
+}

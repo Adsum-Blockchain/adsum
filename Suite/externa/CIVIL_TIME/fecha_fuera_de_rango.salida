@@ -1,0 +1,7 @@
+11000000-01-01
+11000000-01-02
+Un instante a más de 4 294 967 295 días de 2026, o una duración de más de 4 294 967 295 días (unos 11,76 millones de años), no cabe en el contenedor: una fecha fuera de ese rango, una fecha avanzada más allá de él o la distancia entre dos fechas de extremos opuestos. El valor es un NaN, nunca una fecha ni una duración truncadas. Revisa la fecha o la duración de origen.
+Un instante a más de 4 294 967 295 días de 2026, o una duración de más de 4 294 967 295 días (unos 11,76 millones de años), no cabe en el contenedor: una fecha fuera de ese rango, una fecha avanzada más allá de él o la distancia entre dos fechas de extremos opuestos. El valor es un NaN, nunca una fecha ni una duración truncadas. Revisa la fecha o la duración de origen.
+Un instante a más de 4 294 967 295 días de 2026, o una duración de más de 4 294 967 295 días (unos 11,76 millones de años), no cabe en el contenedor: una fecha fuera de ese rango, una fecha avanzada más allá de él o la distancia entre dos fechas de extremos opuestos. El valor es un NaN, nunca una fecha ni una duración truncadas. Revisa la fecha o la duración de origen.
+3652425000d 00:00:00.000000000
+Un instante a más de 4 294 967 295 días de 2026, o una duración de más de 4 294 967 295 días (unos 11,76 millones de años), no cabe en el contenedor: una fecha fuera de ese rango, una fecha avanzada más allá de él o la distancia entre dos fechas de extremos opuestos. El valor es un NaN, nunca una fecha ni una duración truncadas. Revisa la fecha o la duración de origen.

@@ -1,0 +1,31 @@
+#español
+
+/*
+    fecha_en(instante, "persa"): trece fechas gregorianas escritas en el
+    calendario persa (solar hijri): siete anios nuevos (Nowruz, dia 1 del
+    mes 1) de 1402 a 1407 y 1437, cinco visperas y un dia de octubre.
+
+    Lo esperado son las fechas publicadas de Nowruz y, dia por dia, la
+    regla de 33 anios de Borkowski calculada en Python, fuera de Adsum.
+
+    Incluye el anio persa 1404: el anio nuevo llego a las 12:31:30 del
+    30 de Esfand de 1403, despues del mediodia de Teheran, asi que 1403
+    tuvo 30 de Esfand y 1404 empezo el 21 de marzo de 2025.
+*/
+
+funcion principal(): Vacio {
+    escribir(fecha_en(fecha(2023, 3, 21, 0, 0, 0), "persa") + "\n")
+    escribir(fecha_en(fecha(2024, 3, 19, 0, 0, 0), "persa") + "\n")
+    escribir(fecha_en(fecha(2024, 3, 20, 0, 0, 0), "persa") + "\n")
+    escribir(fecha_en(fecha(2025, 3, 20, 0, 0, 0), "persa") + "\n")
+    escribir(fecha_en(fecha(2025, 3, 21, 0, 0, 0), "persa") + "\n")
+    escribir(fecha_en(fecha(2026, 3, 20, 0, 0, 0), "persa") + "\n")
+    escribir(fecha_en(fecha(2026, 3, 21, 0, 0, 0), "persa") + "\n")
+    escribir(fecha_en(fecha(2026, 10, 14, 0, 0, 0), "persa") + "\n")
+    escribir(fecha_en(fecha(2027, 3, 20, 0, 0, 0), "persa") + "\n")
+    escribir(fecha_en(fecha(2027, 3, 21, 0, 0, 0), "persa") + "\n")
+    escribir(fecha_en(fecha(2028, 3, 20, 0, 0, 0), "persa") + "\n")
+    escribir(fecha_en(fecha(2058, 3, 20, 0, 0, 0), "persa") + "\n")
+    escribir(fecha_en(fecha(2058, 3, 21, 0, 0, 0), "persa") + "\n")    
+    salir(0)
+}

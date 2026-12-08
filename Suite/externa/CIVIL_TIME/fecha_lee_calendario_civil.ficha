@@ -1,0 +1,4 @@
+{
+    "descripcion": "fecha() lee lo tecleado en el calendario civil real que regía ese nombre y fecha_iso lo devuelve tal cual, con las dos costuras marcadas, también en fecha_en fuera de la vigencia del calendario pedido; una fecha que no existe es un NaN con la alerta una vez, nunca otro día",
+    "avisos": 1
+}

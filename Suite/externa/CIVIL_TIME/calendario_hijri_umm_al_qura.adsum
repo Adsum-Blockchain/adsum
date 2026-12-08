@@ -1,0 +1,35 @@
+#español
+
+/*
+    fecha_en(instante, "hijri") en los bordes de la tabla Umm al-Qura.
+
+      - 1-ago-1924: primer dia de la tabla (1 Muharram 1343)
+      - 23 y 24-abr-1925: el mes 9 de 1343 tuvo 28 dias, tal como se
+        publico en el periodico Umm al-Qura
+      - 6 y 7-dic-1926: el mes 5 de 1345 tuvo 31 dias, tal como se
+        publico
+      - 1-mar-2025, 18-feb-2026: 1 de Ramadan de 1446 y de 1447
+      - 16-jun-2026: Anio Nuevo de 1448
+      - 16-nov-2077: ultimo dia de la tabla (30 Dhu al-Hijja 1500)
+      - 17-nov-2077: primer dia del tabular (1 Muharram 1501), que cae
+        justo al dia siguiente; desde ahi la marca dice "Hijri tabular"
+      - 1-ene-2100: tabular
+
+    Lo esperado sale de la biblioteca hijridate (publicaciones oficiales
+    del Umm al-Qura) y de la regla tabular, en Python, fuera de Adsum.
+*/
+
+funcion principal(): Vacio {
+    escribir(fecha_en(fecha(1924, 8, 1, 0, 0, 0), "hijri") + "\n")
+    escribir(fecha_en(fecha(1925, 4, 23, 0, 0, 0), "hijri") + "\n")
+    escribir(fecha_en(fecha(1925, 4, 24, 0, 0, 0), "hijri") + "\n")
+    escribir(fecha_en(fecha(1926, 12, 6, 0, 0, 0), "hijri") + "\n")
+    escribir(fecha_en(fecha(1926, 12, 7, 0, 0, 0), "hijri") + "\n")
+    escribir(fecha_en(fecha(2025, 3, 1, 0, 0, 0), "hijri") + "\n")
+    escribir(fecha_en(fecha(2026, 2, 18, 0, 0, 0), "hijri") + "\n")
+    escribir(fecha_en(fecha(2026, 6, 16, 0, 0, 0), "hijri") + "\n")
+    escribir(fecha_en(fecha(2077, 11, 16, 0, 0, 0), "hijri") + "\n")
+    escribir(fecha_en(fecha(2077, 11, 17, 0, 0, 0), "hijri") + "\n")
+    escribir(fecha_en(fecha(2100, 1, 1, 0, 0, 0), "hijri") + "\n")
+    salir(0)
+}

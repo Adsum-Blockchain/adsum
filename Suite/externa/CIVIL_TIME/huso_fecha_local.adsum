@@ -1,0 +1,47 @@
+#español
+
+/*
+    huso_horario(desfase, desde, hasta) y fecha_local: el mismo instante,
+    las 23:18 UTC del 8 de agosto de 2026, en cuatro husos sin cambio de
+    hora (vigencia de 1900 a 2100). En Colombia (UTC-05:00) sigue siendo
+    el 8; en Etiopía (UTC+03:00) y en la India (UTC+05:30) ya es el 9. El
+    instante no cambia: fecha_iso sigue escribiendo la fecha UTC.
+
+    fecha_en_local escribe en un calendario con bandera, literal o en una
+    variable: en etíope es el 2 de Nehasé de 2018 desde Colombia y el 3
+    desde Etiopía (atime/README.md, §5).
+
+    Un desfase con segundos se escribe con ellos: la hora media de Bogotá
+    (BMT), -04:56:16, que rigió de 1884 a 1914 según la base de zonas
+    horarias (tzdb). Fuera de su vigencia, la fecha va en UTC, con la
+    marca UTC y la vigencia del huso.
+
+    Lo esperado sale de atime/utc_offset_spec.py y date_iso_spec, en
+    Python, fuera de Adsum.
+*/
+
+funcion principal(): Vacio {
+    sea desde = fecha(1900, 1, 1, 0, 0, 0)
+    sea hasta = fecha(2100, 1, 1, 0, 0, 0)
+    sea colombia: Huso = huso_horario(intervalo(0, -18000, 0), desde, hasta)
+    sea etiopia: Huso = huso_horario(intervalo(0, 10800, 0), desde, hasta)
+    sea india: Huso = huso_horario(intervalo(0, 19800, 0), desde, hasta)
+    sea greenwich: Huso = huso_horario(intervalo(0, 0, 0), desde, hasta)
+    sea bogota: Huso = huso_horario(intervalo(0, -17776, 0), fecha(1884, 3, 13, 4, 56, 16), fecha(1914, 11, 23, 4, 56, 16))
+    sea cal = "persa"
+    sea momento = fecha(2026, 8, 8, 23, 18, 0)
+    escribir(fecha_iso(momento) + "\n")
+    escribir(fecha_local(momento, colombia) + "\n")
+    escribir(fecha_local(momento, etiopia) + "\n")
+    escribir(fecha_local(momento, india) + "\n")
+    escribir(fecha_local(momento, greenwich) + "\n")
+    escribir(fecha_en_local(momento, "etíope", colombia) + "\n")
+    escribir(fecha_en_local(momento, "etíope", etiopia) + "\n")
+    escribir(fecha_en_local(momento, cal, india) + "\n")
+    escribir(fecha_local(fecha(2026, 1, 1, 2, 0, 0), colombia) + "\n")
+    escribir(texto(colombia) + "\n")
+    escribir(fecha_local(fecha(1900, 1, 1, 3, 0, 0), bogota) + "\n")
+    escribir(texto(bogota) + "\n")
+    escribir(fecha_local(momento, bogota) + "\n")
+    salir(0)
+}

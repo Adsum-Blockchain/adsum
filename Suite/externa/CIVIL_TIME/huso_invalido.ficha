@@ -1,0 +1,4 @@
+{
+    "descripcion": "Un desfase de un día o más, con fracción de segundo, o una vigencia vacía o al revés dan un huso NaN(TIME_OFFSET_INVALID) con la alerta una vez; las fechas con ese huso van en UTC y texto escribe el NaN, nunca un desfase recortado",
+    "avisos": 2
+}

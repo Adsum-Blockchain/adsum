@@ -1,0 +1,30 @@
+#español
+
+/*
+    fecha_en(instante, "gregoriano") y fecha_en(instante, "juliano"): el
+    programador nombra el calendario (Puerta 2). Como cualquier otro
+    calendario pedido, lleva su marca y, fuera de su vigencia, responde con
+    la fecha civil real y la vigencia del calendario pedido.
+
+      - gregoriano: vigente desde el 15-oct-1582
+      - juliano: vigente del 1-ene-8 al 4-oct-1582 (juliano)
+      - fecha_iso sigue sin marca para el gregoriano (Puerta 1)
+      - el 14 de octubre de 1582 es un nombre de la transicion: fuera de
+        la vigencia del gregoriano se escribe como se tecleo
+
+    Lo esperado sale de date_iso_spec, en Python, fuera de Adsum.
+*/
+
+funcion principal(): Vacio {
+    escribir(fecha_en(fecha(2026, 11, 30, 0, 0, 0), "gregoriano") + "\n")
+    escribir(fecha_en(fecha(1582, 10, 15, 0, 0, 0), "gregoriano") + "\n")
+    escribir(fecha_en(fecha(1582, 10, 14, 0, 0, 0), "gregoriano") + "\n")
+    escribir(fecha_en(fecha(926, 8, 3, 0, 0, 0), "gregoriano") + "\n")
+    escribir(fecha_en(fecha(926, 8, 3, 0, 0, 0), "juliano") + "\n")
+    escribir(fecha_en(fecha(1582, 10, 14, 0, 0, 0), "juliano") + "\n")
+    escribir(fecha_en(fecha(1582, 10, 15, 0, 0, 0), "juliano") + "\n")
+    escribir(fecha_en(fecha(2026, 11, 30, 0, 0, 0), "juliano") + "\n")
+    escribir(fecha_en(fecha(7, 12, 29, 0, 0, 0), "juliano") + "\n")
+    escribir(fecha_iso(fecha(2026, 11, 30, 0, 0, 0)) + "\n")
+    salir(0)
+}

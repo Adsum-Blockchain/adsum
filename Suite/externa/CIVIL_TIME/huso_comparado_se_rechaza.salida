@@ -1,0 +1,2 @@
+Error. Los husos horarios no se comparan con '==': un Huso es un desfase con su vigencia, no un valor con orden. Para saber si dos son el mismo, compara el texto de cada uno.
+  --> huso_comparado_se_rechaza.adsum:15

@@ -1,0 +1,4 @@
+{
+    "descripcion": "fecha_en con el calendario en una variable: el nombre se reconoce sin distinguir mayúsculas, y un nombre que no es un calendario de Adsum da la fecha civil real con su marca, nunca un calendario inventado",
+    "avisos": 1
+}

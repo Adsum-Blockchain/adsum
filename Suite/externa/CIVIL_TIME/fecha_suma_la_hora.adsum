@@ -1,0 +1,49 @@
+#español
+
+/*
+    Donde esta el defecto de las fechas con hora anteriores a 2026.
+
+    fecha(anio, mes, dia, hora, minuto, segundo) tiene que dar la
+    medianoche de ese dia MAS la hora. Para comprobarlo sin depender de
+    como se escribe una fecha, se mide con distancia(): el instante con
+    hora menos la medianoche del mismo dia tiene que ser exactamente esa
+    hora, y el dia tiene que seguir siendo el mismo.
+
+    Seis dias: dos de 2026 y cuatro anteriores (el ultimo de 2025, un 29
+    de febrero, el 1 de enero de 1970 y 1900). Tres horas en cada uno:
+    un segundo despues de medianoche, mediodia y el ultimo segundo.
+
+    Al final, el control: la misma hora llegando con avanzar() desde la
+    medianoche. Si este control da bien y lo de arriba no, el defecto esta
+    en fecha() y no en avanzar, distancia ni fecha_iso.
+
+    Lo esperado es aritmetica y el calendario de datetime de Python.
+*/
+
+funcion principal(): Vacio {
+    escribir("2026-03-01 00:00:01: " + texto(distancia(fecha(2026, 3, 1, 0, 0, 1), fecha(2026, 3, 1, 0, 0, 0))) + " despues de medianoche, dia " + fecha_iso(fecha(2026, 3, 1, 0, 0, 1)) + "\n")
+    escribir("2026-03-01 12:00:00: " + texto(distancia(fecha(2026, 3, 1, 12, 0, 0), fecha(2026, 3, 1, 0, 0, 0))) + " despues de medianoche, dia " + fecha_iso(fecha(2026, 3, 1, 12, 0, 0)) + "\n")
+    escribir("2026-03-01 23:59:59: " + texto(distancia(fecha(2026, 3, 1, 23, 59, 59), fecha(2026, 3, 1, 0, 0, 0))) + " despues de medianoche, dia " + fecha_iso(fecha(2026, 3, 1, 23, 59, 59)) + "\n")
+    escribir("2026-01-01 00:00:01: " + texto(distancia(fecha(2026, 1, 1, 0, 0, 1), fecha(2026, 1, 1, 0, 0, 0))) + " despues de medianoche, dia " + fecha_iso(fecha(2026, 1, 1, 0, 0, 1)) + "\n")
+    escribir("2026-01-01 12:00:00: " + texto(distancia(fecha(2026, 1, 1, 12, 0, 0), fecha(2026, 1, 1, 0, 0, 0))) + " despues de medianoche, dia " + fecha_iso(fecha(2026, 1, 1, 12, 0, 0)) + "\n")
+    escribir("2026-01-01 23:59:59: " + texto(distancia(fecha(2026, 1, 1, 23, 59, 59), fecha(2026, 1, 1, 0, 0, 0))) + " despues de medianoche, dia " + fecha_iso(fecha(2026, 1, 1, 23, 59, 59)) + "\n")
+    escribir("2025-12-31 00:00:01: " + texto(distancia(fecha(2025, 12, 31, 0, 0, 1), fecha(2025, 12, 31, 0, 0, 0))) + " despues de medianoche, dia " + fecha_iso(fecha(2025, 12, 31, 0, 0, 1)) + "\n")
+    escribir("2025-12-31 12:00:00: " + texto(distancia(fecha(2025, 12, 31, 12, 0, 0), fecha(2025, 12, 31, 0, 0, 0))) + " despues de medianoche, dia " + fecha_iso(fecha(2025, 12, 31, 12, 0, 0)) + "\n")
+    escribir("2025-12-31 23:59:59: " + texto(distancia(fecha(2025, 12, 31, 23, 59, 59), fecha(2025, 12, 31, 0, 0, 0))) + " despues de medianoche, dia " + fecha_iso(fecha(2025, 12, 31, 23, 59, 59)) + "\n")
+    escribir("2000-02-29 00:00:01: " + texto(distancia(fecha(2000, 2, 29, 0, 0, 1), fecha(2000, 2, 29, 0, 0, 0))) + " despues de medianoche, dia " + fecha_iso(fecha(2000, 2, 29, 0, 0, 1)) + "\n")
+    escribir("2000-02-29 12:00:00: " + texto(distancia(fecha(2000, 2, 29, 12, 0, 0), fecha(2000, 2, 29, 0, 0, 0))) + " despues de medianoche, dia " + fecha_iso(fecha(2000, 2, 29, 12, 0, 0)) + "\n")
+    escribir("2000-02-29 23:59:59: " + texto(distancia(fecha(2000, 2, 29, 23, 59, 59), fecha(2000, 2, 29, 0, 0, 0))) + " despues de medianoche, dia " + fecha_iso(fecha(2000, 2, 29, 23, 59, 59)) + "\n")
+    escribir("1970-01-01 00:00:01: " + texto(distancia(fecha(1970, 1, 1, 0, 0, 1), fecha(1970, 1, 1, 0, 0, 0))) + " despues de medianoche, dia " + fecha_iso(fecha(1970, 1, 1, 0, 0, 1)) + "\n")
+    escribir("1970-01-01 12:00:00: " + texto(distancia(fecha(1970, 1, 1, 12, 0, 0), fecha(1970, 1, 1, 0, 0, 0))) + " despues de medianoche, dia " + fecha_iso(fecha(1970, 1, 1, 12, 0, 0)) + "\n")
+    escribir("1970-01-01 23:59:59: " + texto(distancia(fecha(1970, 1, 1, 23, 59, 59), fecha(1970, 1, 1, 0, 0, 0))) + " despues de medianoche, dia " + fecha_iso(fecha(1970, 1, 1, 23, 59, 59)) + "\n")
+    escribir("1900-03-01 00:00:01: " + texto(distancia(fecha(1900, 3, 1, 0, 0, 1), fecha(1900, 3, 1, 0, 0, 0))) + " despues de medianoche, dia " + fecha_iso(fecha(1900, 3, 1, 0, 0, 1)) + "\n")
+    escribir("1900-03-01 12:00:00: " + texto(distancia(fecha(1900, 3, 1, 12, 0, 0), fecha(1900, 3, 1, 0, 0, 0))) + " despues de medianoche, dia " + fecha_iso(fecha(1900, 3, 1, 12, 0, 0)) + "\n")
+    escribir("1900-03-01 23:59:59: " + texto(distancia(fecha(1900, 3, 1, 23, 59, 59), fecha(1900, 3, 1, 0, 0, 0))) + " despues de medianoche, dia " + fecha_iso(fecha(1900, 3, 1, 23, 59, 59)) + "\n")
+    escribir("2026-03-01 medianoche + 12 h con avanzar: dia " + fecha_iso(avanzar(fecha(2026, 3, 1, 0, 0, 0), intervalo(0, 43200, 0))) + "\n")
+    escribir("2026-01-01 medianoche + 12 h con avanzar: dia " + fecha_iso(avanzar(fecha(2026, 1, 1, 0, 0, 0), intervalo(0, 43200, 0))) + "\n")
+    escribir("2025-12-31 medianoche + 12 h con avanzar: dia " + fecha_iso(avanzar(fecha(2025, 12, 31, 0, 0, 0), intervalo(0, 43200, 0))) + "\n")
+    escribir("2000-02-29 medianoche + 12 h con avanzar: dia " + fecha_iso(avanzar(fecha(2000, 2, 29, 0, 0, 0), intervalo(0, 43200, 0))) + "\n")
+    escribir("1970-01-01 medianoche + 12 h con avanzar: dia " + fecha_iso(avanzar(fecha(1970, 1, 1, 0, 0, 0), intervalo(0, 43200, 0))) + "\n")
+    escribir("1900-03-01 medianoche + 12 h con avanzar: dia " + fecha_iso(avanzar(fecha(1900, 3, 1, 0, 0, 0), intervalo(0, 43200, 0))) + "\n")
+    salir(0)
+}

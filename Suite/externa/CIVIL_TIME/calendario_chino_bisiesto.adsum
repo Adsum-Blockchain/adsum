@@ -1,0 +1,25 @@
+#español
+
+/*
+    fecha_en(instante, "chino") en el mes bisiesto de 2025: el sexto mes
+    se repite del 25 de julio al 22 de agosto de 2025 (29 dias). El
+    numero del mes no cambia; lo dice la segunda palabra, "bisiesto".
+
+      - 24-jul-2025: ultimo dia del sexto mes comun
+      - 25-jul-2025: primer dia del sexto mes bisiesto
+      - 1-ago-2025: dia 8 del sexto mes bisiesto
+      - 22-ago-2025: ultimo dia del sexto mes bisiesto
+      - 23-ago-2025: primer dia del septimo mes
+
+    Lo esperado son las fechas publicadas de ese mes bisiesto, fuera de
+    Adsum.
+*/
+
+funcion principal(): Vacio {
+    escribir(fecha_en(fecha(2025, 7, 24, 0, 0, 0), "chino") + "\n")
+    escribir(fecha_en(fecha(2025, 7, 25, 0, 0, 0), "chino") + "\n")
+    escribir(fecha_en(fecha(2025, 8, 1, 0, 0, 0), "chino") + "\n")
+    escribir(fecha_en(fecha(2025, 8, 22, 0, 0, 0), "chino") + "\n")
+    escribir(fecha_en(fecha(2025, 8, 23, 0, 0, 0), "chino") + "\n")
+    salir(0)
+}

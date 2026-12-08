@@ -1,0 +1,3 @@
+{
+    "descripcion": "huso_horario y fecha_local: el mismo instante en Colombia, Etiopía, la India y UTC+00:00 da su fecha local con su desfase; fecha_en_local con calendario literal y en variable; un desfase con segundos y, fuera de la vigencia, la fecha en UTC con la vigencia del huso"
+}

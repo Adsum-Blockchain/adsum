@@ -1,0 +1,18 @@
+#español
+
+/*
+    Cruzar la epoca de Adsum (1 de enero de 2026) es una resta continua:
+    es el caso 4 de date_spec. De las 23:00 del 31 de diciembre de 2025 a
+    la 01:00 del 1 de enero de 2026 hay dos horas exactas, en los dos
+    ordenes; y de las 21:00 del 31 de diciembre a la medianoche, tres.
+
+    Lo esperado se calcula con datetime de la biblioteca estandar de
+    Python, fuera de Adsum.
+*/
+
+funcion principal(): Vacio {
+    escribir(texto(distancia(fecha(2026, 1, 1, 1, 0, 0), fecha(2025, 12, 31, 23, 0, 0))) + "\n")
+    escribir(texto(distancia(fecha(2025, 12, 31, 23, 0, 0), fecha(2026, 1, 1, 1, 0, 0))) + "\n")
+    escribir(texto(distancia(fecha(2026, 1, 1, 0, 0, 0), fecha(2025, 12, 31, 21, 0, 0))) + "\n")
+    salir(0)
+}

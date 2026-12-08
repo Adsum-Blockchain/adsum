@@ -1,0 +1,51 @@
+#español
+
+/*
+    fecha() lee lo tecleado en el calendario civil real que regia ese
+    nombre (read_civil_date, gregorian_julian_spec), y fecha_iso lo
+    devuelve tal cual: lo que se teclea es lo que se ve.
+
+      - desde el 15 de octubre de 1582, gregoriano, sin marca
+      - del 5 al 14 de octubre de 1582, los nombres borrados por la
+        reforma: gregoriano proleptico, marca "Gregoriano en transicion"
+      - del 1 de enero del anio 8 al 4 de octubre de 1582, juliano: el
+        29 de febrero de 1500 existe
+      - el 30 y el 31 de diciembre del anio 7: gregoriano proleptico,
+        marca "Gregoriano equivalente"; son el mismo dia que el 1 y el 2
+        de enero del 8 juliano
+      - una fecha que no existe (el 29 de febrero de 1700 en gregoriano,
+        el 30 de febrero, el mes 13, la hora 25) es un NaN, nunca otro
+        dia; la alerta sale una vez, por la salida de errores
+      - avanzar desde un nombre de la transicion da un dia civil normal;
+        avanzar desde un NaN devuelve el mismo NaN
+      - fecha_en fuera de la vigencia del calendario pedido escribe la
+        fecha civil real como se tecleo, tambien en una costura; con el
+        juliano, que rige el 10 de octubre de 1582, es el 30 de
+        septiembre juliano
+
+    Lo esperado sale de gregorian_julian_spec y date_iso_spec, en
+    Python, fuera de Adsum.
+*/
+
+funcion principal(): Vacio {
+    escribir(fecha_iso(fecha(1582, 10, 15, 0, 0, 0)) + "\n")
+    escribir(fecha_iso(fecha(1582, 10, 10, 0, 0, 0)) + "\n")
+    escribir(fecha_iso(fecha(1582, 10, 4, 0, 0, 0)) + "\n")
+    escribir(fecha_iso(fecha(1500, 2, 29, 0, 0, 0)) + "\n")
+    escribir(fecha_iso(fecha(1700, 2, 29, 0, 0, 0)) + "\n")
+    escribir(fecha_iso(fecha(2023, 2, 30, 0, 0, 0)) + "\n")
+    escribir(fecha_iso(fecha(2026, 13, 1, 0, 0, 0)) + "\n")
+    escribir(fecha_iso(fecha(2026, 1, 1, 25, 0, 0)) + "\n")
+    escribir(fecha_iso(fecha(7, 12, 30, 0, 0, 0)) + "\n")
+    escribir(fecha_iso(fecha(7, 12, 31, 0, 0, 0)) + "\n")
+    escribir(fecha_iso(fecha(8, 1, 1, 0, 0, 0)) + "\n")
+    escribir(fecha_iso(avanzar(fecha(1582, 10, 10, 0, 0, 0), intervalo(10, 0, 0))) + "\n")
+    escribir(fecha_iso(avanzar(fecha(1582, 10, 14, 0, 0, 0), intervalo(1, 0, 0))) + "\n")
+    escribir(fecha_iso(avanzar(fecha(2023, 2, 30, 0, 0, 0), intervalo(1, 0, 0))) + "\n")
+    escribir(fecha_en(fecha(1582, 10, 10, 0, 0, 0), "gregoriano") + "\n")
+    escribir(fecha_en(fecha(1582, 10, 10, 0, 0, 0), "juliano") + "\n")
+    escribir(fecha_en(fecha(1582, 10, 10, 0, 0, 0), "chino") + "\n")
+    escribir(fecha_en(fecha(7, 12, 30, 0, 0, 0), "gregoriano") + "\n")
+    escribir(fecha_en(fecha(7, 12, 30, 0, 0, 0), "etíope") + "\n")
+    salir(0)
+}

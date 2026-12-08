@@ -1,0 +1,3 @@
+{
+    "descripcion": "fecha(año, mes, día, h, m, s) es la medianoche de ese día más la hora, antes y después de 2026"
+}

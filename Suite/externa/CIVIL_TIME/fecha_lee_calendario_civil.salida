@@ -1,0 +1,19 @@
+1582-10-15
+1582-10-10 Gregoriano en transición
+1582-10-04 Juliano
+1500-02-29 Juliano
+Se pidió una fecha u hora que no existe en el calendario que la lee: un mes fuera de 1 a 12, un día que su mes no tiene (el 29 de febrero de 1700 no existe en gregoriano; el de 1500 sí existe en juliano), o una hora, minuto o segundo fuera de rango. El valor es un NaN, nunca una fecha corrida a otro día. Revisa la fecha de origen.
+Se pidió una fecha u hora que no existe en el calendario que la lee: un mes fuera de 1 a 12, un día que su mes no tiene (el 29 de febrero de 1700 no existe en gregoriano; el de 1500 sí existe en juliano), o una hora, minuto o segundo fuera de rango. El valor es un NaN, nunca una fecha corrida a otro día. Revisa la fecha de origen.
+Se pidió una fecha u hora que no existe en el calendario que la lee: un mes fuera de 1 a 12, un día que su mes no tiene (el 29 de febrero de 1700 no existe en gregoriano; el de 1500 sí existe en juliano), o una hora, minuto o segundo fuera de rango. El valor es un NaN, nunca una fecha corrida a otro día. Revisa la fecha de origen.
+Se pidió una fecha u hora que no existe en el calendario que la lee: un mes fuera de 1 a 12, un día que su mes no tiene (el 29 de febrero de 1700 no existe en gregoriano; el de 1500 sí existe en juliano), o una hora, minuto o segundo fuera de rango. El valor es un NaN, nunca una fecha corrida a otro día. Revisa la fecha de origen.
+7-12-30 Gregoriano equivalente
+7-12-31 Gregoriano equivalente
+8-01-01 Juliano
+1582-10-20
+1582-10-15
+Se pidió una fecha u hora que no existe en el calendario que la lee: un mes fuera de 1 a 12, un día que su mes no tiene (el 29 de febrero de 1700 no existe en gregoriano; el de 1500 sí existe en juliano), o una hora, minuto o segundo fuera de rango. El valor es un NaN, nunca una fecha corrida a otro día. Revisa la fecha de origen.
+1582-10-10 Gregoriano en transición (Gregoriano: desde 1582-10-15)
+1582-09-30 Juliano
+1582-10-10 Gregoriano en transición (Chino: 1901-02-19 a 2101-01-28)
+7-12-30 Gregoriano equivalente (Gregoriano: desde 1582-10-15)
+7-12-30 Gregoriano equivalente (Etíope: desde 8-08-29)

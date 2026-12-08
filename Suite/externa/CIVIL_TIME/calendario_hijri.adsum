@@ -1,0 +1,24 @@
+#español
+
+/*
+    fecha_en(instante, "hijri"): siete fechas gregorianas escritas en el
+    calendario islamico.
+
+    Lo esperado es el calendario Umm al-Qura, el oficial de Arabia
+    Saudita, tal como se publico: las siete fechas caen dentro de su
+    tabla (1924 a 2077). Sale de la biblioteca hijridate, que compila las
+    publicaciones oficiales, fuera de Adsum. Cuatro difieren en un dia
+    del calendario tabular que Adsum usaba antes: el 17-jun-2026 es
+    1448-01-02, porque el Anio Nuevo de 1448 fue el 16-jun-2026.
+*/
+
+funcion principal(): Vacio {
+    escribir(fecha_en(fecha(2026, 6, 17, 0, 0, 0), "hijri") + "\n")
+    escribir(fecha_en(fecha(2026, 10, 14, 0, 0, 0), "hijri") + "\n")
+    escribir(fecha_en(fecha(2026, 3, 20, 0, 0, 0), "hijri") + "\n")
+    escribir(fecha_en(fecha(2025, 6, 27, 0, 0, 0), "hijri") + "\n")
+    escribir(fecha_en(fecha(2000, 1, 1, 0, 0, 0), "hijri") + "\n")
+    escribir(fecha_en(fecha(1970, 1, 1, 0, 0, 0), "hijri") + "\n")
+    escribir(fecha_en(fecha(2076, 11, 21, 0, 0, 0), "hijri") + "\n")
+    salir(0)
+}

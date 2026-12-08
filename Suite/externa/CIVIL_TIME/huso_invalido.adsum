@@ -1,0 +1,38 @@
+#español
+
+/*
+    Un huso que no vale no detiene el programa ni se arregla solo: un
+    desfase de un día o más, con fracción de segundo, o una vigencia vacía
+    o al revés dan un huso NaN(TIME_OFFSET_INVALID), con la alerta una vez.
+    fecha_local con ese huso escribe la fecha en UTC con la marca UTC, y
+    texto(h) escribe su NaN. Una fecha que no existe llega como NaN y el
+    huso la conserva, sin calcular. Un instante NaN se escribe como NaN.
+
+    Dos avisos por la salida de errores: el del huso (una vez, aunque
+    sean cuatro) y el de la fecha que no existe (una vez, aunque sean dos).
+
+    Lo esperado sale de atime/utc_offset_spec.py y date_iso_spec, en
+    Python, fuera de Adsum.
+*/
+
+funcion principal(): Vacio {
+    sea desde = fecha(2026, 1, 1, 0, 0, 0)
+    sea hasta = fecha(2027, 1, 1, 0, 0, 0)
+    sea momento = fecha(2026, 12, 5, 3, 0, 0)
+    sea un_dia: Huso = huso_horario(intervalo(1, 0, 0), desde, hasta)
+    sea fraccion: Huso = huso_horario(intervalo(0, 3600, 1), desde, hasta)
+    sea vacia: Huso = huso_horario(intervalo(0, 3600, 0), desde, desde)
+    sea al_reves: Huso = huso_horario(intervalo(0, 3600, 0), hasta, desde)
+    sea bueno: Huso = huso_horario(intervalo(0, -18000, 0), desde, hasta)
+    sea inexistente: Huso = huso_horario(intervalo(0, 3600, 0), fecha(2026, 2, 30, 0, 0, 0), hasta)
+    escribir(fecha_local(momento, un_dia) + "\n")
+    escribir(fecha_local(momento, fraccion) + "\n")
+    escribir(fecha_local(momento, vacia) + "\n")
+    escribir(fecha_local(momento, al_reves) + "\n")
+    escribir(fecha_local(momento, bueno) + "\n")
+    escribir(texto(un_dia) + "\n")
+    escribir(fecha_local(momento, inexistente) + "\n")
+    escribir(texto(inexistente) + "\n")
+    escribir(fecha_local(fecha(2026, 13, 1, 0, 0, 0), bueno) + "\n")
+    salir(0)
+}

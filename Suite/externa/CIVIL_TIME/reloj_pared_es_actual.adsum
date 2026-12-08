@@ -1,0 +1,28 @@
+#español
+
+/*
+    reloj_pared() da el instante de ahora. Cambia en cada corrida, asi
+    que el programa no lo escribe: escribe 1 o 0 segun se cumpla cada
+    propiedad.
+
+      - es posterior al 1 de enero de 2026 (esta suite se escribio despues)
+      - es anterior al 1 de enero de 2100
+      - una segunda lectura no es anterior a la primera
+*/
+
+funcion marca(etiqueta: Texto, cumple: Booleano): Vacio {
+    si cumple {
+        escribir(etiqueta + " 1\n")
+    } sino {
+        escribir(etiqueta + " 0\n")
+    }
+}
+
+funcion principal(): Vacio {
+    sea ahora: Instante = reloj_pared()
+    sea luego: Instante = reloj_pared()
+    marca("posterior a 2026-01-01", ahora > fecha(2026, 1, 1, 0, 0, 0))
+    marca("anterior a 2100-01-01", ahora < fecha(2100, 1, 1, 0, 0, 0))
+    marca("la segunda lectura no retrocede", luego >= ahora)
+    salir(0)
+}

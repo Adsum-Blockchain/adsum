@@ -1,0 +1,45 @@
+#español
+
+/*
+    fecha_en(instante, calendario) fuera de la vigencia del calendario
+    pedido: Adsum nunca se queda sin respuesta. Escribe la fecha en su
+    calendario civil real, con la marca siempre visible: "Gregoriano"
+    desde el 15 de octubre de 1582, "Juliano" desde el anio 8 y
+    "Gregoriano equivalente" antes; y entre parentesis la vigencia del
+    calendario pedido, escrita en el mismo calendario civil real.
+
+      - chino: vigente desde el Anio Nuevo de 1901 (19-feb-1901) hasta el
+        fin de su tabla (28-ene-2101 es su ultimo dia)
+      - persa: vigente del 1 Farvardin 1304 (21-mar-1925) al 1 Farvardin
+        1634 (21-mar-2255), sin incluirlo
+      - hijri: vigente desde el 1-ago-1924, primer dia de la tabla Umm
+        al-Qura publicada (1 Muharram 1343)
+      - etiope: vigente desde el 27-ago-8 gregoriano (29-ago-8 juliano)
+      - el persa en el anio 600 y el hijri en el anio 622 colgaban el
+        programa; ahora responden con la fecha juliana
+      - fecha() lee cada fecha en el calendario civil real que regia su
+        nombre: desde el anio 8 hasta la reforma, en juliano
+
+    Lo esperado dentro de cada vigencia es la salida de su decode; fuera,
+    la conversion aritmetica al calendario civil real, en Python, fuera
+    de Adsum.
+*/
+
+funcion principal(): Vacio {
+    escribir(fecha_en(fecha(1901, 2, 19, 0, 0, 0), "chino") + "\n")
+    escribir(fecha_en(fecha(1901, 2, 18, 0, 0, 0), "chino") + "\n")
+    escribir(fecha_en(fecha(2101, 1, 28, 0, 0, 0), "chino") + "\n")
+    escribir(fecha_en(fecha(2101, 1, 29, 0, 0, 0), "chino") + "\n")
+    escribir(fecha_en(fecha(1492, 10, 12, 0, 0, 0), "chino") + "\n")
+    escribir(fecha_en(fecha(1925, 3, 21, 0, 0, 0), "persa") + "\n")
+    escribir(fecha_en(fecha(1925, 3, 20, 0, 0, 0), "persa") + "\n")
+    escribir(fecha_en(fecha(2255, 3, 20, 0, 0, 0), "persa") + "\n")
+    escribir(fecha_en(fecha(2255, 3, 21, 0, 0, 0), "persa") + "\n")
+    escribir(fecha_en(fecha(599, 12, 30, 0, 0, 0), "persa") + "\n")
+    escribir(fecha_en(fecha(1924, 7, 31, 0, 0, 0), "hijri") + "\n")
+    escribir(fecha_en(fecha(622, 7, 15, 0, 0, 0), "hijri") + "\n")
+    escribir(fecha_en(fecha(8, 8, 29, 0, 0, 0), "etíope") + "\n")
+    escribir(fecha_en(fecha(8, 8, 28, 0, 0, 0), "etíope") + "\n")
+    escribir(fecha_en(fecha(5, 1, 1, 0, 0, 0), "etíope") + "\n")
+    salir(0)
+}

@@ -1,0 +1,38 @@
+#español
+
+/*
+    fecha_en(instante, calendario) con el calendario en una VARIABLE.
+    El nombre se compara sin distinguir mayúsculas (ASCII, latino con
+    tilde y cirílico) contra los calendarios de Adsum en el idioma del
+    programa. Un nombre que no es un calendario de Adsum, como
+    "Gregoriano equivalente" (una marca, no un calendario que se pida) o
+    "lunar", da la fecha civil real con su marca siempre visible:
+    "Gregoriano", "Juliano" o "Gregoriano equivalente". La alerta de
+    calendario no reconocido sale una vez, por la salida de errores.
+
+    Lo esperado sale de date_iso_spec, en Python, fuera de Adsum.
+*/
+
+funcion principal(): Vacio {
+    sea a = "juliano"
+    sea b = "JULIANO"
+    sea c = "ETÍOPE"
+    sea d = "hijri"
+    sea e = "Persa"
+    sea h = "CHINO"
+    sea k = "gregoriano"
+    sea x = "Gregoriano equivalente"
+    sea y = "lunar"
+    escribir(fecha_en(fecha(926, 8, 3, 0, 0, 0), a) + "\n")
+    escribir(fecha_en(fecha(2026, 11, 30, 0, 0, 0), b) + "\n")
+    escribir(fecha_en(fecha(2026, 11, 30, 0, 0, 0), c) + "\n")
+    escribir(fecha_en(fecha(2026, 11, 30, 0, 0, 0), d) + "\n")
+    escribir(fecha_en(fecha(2026, 11, 30, 0, 0, 0), e) + "\n")
+    escribir(fecha_en(fecha(2026, 11, 30, 0, 0, 0), h) + "\n")
+    escribir(fecha_en(fecha(926, 8, 3, 0, 0, 0), k) + "\n")
+    escribir(fecha_en(fecha(2026, 11, 30, 0, 0, 0), x) + "\n")
+    escribir(fecha_en(fecha(926, 8, 3, 0, 0, 0), y) + "\n")
+    escribir(fecha_en(fecha(7, 12, 29, 0, 0, 0), y) + "\n")
+    escribir(fecha_en(fecha(2026, 11, 30, 0, 0, 0), y) + "\n")
+    salir(0)
+}
