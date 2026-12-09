@@ -1,0 +1,23 @@
+#español
+
+/*
+    La configuracion del nodo ERFR (config_spec.py): lo que dicen los
+    lectores al arrancar es lo que trae ERFR/erfr.conf compilado, y lo que
+    escribe cada erfr_escribir_* lo devuelve su erfr_leer_*.
+
+    Al arrancar: contexto 1 (CASA), medio 3 (WIFI), identificador 0 (lo
+    escribe el programa), tiempo maximo 10, pausa 500 ms, y todavia no hay
+    remitente: IP 0 y puerto 0.
+*/
+
+
+funcion principal(): Vacio {
+    escribir("contexto " + texto(erfr_leer_contexto()) + ", medio " + texto(erfr_leer_medio()) + ", nodo " + texto(erfr_leer_id_nodo()) + "\n")
+    escribir("tiempo maximo " + texto(erfr_leer_tiempo_max()) + ", pausa " + texto(erfr_leer_pausa_ms()) + " ms\n")
+    escribir("remitente: ip " + texto(erfr_transporte_ip()) + ", puerto " + texto(erfr_transporte_puerto()) + "\n")
+    erfr_escribir_contexto(3)
+    erfr_escribir_medio(9)
+    erfr_escribir_id_nodo(48879)
+    escribir("escrito y leido: contexto " + texto(erfr_leer_contexto()) + ", medio " + texto(erfr_leer_medio()) + ", nodo " + texto(erfr_leer_id_nodo()) + "\n")
+    salir(0)
+}

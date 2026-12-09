@@ -1,0 +1,27 @@
+#español
+
+/*
+    Lo esperado no sale de Adsum: la consulta y cada respuesta de la
+    ficha ("dns") las construyo la referencia de tests/erfr/test_dns.py
+    (RFC 1035). El nameserver de la suite escucha en 127.0.0.1:53 dentro
+    de la red propia de la suite; ningun caso sale de la maquina. El ID
+    de cada consulta sale de RDRAND, y "azar" lo fija en 48879 (0xBEEF):
+    en la consulta van sus dos bytes bajos tal cual (EF BE). La ficha trae
+    una entrada por consulta: llega una de mas, de menos o distinta, y la
+    prueba es ROJO.
+
+    La direccion sale en orden de red (127.0.0.1 es 16777343).
+
+    resolv.conf apunta a 127.0.0.2, donde nadie escucha: el sistema
+    responde que el puerto esta cerrado y resolver_dns da 0 enseguida, en
+    menos de 2 s, sin esperar el plazo. El nameserver de la suite (en
+    127.0.0.1) no recibe nada.
+*/
+
+funcion principal(): Vacio {
+    sea t: Duracion = cronometro()
+    sea r: Entero32 = resolver_dns("ejemplo.com")
+    sea espera: Duracion = reloj_transcurrido(t)
+    si espera < intervalo(0, 2, 0) { escribir("nameserver que no escucha = " + texto(r) + ", enseguida\n") } sino { escribir("nameserver que no escucha = " + texto(r) + ", tras " + texto(espera) + "\n") }
+    salir(0)
+}

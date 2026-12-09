@@ -1,0 +1,24 @@
+{
+    "descripcion": "ERFR: reensambla en cualquier orden con duplicados, rechaza lo inválido, da el ACK selectivo, también en clase MEDIO por LORA, y reconoce lo confirmado",
+    "archivos": {
+        "a0_tamanio.bin": "datos/erfr_receptor_a0_tamanio.bin",
+        "a0_secuencia.bin": "datos/erfr_receptor_a0_secuencia.bin",
+        "a0_reparto.bin": "datos/erfr_receptor_a0_reparto.bin",
+        "a0_baliza.bin": "datos/erfr_receptor_a0_baliza.bin",
+        "a0_byte_mas.bin": "datos/erfr_receptor_a0_byte_mas.bin",
+        "mensaje_a.bin": "datos/erfr_receptor_mensaje_a.bin",
+        "enorme.bin": "datos/erfr_receptor_enorme.bin",
+        "a2.bin": "datos/erfr_receptor_a2.bin",
+        "a0.bin": "datos/erfr_receptor_a0.bin",
+        "ack_selectivo_0_2.bin": "datos/erfr_receptor_ack_selectivo_0_2.bin",
+        "b0.bin": "datos/erfr_receptor_b0.bin",
+        "a1_cortado.bin": "datos/erfr_receptor_a1_cortado.bin",
+        "a1_otro_total.bin": "datos/erfr_receptor_a1_otro_total.bin",
+        "a1.bin": "datos/erfr_receptor_a1.bin",
+        "ack_selectivo_completo.bin": "datos/erfr_receptor_ack_selectivo_completo.bin",
+        "b1.bin": "datos/erfr_receptor_b1.bin",
+        "confirma.bin": "datos/erfr_receptor_confirma.bin",
+        "confirma_a_otro.bin": "datos/erfr_receptor_confirma_a_otro.bin",
+        "ack_simple.bin": "datos/erfr_receptor_ack_simple.bin"
+    }
+}

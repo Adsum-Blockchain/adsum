@@ -1,0 +1,24 @@
+#español
+
+/*
+    Lo esperado no sale de Adsum: la consulta y cada respuesta de la
+    ficha ("dns") las construyo la referencia de tests/erfr/test_dns.py
+    (RFC 1035). El nameserver de la suite escucha en 127.0.0.1:53 dentro
+    de la red propia de la suite; ningun caso sale de la maquina. El ID
+    de cada consulta sale de RDRAND, y "azar" lo fija en 48879 (0xBEEF):
+    en la consulta van sus dos bytes bajos tal cual (EF BE). La ficha trae
+    una entrada por consulta: llega una de mas, de menos o distinta, y la
+    prueba es ROJO.
+
+    La direccion sale en orden de red (127.0.0.1 es 16777343).
+
+    Etiquetas de 63 bytes y un nombre de 255 en formato wire, el maximo
+    (RFC 1035, 2.3.4): se consulta y resuelve 1.2.3.4. Con un byte mas
+    (256) el nombre es invalido: no se consulta ni se pide azar, y da 0.
+*/
+
+funcion principal(): Vacio {
+    escribir("nombre de 255 bytes = " + texto(resolver_dns("aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.ddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd")) + "\n")
+    escribir("nombre de 256 bytes = " + texto(resolver_dns("aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd")) + "\n")
+    salir(0)
+}

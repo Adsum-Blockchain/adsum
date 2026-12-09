@@ -1,0 +1,24 @@
+{
+    "descripcion": "ERFR: ACK con la prioridad y el destino de lo que confirma, y baliza con TTL según su radio, byte a byte; en LORA, WIFI, ETHERNET y SATELITAL, con la clase de control de cada medio",
+    "archivos": {
+        "recibido_emergencia.bin": "datos/erfr_ack_y_baliza_recibido_emergencia.bin",
+        "ack_emergencia.bin": "datos/erfr_ack_y_baliza_ack_emergencia.bin",
+        "recibido_control_robot.bin": "datos/erfr_ack_y_baliza_recibido_control_robot.bin",
+        "ack_control_robot.bin": "datos/erfr_ack_y_baliza_ack_control_robot.bin",
+        "recibido_critica.bin": "datos/erfr_ack_y_baliza_recibido_critica.bin",
+        "ack_critica.bin": "datos/erfr_ack_y_baliza_ack_critica.bin",
+        "recibido_alta.bin": "datos/erfr_ack_y_baliza_recibido_alta.bin",
+        "ack_alta.bin": "datos/erfr_ack_y_baliza_ack_alta.bin",
+        "recibido_normal.bin": "datos/erfr_ack_y_baliza_recibido_normal.bin",
+        "ack_normal.bin": "datos/erfr_ack_y_baliza_ack_normal.bin",
+        "recibido_baja.bin": "datos/erfr_ack_y_baliza_recibido_baja.bin",
+        "ack_baja.bin": "datos/erfr_ack_y_baliza_ack_baja.bin",
+        "recibido_background.bin": "datos/erfr_ack_y_baliza_recibido_background.bin",
+        "ack_background.bin": "datos/erfr_ack_y_baliza_ack_background.bin",
+        "recibido_minimo.bin": "datos/erfr_ack_y_baliza_recibido_minimo.bin",
+        "ack_minimo.bin": "datos/erfr_ack_y_baliza_ack_minimo.bin",
+        "baliza_radio2.bin": "datos/erfr_ack_y_baliza_baliza_radio2.bin",
+        "baliza_radio0.bin": "datos/erfr_ack_y_baliza_baliza_radio0.bin",
+        "baliza_radio200.bin": "datos/erfr_ack_y_baliza_baliza_radio200.bin"
+    }
+}

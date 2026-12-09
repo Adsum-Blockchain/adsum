@@ -1,0 +1,30 @@
+#español
+
+/*
+    Lo esperado no sale de Adsum: la consulta y cada respuesta de la
+    ficha ("dns") las construyo la referencia de tests/erfr/test_dns.py
+    (RFC 1035). El nameserver de la suite escucha en 127.0.0.1:53 dentro
+    de la red propia de la suite; ningun caso sale de la maquina. El ID
+    de cada consulta sale de RDRAND, y "azar" lo fija en 48879 (0xBEEF):
+    en la consulta van sus dos bytes bajos tal cual (EF BE). La ficha trae
+    una entrada por consulta: llega una de mas, de menos o distinta, y la
+    prueba es ROJO.
+
+    La direccion sale en orden de red (127.0.0.1 es 16777343).
+
+    1. CNAME, AAAA, un TXT y un A de clase CH (no IN) se saltan hasta el
+       registro A de clase IN: 5.6.7.8.
+    2. NXDOMAIN, SERVFAIL, REFUSED (aunque traiga un A), una respuesta sin
+       registro A y un A de 16 bytes son respuestas finales: 0, y la
+       consulta no se repite (una consulta de mas es ROJO).
+*/
+
+funcion principal(): Vacio {
+    escribir("CNAME, AAAA y otra clase antes del A = " + texto(resolver_dns("www.ejemplo.com")) + "\n")
+    escribir("NXDOMAIN = " + texto(resolver_dns("ejemplo.com")) + "\n")
+    escribir("SERVFAIL = " + texto(resolver_dns("ejemplo.com")) + "\n")
+    escribir("REFUSED con un registro A = " + texto(resolver_dns("ejemplo.com")) + "\n")
+    escribir("sin registro A = " + texto(resolver_dns("ejemplo.com")) + "\n")
+    escribir("registro A de 16 bytes = " + texto(resolver_dns("ejemplo.com")) + "\n")
+    salir(0)
+}

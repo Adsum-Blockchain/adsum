@@ -1,0 +1,23 @@
+#español
+
+/*
+    Lo esperado no sale de Adsum: la consulta y cada respuesta de la
+    ficha ("dns") las construyo la referencia de tests/erfr/test_dns.py
+    (RFC 1035). El nameserver de la suite escucha en 127.0.0.1:53 dentro
+    de la red propia de la suite; ningun caso sale de la maquina. El ID
+    de cada consulta sale de RDRAND, y "azar" lo fija en 48879 (0xBEEF):
+    en la consulta van sus dos bytes bajos tal cual (EF BE). La ficha trae
+    una entrada por consulta: llega una de mas, de menos o distinta, y la
+    prueba es ROJO.
+
+    La direccion sale en orden de red (127.0.0.1 es 16777343).
+
+    La consulta sale en formato wire (RFC 1035), con el nombre tal como se
+    escribio (mayusculas y punto final incluidos), y del registro A de la
+    respuesta sale la direccion: 93.184.216.34.
+*/
+
+funcion principal(): Vacio {
+    escribir("WWW.Ejemplo-1.org. = " + texto(resolver_dns("WWW.Ejemplo-1.org.")) + "\n")
+    salir(0)
+}

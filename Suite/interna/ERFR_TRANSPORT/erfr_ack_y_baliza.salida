@@ -1,0 +1,15 @@
+ACK de un EMERGENCIA: 16 bytes, igual a la referencia si
+ACK de un CONTROL_ROBOT: 16 bytes, igual a la referencia si
+ACK de un CRITICA: 16 bytes, igual a la referencia si
+ACK de un ALTA: 16 bytes, igual a la referencia si
+ACK de un NORMAL: 16 bytes, igual a la referencia si
+ACK de un BAJA: 16 bytes, igual a la referencia si
+ACK de un BACKGROUND: 16 bytes, igual a la referencia si
+ACK de un paquete sin origen: 16 bytes, igual a la referencia si
+baliza de radio 2: 16 bytes, igual a la referencia si
+baliza de radio 0: 16 bytes, igual a la referencia si
+baliza de radio 200: 16 bytes, igual a la referencia si
+LORA: ACK de 6 bytes, tipo 3; baliza de 6 bytes, tipo 4
+WIFI: ACK de 16 bytes, tipo 3; baliza de 16 bytes, tipo 4
+ETHERNET: ACK de 16 bytes, tipo 3; baliza de 16 bytes, tipo 4
+SATELITAL: ACK de 16 bytes, tipo 3; baliza de 16 bytes, tipo 4

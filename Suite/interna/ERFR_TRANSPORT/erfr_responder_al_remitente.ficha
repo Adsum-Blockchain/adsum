@@ -1,0 +1,6 @@
+{
+    "descripcion": "ERFR: un nodo responde al remitente con erfr_transporte_ip y erfr_transporte_puerto y la respuesta llega",
+    "archivos": {
+        "paquete.bin": "datos/erfr_responder_al_remitente_paquete.bin"
+    }
+}

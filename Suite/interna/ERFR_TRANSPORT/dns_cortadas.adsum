@@ -1,0 +1,62 @@
+#español
+
+/*
+    Lo esperado no sale de Adsum: la consulta y cada respuesta de la
+    ficha ("dns") las construyo la referencia de tests/erfr/test_dns.py
+    (RFC 1035). El nameserver de la suite escucha en 127.0.0.1:53 dentro
+    de la red propia de la suite; ningun caso sale de la maquina. El ID
+    de cada consulta sale de RDRAND, y "azar" lo fija en 48879 (0xBEEF):
+    en la consulta van sus dos bytes bajos tal cual (EF BE). La ficha trae
+    una entrada por consulta: llega una de mas, de menos o distinta, y la
+    prueba es ROJO.
+
+    La direccion sale en orden de red (127.0.0.1 es 16777343).
+
+    La respuesta completa (63 bytes: header, pregunta, un CNAME
+    comprimido y un A) da 4.3.2.1. Cortada en cada byte desde el final de
+    la pregunta (29 a 62) y en tres formas rotas (una
+    etiqueta de tipo 01, un RDLENGTH que pasa del final, un ANCOUNT mayor
+    que los registros) da 0, sin leer fuera de lo recibido.
+*/
+
+funcion principal(): Vacio {
+    escribir("cortada en 29 de 63 bytes = " + texto(resolver_dns("ejemplo.com")) + "\n")
+    escribir("cortada en 30 de 63 bytes = " + texto(resolver_dns("ejemplo.com")) + "\n")
+    escribir("cortada en 31 de 63 bytes = " + texto(resolver_dns("ejemplo.com")) + "\n")
+    escribir("cortada en 32 de 63 bytes = " + texto(resolver_dns("ejemplo.com")) + "\n")
+    escribir("cortada en 33 de 63 bytes = " + texto(resolver_dns("ejemplo.com")) + "\n")
+    escribir("cortada en 34 de 63 bytes = " + texto(resolver_dns("ejemplo.com")) + "\n")
+    escribir("cortada en 35 de 63 bytes = " + texto(resolver_dns("ejemplo.com")) + "\n")
+    escribir("cortada en 36 de 63 bytes = " + texto(resolver_dns("ejemplo.com")) + "\n")
+    escribir("cortada en 37 de 63 bytes = " + texto(resolver_dns("ejemplo.com")) + "\n")
+    escribir("cortada en 38 de 63 bytes = " + texto(resolver_dns("ejemplo.com")) + "\n")
+    escribir("cortada en 39 de 63 bytes = " + texto(resolver_dns("ejemplo.com")) + "\n")
+    escribir("cortada en 40 de 63 bytes = " + texto(resolver_dns("ejemplo.com")) + "\n")
+    escribir("cortada en 41 de 63 bytes = " + texto(resolver_dns("ejemplo.com")) + "\n")
+    escribir("cortada en 42 de 63 bytes = " + texto(resolver_dns("ejemplo.com")) + "\n")
+    escribir("cortada en 43 de 63 bytes = " + texto(resolver_dns("ejemplo.com")) + "\n")
+    escribir("cortada en 44 de 63 bytes = " + texto(resolver_dns("ejemplo.com")) + "\n")
+    escribir("cortada en 45 de 63 bytes = " + texto(resolver_dns("ejemplo.com")) + "\n")
+    escribir("cortada en 46 de 63 bytes = " + texto(resolver_dns("ejemplo.com")) + "\n")
+    escribir("cortada en 47 de 63 bytes = " + texto(resolver_dns("ejemplo.com")) + "\n")
+    escribir("cortada en 48 de 63 bytes = " + texto(resolver_dns("ejemplo.com")) + "\n")
+    escribir("cortada en 49 de 63 bytes = " + texto(resolver_dns("ejemplo.com")) + "\n")
+    escribir("cortada en 50 de 63 bytes = " + texto(resolver_dns("ejemplo.com")) + "\n")
+    escribir("cortada en 51 de 63 bytes = " + texto(resolver_dns("ejemplo.com")) + "\n")
+    escribir("cortada en 52 de 63 bytes = " + texto(resolver_dns("ejemplo.com")) + "\n")
+    escribir("cortada en 53 de 63 bytes = " + texto(resolver_dns("ejemplo.com")) + "\n")
+    escribir("cortada en 54 de 63 bytes = " + texto(resolver_dns("ejemplo.com")) + "\n")
+    escribir("cortada en 55 de 63 bytes = " + texto(resolver_dns("ejemplo.com")) + "\n")
+    escribir("cortada en 56 de 63 bytes = " + texto(resolver_dns("ejemplo.com")) + "\n")
+    escribir("cortada en 57 de 63 bytes = " + texto(resolver_dns("ejemplo.com")) + "\n")
+    escribir("cortada en 58 de 63 bytes = " + texto(resolver_dns("ejemplo.com")) + "\n")
+    escribir("cortada en 59 de 63 bytes = " + texto(resolver_dns("ejemplo.com")) + "\n")
+    escribir("cortada en 60 de 63 bytes = " + texto(resolver_dns("ejemplo.com")) + "\n")
+    escribir("cortada en 61 de 63 bytes = " + texto(resolver_dns("ejemplo.com")) + "\n")
+    escribir("cortada en 62 de 63 bytes = " + texto(resolver_dns("ejemplo.com")) + "\n")
+    escribir("etiqueta de tipo 01 = " + texto(resolver_dns("ejemplo.com")) + "\n")
+    escribir("RDLENGTH mas alla del final = " + texto(resolver_dns("ejemplo.com")) + "\n")
+    escribir("ANCOUNT mayor que los registros = " + texto(resolver_dns("ejemplo.com")) + "\n")
+    escribir("completa = " + texto(resolver_dns("ejemplo.com")) + "\n")
+    salir(0)
+}

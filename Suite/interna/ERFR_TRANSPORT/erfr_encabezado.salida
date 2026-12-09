@@ -1,0 +1,13 @@
+MINIMO (6 bytes) con un MSG: 1
+MEDIO (16 bytes) con un BLOCK: 2
+ESTANDAR (24 bytes) con un ACK: 3
+COMPLETO (96 bytes) con un BEACON: 4
+version 1: 0
+clase 4: 0
+contexto 0: 0
+tipo 5: 0
+tipo 0: 0
+MINIMO con un byte menos: 0
+MEDIO con un byte menos: 0
+ESTANDAR con un byte menos: 0
+COMPLETO con un byte menos: 0

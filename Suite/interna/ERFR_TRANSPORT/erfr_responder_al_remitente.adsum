@@ -1,0 +1,41 @@
+#español
+
+/*
+    Lo que hace cualquier nodo: recibe un paquete y le responde a quien lo
+    envio, con erfr_transporte_ip() y erfr_transporte_puerto() tal cual.
+
+    El vecino escucha en el puerto 47834 y envia desde alli. El nodo tiene
+    que ver ese puerto como remitente y su respuesta tiene que llegarle al
+    vecino. Si no llega, udp_recibir vence el plazo y devuelve 0.
+*/
+
+funcion sn(b: Booleano): Texto {
+    si b { retornar "si" }
+    retornar "no"
+}
+
+funcion igual(a: Texto, b: Texto, n: Entero32): Texto {
+    peligroso {
+        si comparar_texto(texto(sha256_nativo(a, n)), texto(sha256_nativo(b, n))) == 1 { retornar "si" }
+    }
+    retornar "no"
+}
+
+funcion principal(): Vacio {
+    sea nodo: Entero32 = udp_crear()
+    sea vecino: Entero32 = udp_crear()
+    sea e1: Entero32 = udp_enlazar(nodo, 47833)
+    sea e2: Entero32 = udp_enlazar(vecino, 47834)
+    sea p1: Entero32 = udp_configurar_timeout(nodo)
+    sea p2: Entero32 = udp_configurar_timeout(vecino)
+    sea s1: Entero32 = udp_enviar(vecino, leer_archivo("paquete.bin"), 25, 16777343, 47833)
+    sea n: Entero32 = erfr_recibir(nodo)
+    escribir("el nodo recibe " + texto(n) + " bytes y el remitente es el puerto " + texto(erfr_transporte_puerto()) + "\n")
+    sea s2: Entero32 = udp_enviar(nodo, "recibido", 8, erfr_transporte_ip(), erfr_transporte_puerto())
+    sea bufer: Texto = "________"
+    sea m: Entero32 = udp_recibir(vecino, bufer, 8)
+    escribir("el vecino recibe la respuesta: " + texto(m) + " bytes [" + bufer + "]\n")
+    cerrar_socket(nodo)
+    cerrar_socket(vecino)
+    salir(0)
+}

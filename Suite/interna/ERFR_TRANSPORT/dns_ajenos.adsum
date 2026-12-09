@@ -1,0 +1,30 @@
+#español
+
+/*
+    Lo esperado no sale de Adsum: la consulta y cada respuesta de la
+    ficha ("dns") las construyo la referencia de tests/erfr/test_dns.py
+    (RFC 1035). El nameserver de la suite escucha en 127.0.0.1:53 dentro
+    de la red propia de la suite; ningun caso sale de la maquina. El ID
+    de cada consulta sale de RDRAND, y "azar" lo fija en 48879 (0xBEEF):
+    en la consulta van sus dos bytes bajos tal cual (EF BE). La ficha trae
+    una entrada por consulta: llega una de mas, de menos o distinta, y la
+    prueba es ROJO.
+
+    La direccion sale en orden de red (127.0.0.1 es 16777343).
+
+    Lo que no es la respuesta a la consulta se descarta y se sigue
+    esperando:
+    1. Solo llegan datagramas ajenos (otro ID, una consulta en vez de una
+       respuesta, otra pregunta, uno al que no le cabe la pregunta): 0
+       cuando vence el plazo, sin repetir la consulta.
+    2. Uno con otro ID y despues la respuesta buena: 9.9.9.9.
+    3. La pregunta repetida en mayusculas es la misma (los nombres no
+       distinguen mayusculas): 9.9.9.8.
+*/
+
+funcion principal(): Vacio {
+    escribir("solo datagramas ajenos = " + texto(resolver_dns("ejemplo.com")) + "\n")
+    escribir("otro ID y luego la respuesta = " + texto(resolver_dns("ejemplo.com")) + "\n")
+    escribir("pregunta en mayusculas = " + texto(resolver_dns("ejemplo.com")) + "\n")
+    salir(0)
+}

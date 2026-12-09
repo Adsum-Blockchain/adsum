@@ -1,0 +1,23 @@
+127.0.0.1 = 16777343
+10.1.2.3 = 50462986
+localhost = 16777343
+LocalHost. = 16777343
+nodo.localhost = 16777343
+x.invalid = 0
+vacio = 0
+a..b = 0
+256.1.1.1 = 0
+010.0.0.1 = 0
+etiqueta de 64 = 0
+192.168.0.10 = 167815360
+INVALID = 0
+punto solo = 0
+.a = 0
+a b.com = 0
+1.2.3 = 0
+1.2.3.4.5 = 0
+example.123 = 0
+ejemplo.ñ = 0
+cuatro etiquetas de 63 = 0
+servidor: enlazar 0, escuchar 0
+conectar_tcp a localhost: conectado

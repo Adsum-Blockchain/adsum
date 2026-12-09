@@ -1,0 +1,25 @@
+#español
+
+/*
+    erfr_pausar(ms) pausa el nodo los milisegundos indicados (asi lo dice
+    su documentacion en el editor). Se mide con cronometro():
+
+      - erfr_pausar(50) dura al menos 50 ms y menos de 400 ms;
+      - erfr_pausar(1200) dura al menos 1,2 s.
+
+    El margen de arriba es amplio a proposito: la prueba no mide rapidez,
+    solo que la pausa sea la pedida y no otra.
+*/
+
+
+funcion principal(): Vacio {
+    sea t1: Duracion = cronometro()
+    erfr_pausar(50)
+    sea d1: Duracion = reloj_transcurrido(t1)
+    si d1 >= intervalo(0, 0, 50000000) && d1 < intervalo(0, 0, 400000000) { escribir("erfr_pausar(50): unos 50 ms\n") } sino { escribir("erfr_pausar(50): " + texto(d1) + "\n") }
+    sea t2: Duracion = cronometro()
+    erfr_pausar(1200)
+    sea d2: Duracion = reloj_transcurrido(t2)
+    si d2 >= intervalo(0, 1, 200000000) && d2 < intervalo(0, 10, 0) { escribir("erfr_pausar(1200): al menos 1,2 s\n") } sino { escribir("erfr_pausar(1200): " + texto(d2) + "\n") }
+    salir(0)
+}

@@ -1,0 +1,24 @@
+#español
+
+/*
+    Lo esperado no sale de Adsum: la consulta y cada respuesta de la
+    ficha ("dns") las construyo la referencia de tests/erfr/test_dns.py
+    (RFC 1035). El nameserver de la suite escucha en 127.0.0.1:53 dentro
+    de la red propia de la suite; ningun caso sale de la maquina. El ID
+    de cada consulta sale de RDRAND, y "azar" lo fija en 48879 (0xBEEF):
+    en la consulta van sus dos bytes bajos tal cual (EF BE). La ficha trae
+    una entrada por consulta: llega una de mas, de menos o distinta, y la
+    prueba es ROJO.
+
+    La direccion sale en orden de red (127.0.0.1 es 16777343).
+
+    resolv.conf con un comentario, una linea search, un nameserver IPv6,
+    uno con un IPv4 invalido (999.1.1.1), el bueno con espacios, tabulador
+    y comentario al final, y otro despues: se consulta al primer IPv4
+    valido, 127.0.0.1, una sola vez, y da 7.7.7.7.
+*/
+
+funcion principal(): Vacio {
+    escribir("primer nameserver IPv4 valido = " + texto(resolver_dns("ejemplo.com")) + "\n")
+    salir(0)
+}

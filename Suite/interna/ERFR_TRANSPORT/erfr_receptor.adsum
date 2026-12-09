@@ -1,0 +1,91 @@
+#español
+
+/*
+    Lo esperado no sale de Adsum: cada paquete de referencia de la carpeta
+    datos/ lo construyo ERFR/protocol_spec.py (header_bytes, fragmentar,
+    ack_selectivo...) y, si va firmado, un Ed25519 escrito aparte segun el
+    RFC 8032. igual(a, b, n) dice si los n primeros bytes de dos textos son
+    los mismos (compara su SHA-256).
+
+    La configuracion es la de ERFR/erfr.conf tal como se distribuye:
+    contexto CASA (TTL maximo 8), medio WIFI. El nodo usa la clave privada
+    del vector 1 del RFC 8032; su identificador es SHA-256(clave publica)
+    [0:2] = 65057.
+
+    Quien recibe un mensaje partido en fragmentos (protocol_spec, seccion
+    10, y la clase Receptor, que es la referencia de cada resultado):
+
+    erfr_guardar_fragmento devuelve cuantos fragmentos faltan (0 es mensaje
+    completo) o un error: -1 fragmento invalido o que contradice al mensaje
+    en curso, -2 no cabe, -3 hay otro mensaje a medias.
+
+      - Un mensaje mas grande que ARENA_ERFR se rechaza sin guardar nada.
+      - Los fragmentos de A (3000 bytes, 3 fragmentos) llegan en desorden y
+        con duplicados; B (500 bytes por LORA, 4 fragmentos) llega en medio
+        y se rechaza mientras A esta a medias.
+      - Con A completo, erfr_mensaje es A byte a byte, y el primer
+        fragmento de B lo sustituye.
+      - erfr_construir_ack_selectivo dice que fragmentos llegaron, con un
+        mapa de bits (regla 4); erfr_mensaje_longitud es -1 mientras no hay
+        un mensaje completo.
+      - Un paquete que no es un fragmento valido (tamano, secuencia o
+        total imposibles, otro tipo, un byte de mas, mas corto que el
+        header) es -1 y no abre mensaje (fragmento_valido).
+      - El ACK selectivo va en clase MEDIO tambien por LORA (regla 4).
+
+    erfr_ack_confirma(ack, longitud, flujo, mensaje, secuencia) da 1 solo si
+    el ACK selectivo va dirigido a este nodo, es del mismo flujo y mensaje,
+    y marca ese fragmento.
+*/
+
+funcion sn(b: Booleano): Texto {
+    si b { retornar "si" }
+    retornar "no"
+}
+
+funcion igual(a: Texto, b: Texto, n: Entero32): Texto {
+    peligroso {
+        si comparar_texto(texto(sha256_nativo(a, n)), texto(sha256_nativo(b, n))) == 1 { retornar "si" }
+    }
+    retornar "no"
+}
+
+funcion principal(): Vacio {
+    erfr_escribir_id_nodo(65057)
+    escribir("antes de recibir: longitud " + texto(erfr_mensaje_longitud()) + ", ACK selectivo " + texto(erfr_construir_ack_selectivo()) + "\n")
+    escribir("un mensaje de 16.776.960 bytes, mas de lo que cabe en ARENA_ERFR: " + texto(erfr_guardar_fragmento(leer_archivo("enorme.bin"), 65631)) + "\n")
+    escribir("fragmento con un tamano que no es el de su secuencia: " + texto(erfr_guardar_fragmento(leer_archivo("a0_tamanio.bin"), 1096)) + "\n")
+    escribir("fragmento con la secuencia igual al total: " + texto(erfr_guardar_fragmento(leer_archivo("a0_secuencia.bin"), 1096)) + "\n")
+    escribir("fragmento con un total imposible para su longitud: " + texto(erfr_guardar_fragmento(leer_archivo("a0_reparto.bin"), 1096)) + "\n")
+    escribir("una baliza en vez de un BLOCK: " + texto(erfr_guardar_fragmento(leer_archivo("a0_baliza.bin"), 1096)) + "\n")
+    escribir("fragmento con un byte de mas: " + texto(erfr_guardar_fragmento(leer_archivo("a0_byte_mas.bin"), 1097)) + "\n")
+    escribir("fragmento mas corto que su header: " + texto(erfr_guardar_fragmento(leer_archivo("a0.bin"), 40)) + "\n")
+    escribir("  ningun invalido abre mensaje: longitud " + texto(erfr_mensaje_longitud()) + "\n")
+    escribir("A, fragmento 2 de 3: " + texto(erfr_guardar_fragmento(leer_archivo("a2.bin"), 1096)) + "\n")
+    escribir("A, fragmento 0: " + texto(erfr_guardar_fragmento(leer_archivo("a0.bin"), 1096)) + "\n")
+    escribir("  ACK selectivo con 0 y 2: " + texto(erfr_construir_ack_selectivo()) + " bytes, igual a la referencia " + igual(erfr_buffer_tx(), leer_archivo("ack_selectivo_0_2.bin"), 21) + "\n")
+    escribir("  a medias: longitud " + texto(erfr_mensaje_longitud()) + "\n")
+    escribir("A, fragmento 0 repetido: " + texto(erfr_guardar_fragmento(leer_archivo("a0.bin"), 1096)) + "\n")
+    escribir("B, fragmento 0 (otro mensaje): " + texto(erfr_guardar_fragmento(leer_archivo("b0.bin"), 221)) + "\n")
+    escribir("A, fragmento 1 cortado: " + texto(erfr_guardar_fragmento(leer_archivo("a1_cortado.bin"), 1095)) + "\n")
+    escribir("A, fragmento 1 con otro total: " + texto(erfr_guardar_fragmento(leer_archivo("a1_otro_total.bin"), 1096)) + "\n")
+    escribir("A, fragmento 1: " + texto(erfr_guardar_fragmento(leer_archivo("a1.bin"), 1096)) + "\n")
+    escribir("  completo: longitud " + texto(erfr_mensaje_longitud()) + ", igual al mensaje A " + igual(erfr_mensaje(), leer_archivo("mensaje_a.bin"), 3000) + "\n")
+    escribir("  ACK selectivo completo: " + texto(erfr_construir_ack_selectivo()) + " bytes, igual a la referencia " + igual(erfr_buffer_tx(), leer_archivo("ack_selectivo_completo.bin"), 21) + "\n")
+    escribir("A, fragmento 2 repetido: " + texto(erfr_guardar_fragmento(leer_archivo("a2.bin"), 1096)) + "\n")
+    escribir("B, fragmento 1 (sustituye a A): " + texto(erfr_guardar_fragmento(leer_archivo("b1.bin"), 221)) + "\n")
+    escribir("con B a medias: longitud " + texto(erfr_mensaje_longitud()) + "\n")
+    erfr_escribir_medio(0)
+    sea sack_lora: Entero32 = erfr_construir_ack_selectivo()
+    escribir("  ACK selectivo de B por LORA: " + texto(sack_lora) + " bytes, tipo " + texto(erfr_parsear_encabezado(erfr_buffer_tx(), sack_lora)) + "\n")
+    escribir("confirma fragmento 0: " + texto(erfr_ack_confirma(leer_archivo("confirma.bin"), 21, 7, 168496141, 0)) + "\n")
+    escribir("confirma fragmento 2: " + texto(erfr_ack_confirma(leer_archivo("confirma.bin"), 21, 7, 168496141, 2)) + "\n")
+    escribir("confirma fragmento 1 (no llego): " + texto(erfr_ack_confirma(leer_archivo("confirma.bin"), 21, 7, 168496141, 1)) + "\n")
+    escribir("confirma fragmento 3 (fuera del total): " + texto(erfr_ack_confirma(leer_archivo("confirma.bin"), 21, 7, 168496141, 3)) + "\n")
+    escribir("confirma otro mensaje: " + texto(erfr_ack_confirma(leer_archivo("confirma.bin"), 21, 7, 168496142, 0)) + "\n")
+    escribir("confirma otro flujo: " + texto(erfr_ack_confirma(leer_archivo("confirma.bin"), 21, 8, 168496141, 0)) + "\n")
+    escribir("confirma un ACK dirigido a otro nodo: " + texto(erfr_ack_confirma(leer_archivo("confirma_a_otro.bin"), 21, 7, 168496141, 0)) + "\n")
+    escribir("confirma un ACK simple, sin mapa: " + texto(erfr_ack_confirma(leer_archivo("ack_simple.bin"), 16, 7, 168496141, 0)) + "\n")
+    escribir("confirma el ACK con un byte menos: " + texto(erfr_ack_confirma(leer_archivo("confirma.bin"), 20, 7, 168496141, 0)) + "\n")
+    salir(0)
+}

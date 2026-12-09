@@ -1,0 +1,5 @@
+recibe 25 bytes, iguales a los enviados si, tipo 1
+remitente: 127.0.0.1
+udp_recibir: 8 bytes [udp puro........], el remitente ERFR no cambia
+un datagrama de 2049 bytes: -90
+sin datagrama: 0, despues de esperar el plazo de CASA

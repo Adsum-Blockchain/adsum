@@ -1,0 +1,17 @@
+{
+    "descripcion": "resolver_dns: de resolv.conf se usa el primer nameserver IPv4 válido, saltando comentarios, IPv6 e inválidos",
+    "azar": [
+        48879
+    ],
+    "dns": {
+        "resolv": "# comentario\nsearch ejemplo.com\nnameserver ::1\nnameserver 999.1.1.1\n   nameserver\t127.0.0.1 # el bueno\nnameserver 127.0.0.2\n",
+        "consultas": [
+            {
+                "consulta": "efbe0100000100000000000007656a656d706c6f03636f6d0000010001",
+                "respuestas": [
+                    "efbe8180000100010000000007656a656d706c6f03636f6d0000010001c00c000100010000012c000407070707"
+                ]
+            }
+        ]
+    }
+}

@@ -1,0 +1,17 @@
+{
+    "descripcion": "resolver_dns: la consulta sale en formato wire con el ID de RDRAND, y la dirección es la del registro A",
+    "azar": [
+        48879
+    ],
+    "dns": {
+        "resolv": "nameserver 127.0.0.1\n",
+        "consultas": [
+            {
+                "consulta": "efbe010000010000000000000357575709456a656d706c6f2d31036f72670000010001",
+                "respuestas": [
+                    "efbe818000010001000000000357575709456a656d706c6f2d31036f72670000010001c00c000100010000012c00045db8d822"
+                ]
+            }
+        ]
+    }
+}

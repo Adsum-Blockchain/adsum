@@ -1,0 +1,7 @@
+{
+    "descripcion": "ERFR: erfr_recibir entrega el datagrama con su remitente, rechaza el que no cabe y vence en el plazo del contexto; udp_recibir no toca el remitente",
+    "archivos": {
+        "paquete.bin": "datos/erfr_recibir_paquete.bin",
+        "grande.bin": "datos/erfr_recibir_grande.bin"
+    }
+}

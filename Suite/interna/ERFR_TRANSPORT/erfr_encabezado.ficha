@@ -1,0 +1,14 @@
+{
+    "descripcion": "ERFR: erfr_parsear_encabezado da el tipo de las cuatro clases y 0 si el header es inválido o está cortado",
+    "archivos": {
+        "clase0.bin": "datos/erfr_encabezado_clase0.bin",
+        "clase1.bin": "datos/erfr_encabezado_clase1.bin",
+        "clase2.bin": "datos/erfr_encabezado_clase2.bin",
+        "clase3.bin": "datos/erfr_encabezado_clase3.bin",
+        "version1.bin": "datos/erfr_encabezado_version1.bin",
+        "clase4.bin": "datos/erfr_encabezado_clase4.bin",
+        "contexto0.bin": "datos/erfr_encabezado_contexto0.bin",
+        "tipo5.bin": "datos/erfr_encabezado_tipo5.bin",
+        "tipo0.bin": "datos/erfr_encabezado_tipo0.bin"
+    }
+}

@@ -1,0 +1,85 @@
+#español
+
+/*
+    Lo esperado no sale de Adsum: cada paquete de referencia de la carpeta
+    datos/ lo construyo ERFR/protocol_spec.py (header_bytes, fragmentar,
+    ack_selectivo...) y, si va firmado, un Ed25519 escrito aparte segun el
+    RFC 8032. igual(a, b, n) dice si los n primeros bytes de dos textos son
+    los mismos (compara su SHA-256).
+
+    La configuracion es la de ERFR/erfr.conf tal como se distribuye:
+    contexto CASA (TTL maximo 8), medio WIFI. El nodo usa la clave privada
+    del vector 1 del RFC 8032; su identificador es SHA-256(clave publica)
+    [0:2] = 65057.
+
+    1. erfr_construir_ack: el ACK de un MSG recibido con cada una de las
+       siete prioridades. Hereda la prioridad, va al origen del recibido y
+       su TTL es ttl_para (EMERGENCIA 255, las demas 8). Un paquete MINIMO
+       no trae origen: su ACK va a difusion (ack_para, seccion 6).
+    2. erfr_construir_baliza(radio): la baliza sin firma, con TTL
+       ttl_de_radio(radio, 8): radio 2 da 2, radio 0 da 1 y radio 200 da 8
+       (seccion 8, regla 2).
+    3. El ACK y la baliza sin firma en LORA (0), WIFI (3), ETHERNET (4) y
+       SATELITAL (7): un paquete de control va en clase MINIMO (6 bytes)
+       en LORA y RADIO_UHF (ERFR_MEDIOS_MINIMOS) y en MEDIO (16) en los
+       demas; nunca pasa de MEDIO (protocol_spec, secciones 4 y 5).
+*/
+
+funcion sn(b: Booleano): Texto {
+    si b { retornar "si" }
+    retornar "no"
+}
+
+funcion igual(a: Texto, b: Texto, n: Entero32): Texto {
+    peligroso {
+        si comparar_texto(texto(sha256_nativo(a, n)), texto(sha256_nativo(b, n))) == 1 { retornar "si" }
+    }
+    retornar "no"
+}
+
+funcion principal(): Vacio {
+    erfr_escribir_id_nodo(65057)
+    sea a0: Entero32 = erfr_construir_ack(leer_archivo("recibido_emergencia.bin"))
+    escribir("ACK de un EMERGENCIA: " + texto(a0) + " bytes, igual a la referencia " + igual(erfr_buffer_tx(), leer_archivo("ack_emergencia.bin"), 16) + "\n")
+    sea a1: Entero32 = erfr_construir_ack(leer_archivo("recibido_control_robot.bin"))
+    escribir("ACK de un CONTROL_ROBOT: " + texto(a1) + " bytes, igual a la referencia " + igual(erfr_buffer_tx(), leer_archivo("ack_control_robot.bin"), 16) + "\n")
+    sea a2: Entero32 = erfr_construir_ack(leer_archivo("recibido_critica.bin"))
+    escribir("ACK de un CRITICA: " + texto(a2) + " bytes, igual a la referencia " + igual(erfr_buffer_tx(), leer_archivo("ack_critica.bin"), 16) + "\n")
+    sea a3: Entero32 = erfr_construir_ack(leer_archivo("recibido_alta.bin"))
+    escribir("ACK de un ALTA: " + texto(a3) + " bytes, igual a la referencia " + igual(erfr_buffer_tx(), leer_archivo("ack_alta.bin"), 16) + "\n")
+    sea a4: Entero32 = erfr_construir_ack(leer_archivo("recibido_normal.bin"))
+    escribir("ACK de un NORMAL: " + texto(a4) + " bytes, igual a la referencia " + igual(erfr_buffer_tx(), leer_archivo("ack_normal.bin"), 16) + "\n")
+    sea a5: Entero32 = erfr_construir_ack(leer_archivo("recibido_baja.bin"))
+    escribir("ACK de un BAJA: " + texto(a5) + " bytes, igual a la referencia " + igual(erfr_buffer_tx(), leer_archivo("ack_baja.bin"), 16) + "\n")
+    sea a6: Entero32 = erfr_construir_ack(leer_archivo("recibido_background.bin"))
+    escribir("ACK de un BACKGROUND: " + texto(a6) + " bytes, igual a la referencia " + igual(erfr_buffer_tx(), leer_archivo("ack_background.bin"), 16) + "\n")
+    sea am: Entero32 = erfr_construir_ack(leer_archivo("recibido_minimo.bin"))
+    escribir("ACK de un paquete sin origen: " + texto(am) + " bytes, igual a la referencia " + igual(erfr_buffer_tx(), leer_archivo("ack_minimo.bin"), 16) + "\n")
+    sea b2: Entero32 = erfr_construir_baliza(2)
+    escribir("baliza de radio 2: " + texto(b2) + " bytes, igual a la referencia " + igual(erfr_buffer_tx(), leer_archivo("baliza_radio2.bin"), 16) + "\n")
+    sea b0: Entero32 = erfr_construir_baliza(0)
+    escribir("baliza de radio 0: " + texto(b0) + " bytes, igual a la referencia " + igual(erfr_buffer_tx(), leer_archivo("baliza_radio0.bin"), 16) + "\n")
+    sea b200: Entero32 = erfr_construir_baliza(200)
+    escribir("baliza de radio 200: " + texto(b200) + " bytes, igual a la referencia " + igual(erfr_buffer_tx(), leer_archivo("baliza_radio200.bin"), 16) + "\n")
+    erfr_escribir_medio(0)
+    sea ack_lora: Entero32 = erfr_construir_ack(leer_archivo("recibido_normal.bin"))
+    sea tipo_ack_lora: Entero32 = erfr_parsear_encabezado(erfr_buffer_tx(), ack_lora)
+    sea baliza_lora: Entero32 = erfr_construir_baliza(2)
+    escribir("LORA: ACK de " + texto(ack_lora) + " bytes, tipo " + texto(tipo_ack_lora) + "; baliza de " + texto(baliza_lora) + " bytes, tipo " + texto(erfr_parsear_encabezado(erfr_buffer_tx(), baliza_lora)) + "\n")
+    erfr_escribir_medio(3)
+    sea ack_wifi: Entero32 = erfr_construir_ack(leer_archivo("recibido_normal.bin"))
+    sea tipo_ack_wifi: Entero32 = erfr_parsear_encabezado(erfr_buffer_tx(), ack_wifi)
+    sea baliza_wifi: Entero32 = erfr_construir_baliza(2)
+    escribir("WIFI: ACK de " + texto(ack_wifi) + " bytes, tipo " + texto(tipo_ack_wifi) + "; baliza de " + texto(baliza_wifi) + " bytes, tipo " + texto(erfr_parsear_encabezado(erfr_buffer_tx(), baliza_wifi)) + "\n")
+    erfr_escribir_medio(4)
+    sea ack_ethernet: Entero32 = erfr_construir_ack(leer_archivo("recibido_normal.bin"))
+    sea tipo_ack_ethernet: Entero32 = erfr_parsear_encabezado(erfr_buffer_tx(), ack_ethernet)
+    sea baliza_ethernet: Entero32 = erfr_construir_baliza(2)
+    escribir("ETHERNET: ACK de " + texto(ack_ethernet) + " bytes, tipo " + texto(tipo_ack_ethernet) + "; baliza de " + texto(baliza_ethernet) + " bytes, tipo " + texto(erfr_parsear_encabezado(erfr_buffer_tx(), baliza_ethernet)) + "\n")
+    erfr_escribir_medio(7)
+    sea ack_satelital: Entero32 = erfr_construir_ack(leer_archivo("recibido_normal.bin"))
+    sea tipo_ack_satelital: Entero32 = erfr_parsear_encabezado(erfr_buffer_tx(), ack_satelital)
+    sea baliza_satelital: Entero32 = erfr_construir_baliza(2)
+    escribir("SATELITAL: ACK de " + texto(ack_satelital) + " bytes, tipo " + texto(tipo_ack_satelital) + "; baliza de " + texto(baliza_satelital) + " bytes, tipo " + texto(erfr_parsear_encabezado(erfr_buffer_tx(), baliza_satelital)) + "\n")
+    salir(0)
+}

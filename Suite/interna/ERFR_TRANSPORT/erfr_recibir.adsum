@@ -1,0 +1,62 @@
+#español
+
+/*
+    erfr_recibir(socket) por UDP dentro de la misma maquina: un socket hace
+    de nodo (puerto 47831) y otro de vecino (47832). La IP 127.0.0.1 se
+    escribe 16777343, con los bytes en orden de red.
+
+    1. El vecino envia un MSG de 25 bytes: llega entero al bufer de
+       recepcion (erfr_buffer_rx) y erfr_transporte_ip da el remitente.
+    2. Un datagrama de 2049 bytes no cabe en RX (2048, config_spec): no se
+       entrega cortado, devuelve -EMSGSIZE = -90 (seccion 10, regla 1).
+    3. Sin datagrama, erfr_recibir devuelve 0 cuando vence el plazo del
+       contexto: 500 ms en CASA (ERFR_TIMEOUT_POR_CONTEXTO). El plazo lo
+       fija udp_configurar_timeout sobre el socket.
+    4. udp_recibir es UDP puro: un datagrama de un tercer socket (47833)
+       recibido con udp_recibir no cambia el remitente que dejo
+       erfr_recibir (test_parsers, caso_udp_recibir_puro).
+
+    El paquete de datos/ lo construyo header_bytes.
+*/
+
+funcion sn(b: Booleano): Texto {
+    si b { retornar "si" }
+    retornar "no"
+}
+
+funcion igual(a: Texto, b: Texto, n: Entero32): Texto {
+    peligroso {
+        si comparar_texto(texto(sha256_nativo(a, n)), texto(sha256_nativo(b, n))) == 1 { retornar "si" }
+    }
+    retornar "no"
+}
+
+funcion principal(): Vacio {
+    sea nodo: Entero32 = udp_crear()
+    sea vecino: Entero32 = udp_crear()
+    sea e1: Entero32 = udp_enlazar(nodo, 47831)
+    sea e2: Entero32 = udp_enlazar(vecino, 47832)
+    sea plazo: Entero32 = udp_configurar_timeout(nodo)
+    sea s1: Entero32 = udp_enviar(vecino, leer_archivo("paquete.bin"), 25, 16777343, 47831)
+    sea n: Entero32 = erfr_recibir(nodo)
+    escribir("recibe " + texto(n) + " bytes, iguales a los enviados " + igual(erfr_buffer_rx(), leer_archivo("paquete.bin"), 25) + ", tipo " + texto(erfr_parsear_encabezado(erfr_buffer_rx(), n)) + "\n")
+    si erfr_transporte_ip() == 16777343 { escribir("remitente: 127.0.0.1\n") } sino { escribir("remitente: " + texto(erfr_transporte_ip()) + "\n") }
+    sea tercero: Entero32 = udp_crear()
+    sea e3: Entero32 = udp_enlazar(tercero, 47833)
+    sea ip_antes: Entero32 = erfr_transporte_ip()
+    sea puerto_antes: Entero32 = erfr_transporte_puerto()
+    sea s3: Entero32 = udp_enviar(tercero, "udp puro", 8, 16777343, 47831)
+    sea u: Texto = "................"
+    sea nu: Entero32 = udp_recibir(nodo, u, 16)
+    si erfr_transporte_ip() == ip_antes && erfr_transporte_puerto() == puerto_antes { escribir("udp_recibir: " + texto(nu) + " bytes [" + u + "], el remitente ERFR no cambia\n") } sino { escribir("udp_recibir: " + texto(nu) + " bytes [" + u + "], el remitente ERFR cambio a puerto " + texto(erfr_transporte_puerto()) + "\n") }
+    sea s2: Entero32 = udp_enviar(vecino, leer_archivo("grande.bin"), 2049, 16777343, 47831)
+    escribir("un datagrama de 2049 bytes: " + texto(erfr_recibir(nodo)) + "\n")
+    sea t: Duracion = cronometro()
+    sea nada: Entero32 = erfr_recibir(nodo)
+    sea espera: Duracion = reloj_transcurrido(t)
+    si espera >= intervalo(0, 0, 500000000) && espera < intervalo(0, 10, 0) { escribir("sin datagrama: " + texto(nada) + ", despues de esperar el plazo de CASA\n") } sino { escribir("sin datagrama: " + texto(nada) + ", tras " + texto(espera) + "\n") }
+    cerrar_socket(nodo)
+    cerrar_socket(vecino)
+    cerrar_socket(tercero)
+    salir(0)
+}

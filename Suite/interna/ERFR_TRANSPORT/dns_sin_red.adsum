@@ -1,0 +1,62 @@
+#español
+
+/*
+    resolver_dns sin salir de la maquina. Ninguno de estos nombres llega
+    a un servidor DNS:
+
+      - un IPv4 escrito en decimal es la direccion misma;
+      - localhost, con mayusculas, punto final o como ultima etiqueta, es
+        127.0.0.1 (RFC 6761);
+      - todo nombre que termina en .invalid es 0 (RFC 6761);
+      - un nombre mal formado es 0: vacio, con una etiqueta vacia, con una
+        etiqueta de mas de 63 caracteres, o con la ultima etiqueta solo
+        de digitos (256.1.1.1 y 010.0.0.1 no son IPv4 validos).
+      - tampoco un nombre con un espacio, con caracteres que no son ASCII
+        o de mas de 255 bytes en formato wire.
+
+    La ficha lo comprueba: el nameserver de la suite no recibe ninguna
+    consulta ("dns") y el programa no pide azar ("azar": []).
+
+    La direccion sale en orden de red: 127.0.0.1 es 16777343, el mismo
+    numero que recibe conectar_tcp. Al final se usa lo que devuelve
+    resolver_dns("localhost") para conectarse a un puerto propio.
+*/
+
+funcion principal(): Vacio {
+    escribir("127.0.0.1 = " + texto(resolver_dns("127.0.0.1")) + "\n")
+    escribir("10.1.2.3 = " + texto(resolver_dns("10.1.2.3")) + "\n")
+    escribir("localhost = " + texto(resolver_dns("localhost")) + "\n")
+    escribir("LocalHost. = " + texto(resolver_dns("LocalHost.")) + "\n")
+    escribir("nodo.localhost = " + texto(resolver_dns("nodo.localhost")) + "\n")
+    escribir("x.invalid = " + texto(resolver_dns("x.invalid")) + "\n")
+    escribir("vacio = " + texto(resolver_dns("")) + "\n")
+    escribir("a..b = " + texto(resolver_dns("a..b")) + "\n")
+    escribir("256.1.1.1 = " + texto(resolver_dns("256.1.1.1")) + "\n")
+    escribir("010.0.0.1 = " + texto(resolver_dns("010.0.0.1")) + "\n")
+    escribir("etiqueta de 64 = " + texto(resolver_dns("aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.com")) + "\n")
+
+    escribir("192.168.0.10 = " + texto(resolver_dns("192.168.0.10")) + "\n")
+    escribir("INVALID = " + texto(resolver_dns("INVALID")) + "\n")
+    escribir("punto solo = " + texto(resolver_dns(".")) + "\n")
+    escribir(".a = " + texto(resolver_dns(".a")) + "\n")
+    escribir("a b.com = " + texto(resolver_dns("a b.com")) + "\n")
+    escribir("1.2.3 = " + texto(resolver_dns("1.2.3")) + "\n")
+    escribir("1.2.3.4.5 = " + texto(resolver_dns("1.2.3.4.5")) + "\n")
+    escribir("example.123 = " + texto(resolver_dns("example.123")) + "\n")
+    escribir("ejemplo.ñ = " + texto(resolver_dns("ejemplo.ñ")) + "\n")
+    escribir("cuatro etiquetas de 63 = " + texto(resolver_dns("aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa")) + "\n")
+
+    sea servidor: Entero32 = crear_socket()
+    sea enlazado: Entero32 = enlazar_socket(servidor, 47813)
+    sea escucha: Entero32 = escuchar_socket(servidor, 4)
+    escribir("servidor: enlazar " + texto(enlazado) + ", escuchar " + texto(escucha) + "\n")
+    sea cliente: Entero32 = conectar_tcp(resolver_dns("localhost"), 47813)
+    si cliente > 0 {
+        escribir("conectar_tcp a localhost: conectado\n")
+        cerrar_tcp(cliente)
+    } sino {
+        escribir("conectar_tcp a localhost: no conecto\n")
+    }
+    cerrar_socket(servidor)
+    salir(0)
+}

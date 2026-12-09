@@ -1,0 +1,33 @@
+antes de recibir: longitud -1, ACK selectivo 0
+un mensaje de 16.776.960 bytes, mas de lo que cabe en ARENA_ERFR: -2
+fragmento con un tamano que no es el de su secuencia: -1
+fragmento con la secuencia igual al total: -1
+fragmento con un total imposible para su longitud: -1
+una baliza en vez de un BLOCK: -1
+fragmento con un byte de mas: -1
+fragmento mas corto que su header: -1
+  ningun invalido abre mensaje: longitud -1
+A, fragmento 2 de 3: 2
+A, fragmento 0: 1
+  ACK selectivo con 0 y 2: 21 bytes, igual a la referencia si
+  a medias: longitud -1
+A, fragmento 0 repetido: 1
+B, fragmento 0 (otro mensaje): -3
+A, fragmento 1 cortado: -1
+A, fragmento 1 con otro total: -1
+A, fragmento 1: 0
+  completo: longitud 3000, igual al mensaje A si
+  ACK selectivo completo: 21 bytes, igual a la referencia si
+A, fragmento 2 repetido: 0
+B, fragmento 1 (sustituye a A): 3
+con B a medias: longitud -1
+  ACK selectivo de B por LORA: 21 bytes, tipo 3
+confirma fragmento 0: 1
+confirma fragmento 2: 1
+confirma fragmento 1 (no llego): 0
+confirma fragmento 3 (fuera del total): 0
+confirma otro mensaje: 0
+confirma otro flujo: 0
+confirma un ACK dirigido a otro nodo: 0
+confirma un ACK simple, sin mapa: 0
+confirma el ACK con un byte menos: 0

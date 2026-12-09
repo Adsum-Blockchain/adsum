@@ -1,0 +1,32 @@
+#español
+
+/*
+    erfr_parsear_encabezado(paquete, longitud) devuelve el tipo del
+    paquete (1 MSG, 2 BLOCK, 3 ACK, 4 BEACON) o 0 si no es valido, segun
+    leer_header de protocol_spec.py (seccion 9).
+
+    1. Un header de cada una de las cuatro clases.
+    2. Cinco headers invalidos: version 1, clase 4, contexto 0, tipo 5 y
+       tipo 0 (los dos limites del tipo, que va de 1 a 4).
+    3. Cada clase leida con un byte menos de lo que mide: invalido.
+
+    Los headers de la carpeta datos/ los construyo header_bytes.
+*/
+
+
+funcion principal(): Vacio {
+    escribir("MINIMO (6 bytes) con un MSG: " + texto(erfr_parsear_encabezado(leer_archivo("clase0.bin"), 6)) + "\n")
+    escribir("MEDIO (16 bytes) con un BLOCK: " + texto(erfr_parsear_encabezado(leer_archivo("clase1.bin"), 16)) + "\n")
+    escribir("ESTANDAR (24 bytes) con un ACK: " + texto(erfr_parsear_encabezado(leer_archivo("clase2.bin"), 24)) + "\n")
+    escribir("COMPLETO (96 bytes) con un BEACON: " + texto(erfr_parsear_encabezado(leer_archivo("clase3.bin"), 96)) + "\n")
+    escribir("version 1: " + texto(erfr_parsear_encabezado(leer_archivo("version1.bin"), 16)) + "\n")
+    escribir("clase 4: " + texto(erfr_parsear_encabezado(leer_archivo("clase4.bin"), 112)) + "\n")
+    escribir("contexto 0: " + texto(erfr_parsear_encabezado(leer_archivo("contexto0.bin"), 16)) + "\n")
+    escribir("tipo 5: " + texto(erfr_parsear_encabezado(leer_archivo("tipo5.bin"), 16)) + "\n")
+    escribir("tipo 0: " + texto(erfr_parsear_encabezado(leer_archivo("tipo0.bin"), 16)) + "\n")
+    escribir("MINIMO con un byte menos: " + texto(erfr_parsear_encabezado(leer_archivo("clase0.bin"), 5)) + "\n")
+    escribir("MEDIO con un byte menos: " + texto(erfr_parsear_encabezado(leer_archivo("clase1.bin"), 15)) + "\n")
+    escribir("ESTANDAR con un byte menos: " + texto(erfr_parsear_encabezado(leer_archivo("clase2.bin"), 23)) + "\n")
+    escribir("COMPLETO con un byte menos: " + texto(erfr_parsear_encabezado(leer_archivo("clase3.bin"), 95)) + "\n")
+    salir(0)
+}

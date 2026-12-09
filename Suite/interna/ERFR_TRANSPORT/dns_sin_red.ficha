@@ -1,0 +1,5 @@
+{
+    "descripcion": "resolver_dns sin red: IPv4 escrito, localhost, .invalid y nombres mal formados, sin consultar ni pedir azar, y la dirección de localhost sirve para conectarse",
+    "azar": [],
+    "dns": {"resolv": "nameserver 127.0.0.1\n", "consultas": []}
+}

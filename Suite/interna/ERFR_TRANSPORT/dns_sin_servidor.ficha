@@ -1,0 +1,10 @@
+{
+    "descripcion": "resolver_dns: un nameserver que no escucha da 0 enseguida",
+    "azar": [
+        48879
+    ],
+    "dns": {
+        "resolv": "nameserver 127.0.0.2\n",
+        "consultas": []
+    }
+}
