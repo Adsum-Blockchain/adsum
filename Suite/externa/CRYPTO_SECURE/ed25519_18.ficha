@@ -1,0 +1,3 @@
+{
+    "descripcion": "Ed25519 — verify rechaza A = R = identidad canónica, S = 0"
+}

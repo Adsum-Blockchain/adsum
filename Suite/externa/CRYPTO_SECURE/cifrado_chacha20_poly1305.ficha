@@ -1,0 +1,4 @@
+{
+    "descripcion": "ChaCha20-Poly1305 (RFC 8439): nueve longitudes contra la referencia, alterados e inválidos",
+    "avisos": 2
+}

@@ -1,0 +1,8 @@
+#español
+
+funcion principal(): Vacio {
+    sea firma = hex_a_firma("6291d657deec24024827e69c3abe01a30ce548a284743a445e3680d7db5ac3ac05d391b0a77904e98404ef037747a56e4a7c15e9716ed28dc027beceea1ec41a")
+    sea publica = hex_a_clave_publica("fc51cd8e6218a1a38da47ed00230f0580816ed13ba3303ac5deb911548908025")
+    escribir(texto(verificar_firma(hex_a_hash256("af82000000000000000000000000000000000000000000000000000000000000"), 2, firma, publica)))
+    salir(0)
+}

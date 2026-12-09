@@ -1,0 +1,3 @@
+{
+    "descripcion": "Ed25519 — speccheck 4: orden mixto, solo pasa la ecuación cofactorizada"
+}

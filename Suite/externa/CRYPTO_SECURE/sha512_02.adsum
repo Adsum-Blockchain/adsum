@@ -1,0 +1,6 @@
+#español
+
+funcion principal(): Vacio {
+    escribir(texto(sha512_nativo("", 0)))
+    salir(0)
+}

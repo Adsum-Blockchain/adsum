@@ -1,0 +1,6 @@
+#español
+
+funcion principal(): Vacio {
+    escribir(texto(autenticar_mac("what do ya want for nothing?", 28, hex_a_hash256("4a65666500000000000000000000000000000000000000000000000000000000"))))
+    salir(0)
+}

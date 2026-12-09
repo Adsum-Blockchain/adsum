@@ -1,0 +1,7 @@
+#español
+
+funcion principal(): Vacio {
+    sea priv = hex_a_clave_privada("c5aa8df43f9f837bedb7442f31dcb7b166d38535076f094b85ce3a2e0b4458f7")
+    escribir(texto(firmar(hex_a_hash256("af82000000000000000000000000000000000000000000000000000000000000"), 2, priv)))
+    salir(0)
+}
