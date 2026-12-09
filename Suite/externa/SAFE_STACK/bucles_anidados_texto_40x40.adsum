@@ -1,0 +1,23 @@
+#español
+funcion principal(): Entero32 {
+    sea mutable i: Entero32 = 0
+    sea mutable j: Entero32 = 0
+    sea mutable cuenta: Entero32 = 0
+    sea mutable bytes: Entero32 = 0
+    mientras i < 40 {
+        j = 0
+        mientras j < 40 {
+            sea t: Texto = "i" + texto(i) + "-j" + texto(j)
+            bytes = bytes + longitud(t)
+            cuenta = cuenta + 1
+            j = j + 1
+        }
+        i = i + 1
+    }
+    si cuenta == 1600 && bytes > 8000 {
+        escribir("OK\n")
+        retornar 0
+    }
+    escribir("FALLO\n")
+    retornar 1
+}

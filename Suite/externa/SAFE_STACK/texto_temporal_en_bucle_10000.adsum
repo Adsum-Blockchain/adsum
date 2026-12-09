@@ -1,0 +1,19 @@
+#español
+funcion temporal(n: Entero32): Entero32 {
+    sea t: Texto = "temporal-" + texto(n) + "-liberable"
+    retornar longitud(t)
+}
+funcion principal(): Entero32 {
+    sea mutable i: Entero32 = 0
+    sea mutable suma: Entero32 = 0
+    mientras i < 10000 {
+        suma = suma + temporal(i)
+        i = i + 1
+    }
+    si i == 10000 && suma == 228890 {
+        escribir("OK\n")
+        retornar 0
+    }
+    escribir("FALLO\n")
+    retornar 1
+}

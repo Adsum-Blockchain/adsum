@@ -1,0 +1,13 @@
+=== Retorno de contenedor a traves del epilogo ===
+
+--- oraculo 1: el valor sobrevive al epilogo ---
+  directo : 2026-01-01
+  devuelto: 2026-01-01
+  esperado: las dos lineas IGUALES
+
+--- oraculo 2: el bucle empieza por encima del pico ---
+  pico antes:  32 bytes
+  pico despues: 48 bytes
+  esperado: 32 antes y 48 despues.
+  Si el pico despues fuera 32, el epilogo restauro y el
+  bucle reutilizo el hueco del contenedor devuelto.

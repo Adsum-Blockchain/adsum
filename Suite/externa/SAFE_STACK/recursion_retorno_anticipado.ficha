@@ -1,0 +1,3 @@
+{
+  "descripcion": "Una rama de retorno anticipado se ejecuta en un marco interior y los marcos restantes devuelven resultados coherentes."
+}

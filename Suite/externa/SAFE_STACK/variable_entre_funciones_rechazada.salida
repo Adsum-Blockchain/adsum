@@ -1,0 +1,2 @@
+Error. Verifica que 'local_funcion' fue declarada con 'sea' antes de usarla en esta línea
+  --> variable_entre_funciones_rechazada.adsum:7

@@ -1,0 +1,16 @@
+#español
+funcion bajar(n: Entero32): Entero32 {
+    si n == 0 {
+        retornar 0
+    }
+    retornar bajar(n - 1) + 1
+}
+funcion principal(): Entero32 {
+    sea resultado: Entero32 = bajar(256)
+    si resultado == 256 {
+        escribir("OK\n")
+        retornar 0
+    }
+    escribir("FALLO " + texto(resultado) + "\n")
+    retornar 1
+}

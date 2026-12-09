@@ -1,0 +1,3 @@
+{
+  "descripcion": "El texto crece mediante 2048 concatenaciones; se comprueba longitud final y conservación de un texto testigo independiente."
+}

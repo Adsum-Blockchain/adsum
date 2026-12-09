@@ -1,0 +1,24 @@
+=== Fase 5: el ciclo completo del agotamiento ===
+
+--- 0. techos forzados ---
+  contenedores: 64 bytes   (esperado 64 = 4 contenedores)
+  socorro:      32 bytes   (esperado 32 = 2 contenedores)
+
+--- 1 y 2. llenar y recibir el VACANTE ---
+  (deben aparecer DOS mensajes por stderr, distintos:
+   el desborde del principal y el agotamiento del socorro)
+  operador del septimo: 15   (esperado 15 = VACANTE)
+  evento (campo A):     1   (esperado 1 = SOS_ARENA_EXHAUSTED)
+--- 3. preguntar que dominio se acabo ---
+  dominio (MATIZ):      8   (esperado 8 = SCIENTIFIC)
+
+--- 4. liberar y seguir calculando ---
+  7/2 tras el agotamiento: 7/2
+  esperado: 7/2. Un VACANTE aqui significaria que el
+  epilogo no libero y el arena sigue lleno.
+
+--- marcas de agua ---
+  pico de contenedores: 64 bytes   (esperado 64: se lleno entero)
+  pico de socorro:      32 bytes   (esperado 32: tambien)
+
+=== FIN — el agotamiento no mato el proceso ===

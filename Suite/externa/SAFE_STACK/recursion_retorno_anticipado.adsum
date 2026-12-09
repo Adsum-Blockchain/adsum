@@ -1,0 +1,23 @@
+#español
+funcion buscar(n: Entero32): Entero32 {
+    si n == 17 {
+        retornar 9001
+    }
+    si n == 0 {
+        retornar -1
+    }
+    sea resultado: Entero32 = buscar(n - 1)
+    si resultado == 9001 {
+        retornar resultado
+    }
+    retornar resultado + 1
+}
+funcion principal(): Entero32 {
+    sea resultado: Entero32 = buscar(40)
+    si resultado == 9001 {
+        escribir("OK\n")
+        retornar 0
+    }
+    escribir("FALLO\n")
+    retornar 1
+}

@@ -1,0 +1,3 @@
+{
+  "descripcion": "Dos bucles anidados crean y consumen 1600 textos temporales; se verifica el contador y la suma de longitudes."
+}

@@ -1,0 +1,3 @@
+{
+  "descripcion": "Tres funciones encadenadas devuelven textos locales; el llamador comprueba longitud y contenido después de retornar."
+}

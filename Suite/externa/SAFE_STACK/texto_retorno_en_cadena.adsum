@@ -1,0 +1,22 @@
+#español
+funcion hoja(): Texto {
+    sea texto_local: Texto = "memoria-viva"
+    retornar texto_local
+}
+funcion medio(): Texto {
+    sea recibido: Texto = hoja()
+    retornar recibido + "-medio"
+}
+funcion cima(): Texto {
+    sea recibido: Texto = medio()
+    retornar recibido + "-cima"
+}
+funcion principal(): Entero32 {
+    sea resultado: Texto = cima()
+    si longitud(resultado) == 23 && resultado == "memoria-viva-medio-cima" {
+        escribir("OK\n")
+        retornar 0
+    }
+    escribir("FALLO\n")
+    retornar 1
+}

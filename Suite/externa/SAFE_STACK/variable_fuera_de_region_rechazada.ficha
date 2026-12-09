@@ -1,0 +1,4 @@
+{
+  "descripcion": "El compilador rechaza el uso de una variable declarada dentro de un bloque condicional después de salir de esa región.",
+  "compila": false
+}

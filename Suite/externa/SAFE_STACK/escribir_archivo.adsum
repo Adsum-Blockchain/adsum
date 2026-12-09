@@ -1,0 +1,52 @@
+#español
+
+/*
+    escribir_archivo(ruta, contenido, longitud): crea o reemplaza el archivo
+    y devuelve cuantos bytes escribio. leer_archivo(ruta) devuelve lo que
+    hay en el. La prueba corre en una carpeta vacia.
+
+    1. Escribe un archivo y lo vuelve a leer.
+    2. Escribir de nuevo REEMPLAZA: no queda la cola del contenido anterior.
+    3. Con una longitud menor que el texto escribe solo el principio.
+    4. Un archivo vacio.
+    5. Texto con tildes, enie y euro: la longitud se cuenta en bytes UTF-8
+       (17 bytes para 12 caracteres).
+    6. De 32 bytes a 65.536, doblando: lo leido es igual a lo escrito.
+    7. En una carpeta que no existe no escribe: devuelve un numero negativo.
+    8. Leer un archivo que no existe da el texto vacio.
+*/
+
+funcion principal(): Vacio {
+    sea r1: Entero32 = escribir_archivo("uno.txt", "hola mundo\n", 11)
+    escribir("1. escribe " + texto(r1) + " y lee [" + leer_archivo("uno.txt") + "]\n")
+
+    sea r2: Entero32 = escribir_archivo("uno.txt", "corto", 5)
+    escribir("2. reemplaza con " + texto(r2) + " y lee [" + leer_archivo("uno.txt") + "]\n")
+
+    sea r3: Entero32 = escribir_archivo("dos.txt", "abcdefghij", 4)
+    escribir("3. longitud 4 de 10: escribe " + texto(r3) + " y lee [" + leer_archivo("dos.txt") + "]\n")
+
+    sea r4: Entero32 = escribir_archivo("tres.txt", "", 0)
+    escribir("4. vacio: escribe " + texto(r4) + " y lee " + texto(longitud(leer_archivo("tres.txt"))) + " bytes\n")
+
+    sea acentos: Texto = "año ñandú €\n"
+    sea r5: Entero32 = escribir_archivo("cuatro.txt", acentos, longitud(acentos))
+    escribir("5. UTF-8: escribe " + texto(r5) + " e igual al leerlo " + texto(comparar_texto(acentos, leer_archivo("cuatro.txt"))) + "\n")
+
+    sea mutable t: Texto = "0123456789abcdef"
+    sea mutable iguales: Entero32 = 0
+    sea mutable ultimo: Entero32 = 0
+    para i en 0..12 {
+        t = t + t
+        ultimo = escribir_archivo("grande.txt", t, longitud(t))
+        sea leido: Texto = leer_archivo("grande.txt")
+        si ultimo == longitud(t) && longitud(leido) == longitud(t) && comparar_texto(t, leido) == 1 { iguales = iguales + 1 }
+    }
+    escribir("6. doce tamaños iguales al leerlos: " + texto(iguales) + ", el ultimo de " + texto(ultimo) + " bytes\n")
+
+    sea r7: Entero32 = escribir_archivo("no/existe/cinco.txt", "x", 1)
+    si r7 < 0 { escribir("7. carpeta que no existe: no escribe\n") } sino { escribir("7. carpeta que no existe: devuelve " + texto(r7) + "\n") }
+
+    escribir("8. archivo que no existe: lee " + texto(longitud(leer_archivo("no_esta.txt"))) + " bytes\n")
+    salir(0)
+}

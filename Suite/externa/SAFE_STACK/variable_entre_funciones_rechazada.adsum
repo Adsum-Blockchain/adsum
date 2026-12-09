@@ -1,0 +1,9 @@
+#español
+funcion crear(): Entero32 {
+    sea local_funcion: Entero32 = 23
+    retornar local_funcion
+}
+funcion principal(): Entero32 {
+    escribir(texto(local_funcion) + "\n")
+    retornar 0
+}

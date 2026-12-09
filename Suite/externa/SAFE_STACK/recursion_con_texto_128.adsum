@@ -1,0 +1,17 @@
+#español
+funcion construir(n: Entero32): Texto {
+    si n == 0 {
+        retornar "BASE"
+    }
+    sea parcial: Texto = construir(n - 1)
+    retornar parcial + "x"
+}
+funcion principal(): Entero32 {
+    sea resultado: Texto = construir(128)
+    si longitud(resultado) == 132 {
+        escribir("OK\n")
+        retornar 0
+    }
+    escribir("FALLO\n")
+    retornar 1
+}

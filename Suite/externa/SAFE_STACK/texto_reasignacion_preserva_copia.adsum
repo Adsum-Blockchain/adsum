@@ -1,0 +1,13 @@
+#español
+funcion principal(): Entero32 {
+    sea mutable original: Texto = "INICIO-ORIGINAL"
+    sea copia: Texto = original
+    original = "REEMPLAZADO-UNO"
+    original = "REEMPLAZADO-DOS"
+    si copia == "INICIO-ORIGINAL" && original == "REEMPLAZADO-DOS" {
+        escribir("OK\n")
+        retornar 0
+    }
+    escribir("FALLO\n")
+    retornar 1
+}

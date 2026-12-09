@@ -1,0 +1,122 @@
+#español
+
+/*
+    Fase 5 — el ciclo completo del agotamiento de arena
+    Autor: Andres Riascos
+
+    LAS CUATRO ETAPAS, en un solo archivo y sin bucles:
+
+      1. LLENAR   los dos arenas del eje de contenedores.
+      2. RECIBIR  el VACANTE cuando ninguno tiene sitio.
+      3. PREGUNTAR con entero128_matiz que dominio se agoto.
+      4. LIBERAR  y seguir calculando bien.
+
+    POR QUE ES DETERMINISTA. El techo de cada arena lo calcula el
+    prologo desde la memoria real del equipo, asi que llenarlo en un
+    servidor pediria millones de valores y en un portatil no. Aqui el
+    programa PIDE MENOS de lo que le dieron: arena_techo_reducir baja el
+    techo a un numero contado desde la base, que no depende de la RAM.
+    Cuatro contenedores y dos, en cualquier maquina.
+
+    POR QUE EL RELLENO VIVE EN UNA FUNCION QUE RETORNA Entero32. Si
+    retornara un contenedor, el codegen marcaria la transferencia del
+    arena y el epilogo NO restauraria el HEAD — no habria etapa 4 que
+    demostrar. Retornando un entero, el epilogo libera al salir, y la
+    liberacion se comprueba desde fuera: el 7/2 del final tiene que dar
+    un valor de verdad y no otro VACANTE.
+
+    EL SOCORRO NO SE LIBERA, Y ESO ES CORRECTO. arena_spec lo declara
+    con restaura=False: quien llego ahi ya perdio la identidad entre
+    agotamientos. Por eso solo la PRIMERA llamada encuentra sitio en el
+    socorro; las otras dos caen directas al VACANTE. Los tres campos
+    salen iguales porque el VACANTE vive en su celda terminal, fuera de
+    los dos arenas.
+
+    Codigo de salida esperado: 0
+*/
+
+funcion campo_operador(): Entero32 {
+    sea c1: Entero128 = 7 / 2
+    sea c2: Entero128 = 7 / 3
+    sea c3: Entero128 = 7 / 4
+    sea c4: Entero128 = 7 / 5
+    sea c5: Entero128 = 7 / 6
+    sea c6: Entero128 = 7 / 8
+    sea v:  Entero128 = 7 / 9
+    retornar entero128_operador(v)
+}
+
+funcion campo_evento(): Entero32 {
+    sea c1: Entero128 = 7 / 2
+    sea c2: Entero128 = 7 / 3
+    sea c3: Entero128 = 7 / 4
+    sea c4: Entero128 = 7 / 5
+    sea c5: Entero128 = 7 / 6
+    sea c6: Entero128 = 7 / 8
+    sea v:  Entero128 = 7 / 9
+    retornar entero128_a(v)
+}
+
+funcion campo_matiz(): Entero32 {
+    sea c1: Entero128 = 7 / 2
+    sea c2: Entero128 = 7 / 3
+    sea c3: Entero128 = 7 / 4
+    sea c4: Entero128 = 7 / 5
+    sea c5: Entero128 = 7 / 6
+    sea c6: Entero128 = 7 / 8
+    sea v:  Entero128 = 7 / 9
+    retornar entero128_matiz(v)
+}
+
+funcion principal(): Vacio {
+    escribir("=== Fase 5: el ciclo completo del agotamiento ===\n\n")
+
+    escribir("--- 0. techos forzados ---\n")
+    sea t0: Entero32 = arena_techo_reducir(0, 64)
+    sea t1: Entero32 = arena_techo_reducir(1, 32)
+    escribir("  contenedores: ")
+    escribir(texto(t0))
+    escribir(" bytes   (esperado 64 = 4 contenedores)\n")
+    escribir("  socorro:      ")
+    escribir(texto(t1))
+    escribir(" bytes   (esperado 32 = 2 contenedores)\n\n")
+
+    escribir("--- 1 y 2. llenar y recibir el VACANTE ---\n")
+    escribir("  (deben aparecer DOS mensajes por stderr, distintos:\n")
+    escribir("   el desborde del principal y el agotamiento del socorro)\n")
+
+    sea op: Entero32 = campo_operador()
+    escribir("  operador del septimo: ")
+    escribir(texto(op))
+    escribir("   (esperado 15 = VACANTE)\n")
+
+    sea ev: Entero32 = campo_evento()
+    escribir("  evento (campo A):     ")
+    escribir(texto(ev))
+    escribir("   (esperado 1 = SOS_ARENA_EXHAUSTED)\n")
+
+    escribir("--- 3. preguntar que dominio se acabo ---\n")
+    sea mz: Entero32 = campo_matiz()
+    escribir("  dominio (MATIZ):      ")
+    escribir(texto(mz))
+    escribir("   (esperado 8 = SCIENTIFIC)\n\n")
+
+    escribir("--- 4. liberar y seguir calculando ---\n")
+    sea bueno: Entero128 = 7 / 2
+    escribir("  7/2 tras el agotamiento: ")
+    escribir(texto(bueno))
+    escribir("\n  esperado: 7/2. Un VACANTE aqui significaria que el\n")
+    escribir("  epilogo no libero y el arena sigue lleno.\n\n")
+
+    escribir("--- marcas de agua ---\n")
+    sea p0: Entero32 = arena_pico(0)
+    sea p1: Entero32 = arena_pico(1)
+    escribir("  pico de contenedores: ")
+    escribir(texto(p0))
+    escribir(" bytes   (esperado 64: se lleno entero)\n")
+    escribir("  pico de socorro:      ")
+    escribir(texto(p1))
+    escribir(" bytes   (esperado 32: tambien)\n")
+
+    escribir("\n=== FIN — el agotamiento no mato el proceso ===\n")
+}

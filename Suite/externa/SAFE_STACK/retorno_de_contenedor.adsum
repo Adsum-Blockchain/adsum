@@ -1,0 +1,78 @@
+#español
+
+/*
+    Prueba del retorno de contenedor a traves del epilogo de funcion
+    Autor: Andres Riascos
+
+    QUE MIDE. Int128, Timestamp y Duration son el mismo contenedor de
+    16 bytes del arena ARENA_INT128. Cuando una funcion de usuario
+    retorna uno, su epilogo NO debe restaurar el HEAD: el contenedor
+    acaba de nacer dentro de esa funcion y el llamador se lo lleva.
+
+    Si el epilogo restaura, el puntero devuelto queda POR DEBAJO del
+    HEAD y la siguiente reserva escribe encima. El valor no se pierde
+    con estruendo: se pierde en silencio y con un numero plausible.
+
+    DOS ORACULOS INDEPENDIENTES, para que la prueba diga en que etapa
+    se pierde el valor y no solo que algo fallo:
+
+      1. Las dos lineas ISO tienen que ser IGUALES. Una se construye en
+         principal() sin cruzar ningun epilogo; la otra nace dentro de
+         nace() y cruza el suyo.
+
+      2. El PICO del arena tiene que subir 16 bytes con el bucle. Si el
+         epilogo restauro, el bucle reutiliza el hueco que dejo libre y
+         el pico no se mueve: delta 0. Si transfirio, el bucle empieza
+         por encima del pico y lo sube una celda: delta 16. Las vueltas
+         siguientes se liberan por checkpoint y no lo mueven mas.
+
+      El segundo oraculo no depende del formato de fecha_iso ni de
+      cuantos contenedores consuma fecha() por dentro: mide una
+      DIFERENCIA, no un absoluto.
+
+    Codigo de salida esperado: 0
+*/
+
+funcion nace(): Instante {
+    retornar fecha(2026, 1, 1, 0, 0, 0)
+}
+
+funcion principal(): Vacio {
+    escribir("=== Retorno de contenedor a traves del epilogo ===\n\n")
+
+    // Referencia: el mismo instante, construido aqui, sin cruzar
+    // ningun epilogo de funcion.
+    sea directo: Instante = fecha(2026, 1, 1, 0, 0, 0)
+
+    // Bajo prueba: nace dentro de nace() y cruza SU epilogo.
+    sea devuelto: Instante = nace()
+
+    sea pico_a: Entero32 = arena_pico(0)
+
+    // Pisar: ocho contenedores nuevos. El checkpoint de bucle los
+    // libera cada vuelta, asi que los ocho caen en el mismo sitio —
+    // justo donde el epilogo de nace() haya dejado el HEAD.
+    sea mutable k: Entero32 = 0
+    mientras k < 8 {
+        sea basura: Entero128 = 7 / 2
+        k = k + 1
+    }
+
+    sea pico_b: Entero32 = arena_pico(0)
+
+    escribir("--- oraculo 1: el valor sobrevive al epilogo ---\n")
+    escribir("  directo : ")
+    escribir(fecha_iso(directo))
+    escribir("\n  devuelto: ")
+    escribir(fecha_iso(devuelto))
+    escribir("\n  esperado: las dos lineas IGUALES\n\n")
+
+    escribir("--- oraculo 2: el bucle empieza por encima del pico ---\n")
+    escribir("  pico antes:  ")
+    escribir(texto(pico_a))
+    escribir(" bytes\n  pico despues: ")
+    escribir(texto(pico_b))
+    escribir(" bytes\n  esperado: 32 antes y 48 despues.\n")
+    escribir("  Si el pico despues fuera 32, el epilogo restauro y el\n")
+    escribir("  bucle reutilizo el hueco del contenedor devuelto.\n")
+}

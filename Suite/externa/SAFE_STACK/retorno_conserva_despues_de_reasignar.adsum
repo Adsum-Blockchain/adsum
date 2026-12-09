@@ -1,0 +1,20 @@
+#español
+funcion fabricar(): Texto {
+    sea local: Texto = "RESULTADO-ESTABLE"
+    retornar local
+}
+funcion principal(): Entero32 {
+    sea resultado: Texto = fabricar()
+    sea mutable trabajo: Texto = ""
+    sea mutable i: Entero32 = 0
+    mientras i < 512 {
+        trabajo = trabajo + "z"
+        i = i + 1
+    }
+    si resultado == "RESULTADO-ESTABLE" && longitud(trabajo) == 512 {
+        escribir("OK\n")
+        retornar 0
+    }
+    escribir("FALLO\n")
+    retornar 1
+}

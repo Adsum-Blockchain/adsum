@@ -1,0 +1,9 @@
+1. escribe 11 y lee [hola mundo
+]
+2. reemplaza con 5 y lee [corto]
+3. longitud 4 de 10: escribe 4 y lee [abcd]
+4. vacio: escribe 0 y lee 0 bytes
+5. UTF-8: escribe 17 e igual al leerlo 1
+6. doce tamaños iguales al leerlos: 12, el ultimo de 65536 bytes
+7. carpeta que no existe: no escribe
+8. archivo que no existe: lee 0 bytes

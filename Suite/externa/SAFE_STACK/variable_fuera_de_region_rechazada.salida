@@ -1,0 +1,2 @@
+Error. Verifica que 'local_region' fue declarada con 'sea' antes de usarla en esta línea
+  --> variable_fuera_de_region_rechazada.adsum:6

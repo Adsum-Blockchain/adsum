@@ -1,0 +1,3 @@
+{
+  "descripcion": "El texto retornado se conserva aunque el llamador reasigne y concatene otra variable muchas veces."
+}

@@ -1,0 +1,4 @@
+{
+  "descripcion": "El compilador rechaza el acceso desde otra función a una variable local del marco de una función distinta.",
+  "compila": false
+}

@@ -1,0 +1,21 @@
+#español
+funcion principal(): Entero32 {
+    sea mutable a: Texto = "A"
+    sea mutable b: Texto = "B"
+    sea mutable c: Texto = "C"
+    sea mutable d: Texto = "D"
+    sea mutable i: Entero32 = 0
+    mientras i < 300 {
+        a = a + "a"
+        b = b + "bb"
+        c = c + "ccc"
+        d = d + "dddd"
+        i = i + 1
+    }
+    si longitud(a) == 301 && longitud(b) == 601 && longitud(c) == 901 && longitud(d) == 1201 {
+        escribir("OK\n")
+        retornar 0
+    }
+    escribir("FALLO\n")
+    retornar 1
+}

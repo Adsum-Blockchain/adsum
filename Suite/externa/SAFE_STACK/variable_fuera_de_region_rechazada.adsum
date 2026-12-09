@@ -1,0 +1,8 @@
+#español
+funcion principal(): Entero32 {
+    si verdadero {
+        sea local_region: Entero32 = 17
+    }
+    escribir(texto(local_region) + "\n")
+    retornar 0
+}

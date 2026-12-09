@@ -1,0 +1,3 @@
+{
+  "descripcion": "Cada iteración pasa por una función con retorno temprano; se verifica que el llamador conserva el estado."
+}

@@ -1,0 +1,15 @@
+#español
+funcion principal(): Entero32 {
+    sea mutable t: Texto = "PREFIJO:"
+    sea mutable i: Entero32 = 0
+    mientras i < 2048 {
+        t = t + "x"
+        i = i + 1
+    }
+    si longitud(t) == 2056 {
+        escribir("OK\n")
+        retornar 0
+    }
+    escribir("FALLO\n")
+    retornar 1
+}

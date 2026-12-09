@@ -1,0 +1,19 @@
+#español
+funcion elegir(opcion: Entero32): Texto {
+    si opcion == 1 {
+        sea a: Texto = "RUTA-UNO"
+        retornar a
+    }
+    sea b: Texto = "RUTA-DOS"
+    retornar b
+}
+funcion principal(): Entero32 {
+    sea uno: Texto = elegir(1)
+    sea dos: Texto = elegir(2)
+    si uno == "RUTA-UNO" && dos == "RUTA-DOS" {
+        escribir("OK\n")
+        retornar 0
+    }
+    escribir("FALLO\n")
+    retornar 1
+}

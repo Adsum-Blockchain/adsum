@@ -1,0 +1,3 @@
+1. bucle -> funcion con bucle: 32 -> 32 bytes   [OK]
+2. recursion con bucles: 80 -> 80 bytes   [OK]
+3. bucle con continuar: 80 -> 80 bytes   [OK]

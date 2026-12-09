@@ -1,0 +1,3 @@
+{
+  "descripcion": "Dos ramas de una función devuelven textos distintos; se comprueba que ambos resultados sobreviven al retorno."
+}
