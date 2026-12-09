@@ -1,0 +1,2 @@
+Error. El tipo 'Entero33' no existe. Los tipos disponibles son: Bloque, Booleano, Byte, Cifrado, Duracion, Hash256, Hash512, Entero128, Entero32, ValorJSON, None, Opcional, ClavePrivada, ClavePublica, CircuitoCuantico, RegistroCuantico, Cúbit, Resultado, Firma, Texto, Instante, Transaccion, Huso, Vacio.
+  --> tipo_inexistente.adsum:9

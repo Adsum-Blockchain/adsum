@@ -1,0 +1,11 @@
+#español
+
+/*
+    Declarar dos veces la misma variable en el mismo ambito.
+*/
+
+funcion principal(): Vacio {
+    sea x = 1
+    sea x = 2
+    salir(0)
+}

@@ -1,0 +1,3 @@
+{
+    "descripcion": "Una variable con tipo deducido se pasa a un builtin"
+}

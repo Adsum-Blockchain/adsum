@@ -1,0 +1,14 @@
+#español
+
+/*
+    Pasarle dos argumentos a una funcion que recibe uno.
+*/
+
+funcion doble(x: Entero32): Entero32 {
+    retornar x + x
+}
+
+funcion principal(): Vacio {
+    sea r = doble(1, 2)
+    salir(0)
+}

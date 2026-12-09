@@ -1,0 +1,5 @@
+funcion principal(): Vacio {
+    salir(0)
+}
+
+#español

@@ -1,0 +1,10 @@
+#español
+
+/*
+    El programa mas corto: la directiva de idioma y una funcion principal
+    que termina con codigo 0.
+*/
+
+funcion principal(): Vacio {
+    salir(0)
+}

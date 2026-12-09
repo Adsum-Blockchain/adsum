@@ -1,0 +1,10 @@
+#español
+
+/*
+    Usar una variable que no se declaro.
+*/
+
+funcion principal(): Vacio {
+    escribir(inexistente)
+    salir(0)
+}

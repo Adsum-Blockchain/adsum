@@ -1,0 +1,5 @@
+{
+    "descripcion": "Un builtin con su nombre en inglés no existe en un programa en español",
+    "compila": false,
+    "espec": "Cada programa usa solo los nombres de su idioma: lo de español va en español y lo de inglés en inglés"
+}

@@ -1,0 +1,7 @@
+﻿// Archivo guardado con BOM UTF-8 y un comentario // antes de la directiva.
+
+#español
+
+funcion principal(): Vacio {
+    salir(0)
+}

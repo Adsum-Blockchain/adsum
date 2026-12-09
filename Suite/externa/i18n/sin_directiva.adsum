@@ -1,0 +1,8 @@
+/*
+    Sin directiva de idioma. El compilador no sabe en que idioma leerlo y
+    lo rechaza. Como no conoce el idioma, el mensaje sale en ingles.
+*/
+
+funcion principal(): Vacio {
+    salir(0)
+}

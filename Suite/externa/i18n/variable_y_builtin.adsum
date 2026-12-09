@@ -1,0 +1,12 @@
+#español
+
+/*
+    Una variable sin tipo escrito (se deduce del valor) y una llamada a un
+    builtin.
+*/
+
+funcion principal(): Vacio {
+    sea saludo = "hola"
+    escribir(saludo)
+    salir(0)
+}

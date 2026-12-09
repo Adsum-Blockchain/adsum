@@ -1,0 +1,10 @@
+#español
+
+/*
+    Llamar a una funcion que no existe.
+*/
+
+funcion principal(): Vacio {
+    sea x = funcion_que_no_existe(1)
+    salir(0)
+}

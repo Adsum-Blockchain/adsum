@@ -1,0 +1,4 @@
+{
+    "descripcion": "Declarar dos veces la misma variable se rechaza en la segunda",
+    "compila": false
+}

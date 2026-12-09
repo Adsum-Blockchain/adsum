@@ -1,0 +1,1 @@
+Error. Source file 'codigo_antes_de_directiva.adsum' does not declare its language. The first line must be the name of your language, written in your language: #english, #español, #中文, #日本語. Declaration is mandatory in Adsum 2.3.0+.

@@ -1,0 +1,6 @@
+Error. 'escribir' is not a known function — verify that it is declared
+  --> nombres_en_espanol_en_ingles.adsum:10
+Error. 'texto' is not a known function — verify that it is declared
+  --> nombres_en_espanol_en_ingles.adsum:10
+Error. 'salir' is not a known function — verify that it is declared
+  --> nombres_en_espanol_en_ingles.adsum:11

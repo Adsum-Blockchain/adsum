@@ -1,0 +1,14 @@
+#español
+
+/*
+    El operador ! sobre un Booleano: !falso es verdadero, asi que el
+    programa sale por la primera rama con codigo 0.
+*/
+
+funcion principal(): Vacio {
+    sea listo = falso
+    si (!listo) {
+        salir(0)
+    }
+    salir(1)
+}

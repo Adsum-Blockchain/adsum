@@ -1,0 +1,11 @@
+#español
+
+/*
+    Un tipo mal escrito: Entero33 no existe. Es UN error del programador,
+    y el compilador tiene que decirlo UNA vez, sin errores en cascada.
+*/
+
+funcion principal(): Vacio {
+    sea x: Entero33 = 5
+    salir(0)
+}

@@ -1,0 +1,10 @@
+#español
+
+/*
+    Inicializar un Entero32 con un texto.
+*/
+
+funcion principal(): Vacio {
+    sea x: Entero32 = "esto es texto"
+    salir(0)
+}

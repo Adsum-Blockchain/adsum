@@ -1,0 +1,4 @@
+Error. 'write' no es una función conocida — verifica que esté declarada
+  --> nombres_en_ingles_en_espanol.adsum:11
+Error. 'to_string' no es una función conocida — verifica que esté declarada
+  --> nombres_en_ingles_en_espanol.adsum:11

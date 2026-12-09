@@ -1,0 +1,4 @@
+{
+    "descripcion": "Llamar a una función no definida se rechaza, con su línea",
+    "compila": false
+}

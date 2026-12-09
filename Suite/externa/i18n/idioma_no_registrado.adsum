@@ -1,0 +1,9 @@
+#klingon
+
+/*
+    Una directiva con un idioma que Adsum no tiene.
+*/
+
+funcion principal(): Vacio {
+    salir(0)
+}

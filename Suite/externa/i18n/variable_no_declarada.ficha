@@ -1,0 +1,4 @@
+{
+    "descripcion": "Usar una variable no declarada se rechaza, con su línea",
+    "compila": false
+}

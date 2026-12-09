@@ -1,0 +1,4 @@
+{
+    "descripcion": "Un tipo mal escrito da un solo error, sin errores en cascada",
+    "compila": false
+}

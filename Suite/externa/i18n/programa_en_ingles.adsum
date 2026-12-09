@@ -1,0 +1,10 @@
+#english
+
+/*
+    The same minimal program, written in English.
+*/
+
+function main(): Void {
+    write("hello")
+    exit(0)
+}

@@ -1,0 +1,2 @@
+Error. La variable 'x' ya fue declarada en este ámbito — usa un nombre diferente o elimina la declaración duplicada
+  --> variable_declarada_dos_veces.adsum:9

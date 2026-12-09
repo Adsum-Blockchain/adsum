@@ -1,0 +1,2 @@
+Error. Variable 'x': el valor de inicialización de tipo Texto es incompatible con el tipo declarado Entero32
+  --> tipo_incompatible.adsum:8

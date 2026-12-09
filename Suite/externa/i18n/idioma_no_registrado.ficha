@@ -1,0 +1,4 @@
+{
+    "descripcion": "Una directiva con un idioma que no existe se rechaza",
+    "compila": false
+}

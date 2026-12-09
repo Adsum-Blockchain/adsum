@@ -1,0 +1,4 @@
+{
+    "descripcion": "Inicializar una variable con un valor de otro tipo se rechaza",
+    "compila": false
+}

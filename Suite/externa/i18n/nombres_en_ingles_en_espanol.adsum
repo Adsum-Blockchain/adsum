@@ -1,0 +1,13 @@
+#español
+
+/*
+    Un programa en español usa los nombres en español. Los builtins en
+    inglés (write, to_string) no existen en este idioma: cada uno es una
+    función desconocida, con su línea, igual que en un programa en inglés
+    lo son escribir y texto (nombres_en_espanol_en_ingles).
+*/
+
+funcion principal(): Vacio {
+    write(to_string(1) + "\n")
+    salir(0)
+}

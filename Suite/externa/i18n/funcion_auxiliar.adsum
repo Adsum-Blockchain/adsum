@@ -1,0 +1,15 @@
+#español
+
+/*
+    Una funcion del programador con un parametro tipado y un valor de
+    retorno. El programa termina con el codigo que ella calcula: 42.
+*/
+
+funcion doble(x: Entero32): Entero32 {
+    retornar x + x
+}
+
+funcion principal(): Vacio {
+    sea resultado = doble(21)
+    salir(resultado)
+}

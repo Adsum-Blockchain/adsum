@@ -1,0 +1,13 @@
+#español
+
+/*
+    Los comentarios con '#' y con '//' pueden llevar palabras del lenguaje,
+    y un '//' dentro de un texto es texto, no comentario.
+*/
+
+# comentario '#' con palabras del lenguaje: funcion mientras
+funcion principal(): Vacio {
+    // comentario '//' con palabras del lenguaje: escribir salir
+    escribir("http://adsum // esto es texto, no comentario")
+    salir(0)
+}

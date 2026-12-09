@@ -1,0 +1,12 @@
+#english
+
+/*
+    A program in English uses the English names. The Spanish builtins
+    (escribir, texto, salir) do not exist in this language: each one is
+    an unknown function, with its line.
+*/
+
+function main(): Void {
+    escribir(texto(1) + "\n")
+    salir(0)
+}

@@ -1,0 +1,9 @@
+/*
+ * Un encabezado de copyright antes de la directiva de idioma, como en los
+ * .adsum reales: el compilador tiene que atravesarlo para encontrarla.
+ */
+#español
+
+funcion principal(): Vacio {
+    salir(0)
+}
