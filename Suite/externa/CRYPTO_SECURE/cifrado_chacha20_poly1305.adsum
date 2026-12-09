@@ -1,0 +1,112 @@
+#español
+/*
+    Prueba de Fase 4, paso 4.10f: Cifrado con ChaCha20-Poly1305 (RFC 8439).
+    Autor: Andres Riascos
+
+    Los textos cifrados esperados se calcularon fuera de Adsum con una
+    implementacion de referencia de ChaCha20-Poly1305 (AAD vacio), con la
+    clave 000102...1f y el nonce 000000090000004a00000000.
+
+    1. Nueve longitudes (0 a 200): el hex de cifrar es identico a la
+       referencia y descifrar devuelve el original.
+    2. hex_a_cifrado de un cifrado de referencia: descifra.
+    3. Alterado (un bit), otra clave u otro nonce: descifrar da "" (aviso
+       CRYPTO_AUTH_FAILED una vez por stderr).
+    4. hex_a_cifrado invalido (impar, corto, no hex) y entradas nulas:
+       vacio, sin caerse (aviso CRYPTO_INVALID_INPUT una vez).
+    5. Una funcion que devuelve un Cifrado lo transfiere.
+
+    Esperado (stdout):
+      1. referencia 9 9
+      2. desde hex 1
+      3. alterado [] otra clave [] otro nonce []
+      4. invalidos 0 0 0 0 []
+      5. devuelto 1
+      resultado: OK
+*/
+
+funcion cifrar_aqui(clave: Texto, nonce: Texto): Cifrado {
+    sea c: Cifrado = cifrar("Adsum", 5, clave, nonce)
+    retornar c
+}
+
+funcion principal(): Vacio {
+    sea mutable ok: Entero32 = 1
+    sea mutable iguales: Entero32 = 0
+    sea mutable vuelta: Entero32 = 0
+    sea clave: Texto = "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f"
+    sea otra: Texto = "100102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f"
+    sea nonce: Texto = "000000090000004a00000000"
+    sea otro_nonce: Texto = "000000090000004a00000001"
+
+    sea m0: Texto = ""
+    sea c0: Cifrado = cifrar(m0, 0, clave, nonce)
+    si comparar_texto(texto(c0), "8e62f3b3c9fdbfce61fa1a01cbd7e08b") == 1 { iguales = iguales + 1 }
+    si comparar_texto(descifrar(c0, clave, nonce), m0) == 1 { vuelta = vuelta + 1 }
+    sea m1: Texto = "a"
+    sea c1: Cifrado = cifrar(m1, 1, clave, nonce)
+    si comparar_texto(texto(c1), "718d50505fd44eade96477a48b768923d1") == 1 { iguales = iguales + 1 }
+    si comparar_texto(descifrar(c1, clave, nonce), m1) == 1 { vuelta = vuelta + 1 }
+    sea m15: Texto = "ahovcjqxelszgnu"
+    sea c15: Cifrado = cifrar(m15, 15, clave, nonce)
+    si comparar_texto(texto(c15), "71998892b251286d3563ae65c44e046fea8b506fe08b4d280d9428f02949c6") == 1 { iguales = iguales + 1 }
+    si comparar_texto(descifrar(c15, clave, nonce), m15) == 1 { vuelta = vuelta + 1 }
+    sea m16: Texto = "ahovcjqxelszgnub"
+    sea c16: Cifrado = cifrar(m16, 16, clave, nonce)
+    si comparar_texto(texto(c16), "71998892b251286d3563ae65c44e04a6755629e58a4886f921e540851f3b92b8") == 1 { iguales = iguales + 1 }
+    si comparar_texto(descifrar(c16, clave, nonce), m16) == 1 { vuelta = vuelta + 1 }
+    sea m17: Texto = "ahovcjqxelszgnubi"
+    sea c17: Cifrado = cifrar(m17, 17, clave, nonce)
+    si comparar_texto(texto(c17), "71998892b251286d3563ae65c44e04a6aed614bfbe1c6ef1670abbd7be95b42177") == 1 { iguales = iguales + 1 }
+    si comparar_texto(descifrar(c17, clave, nonce), m17) == 1 { vuelta = vuelta + 1 }
+    sea m63: Texto = "ahovcjqxelszgnubipwdkryfmtahovcjqxelszgnubipwdkryfmtahovcjqxels"
+    sea c63: Cifrado = cifrar(m63, 63, clave, nonce)
+    si comparar_texto(texto(c63), "71998892b251286d3563ae65c44e04a6aea183a358b211656956cbf2aca20f24a3fa012a74e5cd6761a0be75aeef69d0cc74f1a5bf7e21cfa8baf290c73c4f39e44a9a75184b09f3700fced9bbded8") == 1 { iguales = iguales + 1 }
+    si comparar_texto(descifrar(c63, clave, nonce), m63) == 1 { vuelta = vuelta + 1 }
+    sea m64: Texto = "ahovcjqxelszgnubipwdkryfmtahovcjqxelszgnubipwdkryfmtahovcjqxelsz"
+    sea c64: Cifrado = cifrar(m64, 64, clave, nonce)
+    si comparar_texto(texto(c64), "71998892b251286d3563ae65c44e04a6aea183a358b211656956cbf2aca20f24a3fa012a74e5cd6761a0be75aeef69d0cc74f1a5bf7e21cfa8baf290c73c4f346b734e5757919acdbb6453f1eacbfde4") == 1 { iguales = iguales + 1 }
+    si comparar_texto(descifrar(c64, clave, nonce), m64) == 1 { vuelta = vuelta + 1 }
+    sea m65: Texto = "ahovcjqxelszgnubipwdkryfmtahovcjqxelszgnubipwdkryfmtahovcjqxelszg"
+    sea c65: Cifrado = cifrar(m65, 65, clave, nonce)
+    si comparar_texto(texto(c65), "71998892b251286d3563ae65c44e04a6aea183a358b211656956cbf2aca20f24a3fa012a74e5cd6761a0be75aeef69d0cc74f1a5bf7e21cfa8baf290c73c4f346d9d90317c23f0b6ef9a5d76f4ab9637e5") == 1 { iguales = iguales + 1 }
+    si comparar_texto(descifrar(c65, clave, nonce), m65) == 1 { vuelta = vuelta + 1 }
+    sea m200: Texto = "ahovcjqxelszgnubipwdkryfmtahovcjqxelszgnubipwdkryfmtahovcjqxelszgnubipwdkryfmtahovcjqxelszgnubipwdkryfmtahovcjqxelszgnubipwdkryfmtahovcjqxelszgnubipwdkryfmtahovcjqxelszgnubipwdkryfmtahovcjqxelszgnubip"
+    sea c200: Cifrado = cifrar(m200, 200, clave, nonce)
+    si comparar_texto(texto(c200), "71998892b251286d3563ae65c44e04a6aea183a358b211656956cbf2aca20f24a3fa012a74e5cd6761a0be75aeef69d0cc74f1a5bf7e21cfa8baf290c73c4f346de6f61550a7c82a93bed5d6875fd8bef220a0fedb4d7891d6c522f17f4cf698904593e02c9fa9f2de4908ea0b573ee4399e895de13b53623276bd5327f4d65db1cbdca3ecc806ec5fada762dd20244a6808fbaa1aaef16712843fe39474486ee9ec6feba9569868fd182ce9c5bd502151b4ed7d263a7f393cdf9d832c63c5621aaaf863460611ba7d8ec6d1a1b248fb644d71fd7757e625") == 1 { iguales = iguales + 1 }
+    si comparar_texto(descifrar(c200, clave, nonce), m200) == 1 { vuelta = vuelta + 1 }
+    escribir("1. referencia " + texto(iguales) + " " + texto(vuelta) + "\n")
+    si iguales != 9 { ok = 0 }
+    si vuelta != 9 { ok = 0 }
+
+    sea cx: Cifrado = hex_a_cifrado("7d948997b0513c353577a97ad14e1e2ce561401071f3cae57759e0be5a975d")
+    sea v2: Entero32 = comparar_texto(descifrar(cx, clave, nonce), "mensaje externo")
+    escribir("2. desde hex " + texto(v2) + "\n")
+    si v2 != 1 { ok = 0 }
+
+    sea ca: Cifrado = hex_a_cifrado("51959591bc07a6697e574d68480e96b79254af85fc")
+    sea d1: Texto = descifrar(ca, clave, nonce)
+    sea d2: Texto = descifrar(cifrar_aqui(clave, nonce), otra, nonce)
+    sea d3: Texto = descifrar(cifrar_aqui(clave, nonce), clave, otro_nonce)
+    escribir("3. alterado [" + d1 + "] otra clave [" + d2 + "] otro nonce [" + d3 + "]\n")
+    si longitud(d1) + longitud(d2) + longitud(d3) != 0 { ok = 0 }
+
+    sea i1: Cifrado = hex_a_cifrado("789e8b85d57c672f0234633dc8cf4aa50616dcf")
+    sea i2: Cifrado = hex_a_cifrado("0616dcf6")
+    sea i3: Cifrado = hex_a_cifrado("789e8b85d57c672f0234633dc8cf4aa50616dcfz")
+    sea tn: Texto = nulo
+    sea i4: Cifrado = cifrar(tn, 3, clave, nonce)
+    sea cn: Cifrado = nulo
+    sea d4: Texto = descifrar(cn, clave, nonce)
+    escribir("4. invalidos " + texto(es_valida(i1)) + " " + texto(es_valida(i2)) + " " + texto(es_valida(i3)) + " " + texto(es_valida(i4)) + " [" + d4 + "]\n")
+    si es_valida(i1) + es_valida(i2) + es_valida(i3) + es_valida(i4) != 0 { ok = 0 }
+    si longitud(d4) != 0 { ok = 0 }
+
+    sea cr: Cifrado = cifrar_aqui(clave, nonce)
+    sea k2: ClavePrivada = hex_a_clave_privada("9d61b19deffd5a60ba844af492ec2cc44449c5697b326919703bac031cae7f60")
+    sea v5: Entero32 = comparar_texto(descifrar(cr, clave, nonce), "Adsum")
+    escribir("5. devuelto " + texto(v5) + "\n")
+    si v5 != 1 { ok = 0 }
+
+    si ok == 1 { escribir("resultado: OK\n") } sino { escribir("resultado: FALLO\n") }
+}

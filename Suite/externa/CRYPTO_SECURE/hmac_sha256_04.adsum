@@ -1,0 +1,6 @@
+#español
+
+funcion principal(): Vacio {
+    escribir(texto(autenticar_mac(hex_a_firma("cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd0000000000000000000000000000"), 50, hex_a_hash256("0102030405060708090a0b0c0d0e0f1011121314151617181900000000000000"))))
+    salir(0)
+}

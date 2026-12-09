@@ -1,0 +1,6 @@
+#español
+
+funcion principal(): Vacio {
+    escribir(texto(sha256_nativo("", 0)))
+    salir(0)
+}

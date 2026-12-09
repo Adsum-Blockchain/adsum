@@ -1,0 +1,3 @@
+{
+    "descripcion": "Ed25519 — verify rechaza A y R con y no canónico (y = p + 1)"
+}

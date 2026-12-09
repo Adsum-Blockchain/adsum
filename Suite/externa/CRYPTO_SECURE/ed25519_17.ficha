@@ -1,0 +1,3 @@
+{
+    "descripcion": "Ed25519 — verify rechaza A y R codificados como \"-0\" (x = 0, signo 1)"
+}

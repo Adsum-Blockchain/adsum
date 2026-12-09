@@ -1,0 +1,3 @@
+{
+    "descripcion": "Ed25519 — speccheck 5: falla cofactorizada si 8h se reduce antes"
+}

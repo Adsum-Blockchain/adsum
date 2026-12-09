@@ -1,0 +1,8 @@
+#español
+
+funcion principal(): Vacio {
+    sea firma = hex_a_firma("eeffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff7f0000000000000000000000000000000000000000000000000000000000000000")
+    sea publica = hex_a_clave_publica("eeffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff7f")
+    escribir(texto(verificar_firma("Adsum", 5, firma, publica)))
+    salir(0)
+}
