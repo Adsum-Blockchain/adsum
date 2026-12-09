@@ -1,0 +1,16 @@
+#español
+
+/*
+    CDR-007: sumar una Duracion a un Instante esta prohibido; para eso
+    existe avanzar. La regla no pide bloque peligroso (requires_dangerous
+    es false), asi que peligroso no la levanta: dentro del bloque se
+    rechaza igual que fuera.
+*/
+
+funcion principal(): Vacio {
+    sea a: Instante = fecha(2026, 1, 1, 0, 0, 0)
+    peligroso {
+        sea b = a + intervalo(1, 0, 0)
+    }
+    salir(0)
+}

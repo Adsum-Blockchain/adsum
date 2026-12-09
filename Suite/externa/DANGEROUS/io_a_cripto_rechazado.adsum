@@ -1,0 +1,16 @@
+#español
+
+/*
+    Regla CDR-002 del manifiesto: un dato que entra por la entrada/salida
+    volatil no puede pasar a la criptografia sin un bloque peligroso.
+
+    Aqui el texto que llega por la entrada estandar se pasa a sha256_nativo
+    sin ese bloque. El compilador tiene que rechazarlo.
+*/
+
+funcion principal(): Vacio {
+    sea t: Texto = leer()
+    sea h: Hash256 = sha256_nativo(t, longitud(t))
+    escribir(texto(h))
+    salir(0)
+}

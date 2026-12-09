@@ -1,0 +1,2 @@
+Error. No puedes pasar datos entre dominios diferentes, primero envuelve 'sha256_nativo' en un bloque 'peligroso'
+  --> io_a_cripto_rechazado.adsum:13

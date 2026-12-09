@@ -1,0 +1,18 @@
+#español
+
+/*
+    Asignar a una variable de fuera el valor de una variable declarada
+    dentro de un bloque es legal: un Entero32 no vive en ningun arena,
+    asi que no hay nada que escape del bloque.
+
+    El programa termina con codigo 5, el valor que salio del bloque.
+*/
+
+funcion principal(): Vacio {
+    sea mutable total = 0
+    si (total == 0) {
+        sea parcial = 5
+        total = parcial
+    }
+    salir(total)
+}

@@ -1,0 +1,5 @@
+{
+    "descripcion": "Sumar un Entero128 a un Instante se rechaza",
+    "compila": false,
+    "espec": "CDR-007: sumarlo con aritmética científica está prohibido"
+}

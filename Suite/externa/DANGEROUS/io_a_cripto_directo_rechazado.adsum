@@ -1,0 +1,14 @@
+#español
+
+/*
+    Regla CDR-002, igual que io_a_cripto_rechazado, pero sin guardar el
+    texto en una variable: leer() va directo como argumento de
+    sha256_nativo. Es el mismo cruce de entrada/salida a criptografia, sin
+    bloque peligroso, y el compilador tiene que rechazarlo igual.
+*/
+
+funcion principal(): Vacio {
+    sea h: Hash256 = sha256_nativo(leer(), 3)
+    escribir(texto(h))
+    salir(0)
+}

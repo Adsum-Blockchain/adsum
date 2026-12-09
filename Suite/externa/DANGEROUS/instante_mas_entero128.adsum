@@ -1,0 +1,13 @@
+#español
+
+/*
+    CDR-007: un Instante no se mezcla con aritmetica cientifica. Sumarle
+    un Entero128 se rechaza.
+*/
+
+funcion principal(): Vacio {
+    sea a: Instante = fecha(2026, 1, 1, 0, 0, 0)
+    sea x: Entero128 = 7 / 2
+    sea b = a + x
+    salir(0)
+}

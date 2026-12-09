@@ -1,0 +1,2 @@
+Error. El operador '+' requiere tipos numéricos compatibles, se encontró Entero128 y Duracion
+  --> entero128_mas_duracion.adsum:12

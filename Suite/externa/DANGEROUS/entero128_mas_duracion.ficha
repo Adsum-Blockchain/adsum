@@ -1,0 +1,5 @@
+{
+    "descripcion": "Un Entero128 no se suma con una Duracion",
+    "compila": false,
+    "espec": "CDR-006 y dominio SCIENTIFIC: no se mezcla con otros dominios"
+}

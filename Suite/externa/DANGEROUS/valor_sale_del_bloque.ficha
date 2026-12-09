@@ -1,0 +1,4 @@
+{
+    "descripcion": "Un Entero32 declarado dentro de un bloque puede asignarse a una variable de fuera",
+    "codigo": 5
+}

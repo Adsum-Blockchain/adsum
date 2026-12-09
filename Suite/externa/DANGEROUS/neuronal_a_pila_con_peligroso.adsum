@@ -1,0 +1,17 @@
+#español
+
+/*
+    El mismo programa de neuronal_a_pila_rechazado, con el cruce dentro de
+    un bloque peligroso. Ahora compila.
+
+    La prueba corre en una carpeta vacia: no existe IaG/memory, asi que
+    tick_memoria no puede guardar la instantanea y devuelve 0.
+*/
+
+funcion principal(): Vacio {
+    peligroso {
+        sea e: Entero32 = tick_memoria()
+        escribir("tick_memoria sin carpeta de memoria: " + texto(e) + "\n")
+    }
+    salir(0)
+}

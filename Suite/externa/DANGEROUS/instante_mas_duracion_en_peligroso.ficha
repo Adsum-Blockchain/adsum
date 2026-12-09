@@ -1,0 +1,5 @@
+{
+    "descripcion": "Sumar una Duracion a un Instante se rechaza también dentro de un bloque peligroso",
+    "compila": false,
+    "espec": "CDR-007: sumar un Instante con una Duracion está prohibido; para eso existe avanzar"
+}

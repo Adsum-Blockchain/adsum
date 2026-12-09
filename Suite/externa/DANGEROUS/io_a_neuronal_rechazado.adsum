@@ -1,0 +1,17 @@
+#español
+
+/*
+    Regla CDR-001 del manifiesto: un dato que entra por la entrada/salida
+    volatil no puede alimentar la memoria neuronal sin un bloque peligroso.
+
+    Aqui un JSON que llega por la entrada estandar se entrega a
+    promover_a_corto sin ese bloque. El compilador tiene que rechazarlo.
+*/
+
+funcion principal(): Vacio {
+    sea t: Texto = leer()
+    sea v: ValorJSON = texto_a_json(t)
+    sea e: Entero32 = promover_a_corto(v)
+    escribir("no debe compilar\n")
+    salir(0)
+}

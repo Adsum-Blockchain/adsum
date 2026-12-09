@@ -1,0 +1,4 @@
+{
+    "descripcion": "Sin peligroso, un texto leído de fuera no entra a la criptografía: el compilador lo rechaza (CDR-002)",
+    "compila": false
+}

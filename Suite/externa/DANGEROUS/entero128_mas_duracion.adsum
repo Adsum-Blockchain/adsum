@@ -1,0 +1,14 @@
+#español
+
+/*
+    CDR-006: el resultado cientifico pasa directo a memoria local, pero
+    SCIENTIFIC no se mezcla con otros dominios: un Entero128 mas una
+    Duracion (IOT_REALTIME) se rechaza.
+*/
+
+funcion principal(): Vacio {
+    sea x: Entero128 = 7 / 2
+    sea d: Duracion = intervalo(1, 0, 0)
+    sea y = x + d
+    salir(0)
+}

@@ -1,0 +1,4 @@
+{
+    "descripcion": "Sin peligroso, un dato leído de fuera no alimenta la memoria neuronal: el compilador lo rechaza (CDR-001)",
+    "compila": false
+}

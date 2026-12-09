@@ -1,0 +1,27 @@
+#español
+
+/*
+    Reglas CDR-005, CDR-006 y CDR-007 del manifiesto: los resultados de los
+    dominios cuantico, cientifico y de tiempo civil pasan a la pila segura
+    SIN bloque peligroso, porque son valores exactos y no datos de fuera.
+
+    Este programa no tiene ningun bloque peligroso y tiene que compilar:
+      - cientifico: la raiz cuadrada de 16;
+      - cuantico:   grover busca el 2 entre 4 (con un cuarto de soluciones
+                    acierta siempre);
+      - civil:      la fecha del 1 de enero de 2026.
+*/
+
+funcion es_dos(x: Entero32): Booleano {
+    retornar x == 2
+}
+
+funcion principal(): Vacio {
+    sea r: Entero128 = raiz(16)
+    sea g: Entero128 = grover(4, es_dos)
+    sea i: Instante = fecha(2026, 1, 1, 0, 0, 0)
+    escribir("cientifico: " + entero128_texto(r) + "\n")
+    escribir("cuantico:   " + entero128_texto(g) + "\n")
+    escribir("civil:      " + fecha_iso(i) + "\n")
+    salir(0)
+}

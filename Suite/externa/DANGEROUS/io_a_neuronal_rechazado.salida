@@ -1,0 +1,2 @@
+Error. Datos de red no pueden alimentar directamente memoria neuronal en 'promover_a_corto' — usa un bloque 'peligroso' si es intencional
+  --> io_a_neuronal_rechazado.adsum:14

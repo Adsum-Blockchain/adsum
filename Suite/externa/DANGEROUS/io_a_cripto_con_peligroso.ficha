@@ -1,0 +1,4 @@
+{
+    "descripcion": "Con peligroso, el texto leído de fuera entra a la criptografía y el hash es el correcto",
+    "entrada": "abc\n"
+}

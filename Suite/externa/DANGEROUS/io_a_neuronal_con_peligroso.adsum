@@ -1,0 +1,19 @@
+#español
+
+/*
+    El mismo programa de io_a_neuronal_rechazado, con el cruce dentro de un
+    bloque peligroso. Ahora compila.
+
+    La prueba corre en una carpeta vacia: no existe IaG/memory, asi que
+    promover_a_corto no tiene donde guardar y devuelve 0.
+*/
+
+funcion principal(): Vacio {
+    sea t: Texto = leer()
+    peligroso {
+        sea v: ValorJSON = texto_a_json(t)
+        sea e: Entero32 = promover_a_corto(v)
+        escribir("promover_a_corto sin carpeta de memoria: " + texto(e) + "\n")
+    }
+    salir(0)
+}

@@ -1,0 +1,13 @@
+#español
+
+/*
+    CDR-007: comparar un Instante con una Duracion esta prohibido. Un
+    instante es un punto del calendario y una duracion una longitud: no
+    hay orden entre ellos.
+*/
+
+funcion principal(): Vacio {
+    sea a: Instante = fecha(2026, 1, 1, 0, 0, 0)
+    si a < intervalo(1, 0, 0) { escribir("antes\n") }
+    salir(0)
+}

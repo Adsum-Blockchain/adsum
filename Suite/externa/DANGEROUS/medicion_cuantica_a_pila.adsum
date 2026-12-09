@@ -1,0 +1,31 @@
+#español
+
+/*
+    CDR-005, la mitad permitida: el resultado de una medicion cuantica es
+    un valor clasico y pasa directo a memoria local, sin bloque peligroso.
+    Se asigna a una variable, se convierte en texto, sale de una funcion
+    con retornar y se compara.
+
+    Lo esperado no sale de Adsum: Deutsch-Jozsa da 1 si el oraculo es
+    constante y 0 si es balanceado (descripcion de deutsch_jozsa en el
+    manifiesto). constante devuelve siempre falso; impar es verdadero en
+    la mitad exacta de 0..7, asi que es balanceado.
+
+    La otra mitad de la regla (el registro cuantico no sale de QUANTUM)
+    no es de esta prueba: un RegistroCuantico no se copia, no se devuelve
+    y no se pasa a una funcion del programa, ni siquiera con peligroso.
+*/
+
+funcion constante(x: Entero32): Booleano { retornar falso }
+
+funcion impar(x: Entero32): Booleano { retornar x % 2 == 1 }
+
+funcion medir_balanceado(): Entero128 { retornar deutsch_jozsa(3, impar) }
+
+funcion principal(): Vacio {
+    sea c: Entero128 = deutsch_jozsa(3, constante)
+    escribir("constante, a una variable: " + texto(c) + "\n")
+    escribir("balanceado, desde una funcion: " + texto(medir_balanceado()) + "\n")
+    si c == 1 { escribir("la medicion se compara como cualquier entero\n") } sino { escribir("la comparacion fallo\n") }
+    salir(0)
+}

@@ -1,0 +1,18 @@
+#español
+
+/*
+    El mismo programa de io_a_cripto_rechazado, con el cruce dentro de un
+    bloque peligroso. Ahora compila.
+
+    La ficha le entrega "abc" por la entrada estandar. Lo esperado es el
+    SHA-256 de "abc" que publica el NIST (FIPS 180-4).
+*/
+
+funcion principal(): Vacio {
+    sea t: Texto = leer()
+    peligroso {
+        sea h: Hash256 = sha256_nativo(t, longitud(t))
+        escribir(texto(h) + "\n")
+    }
+    salir(0)
+}

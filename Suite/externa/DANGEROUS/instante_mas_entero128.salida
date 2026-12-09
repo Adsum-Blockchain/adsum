@@ -1,0 +1,2 @@
+Error. El operador '+' requiere tipos numéricos compatibles, se encontró Instante y Entero128
+  --> instante_mas_entero128.adsum:11

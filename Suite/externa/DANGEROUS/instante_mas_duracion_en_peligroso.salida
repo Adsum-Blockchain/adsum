@@ -1,0 +1,2 @@
+Error. El operador '+' requiere tipos numéricos compatibles, se encontró Instante y Duracion
+  --> instante_mas_duracion_en_peligroso.adsum:13

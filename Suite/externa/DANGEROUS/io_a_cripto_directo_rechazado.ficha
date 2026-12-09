@@ -1,0 +1,4 @@
+{
+    "descripcion": "Sin peligroso, leer() directo como argumento de sha256_nativo también se rechaza (CDR-002)",
+    "compila": false
+}

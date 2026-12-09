@@ -1,0 +1,19 @@
+#español
+
+/*
+    Regla CDR-002 dentro de un bucle 'para': cada elemento de un documento
+    JSON (entrada/salida volatil) se pasa a sha256_nativo sin bloque
+    peligroso. El cruce es el mismo en cada vuelta y el compilador tiene
+    que rechazarlo.
+
+    El archivo no tiene que existir: el programa no llega a compilar.
+*/
+
+funcion principal(): Vacio {
+    sea documento = json_cargar("cadena.json")
+    para bloque en documento {
+        sea contenido = json_extraer_texto(bloque)
+        sea huella    = sha256_nativo(contenido, longitud(contenido))
+    }
+    salir(0)
+}

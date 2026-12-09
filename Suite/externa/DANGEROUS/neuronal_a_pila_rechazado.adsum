@@ -1,0 +1,16 @@
+#español
+
+/*
+    Regla CDR-003 del manifiesto: un valor de la memoria neuronal no puede
+    pasar a la pila segura sin un bloque peligroso.
+
+    Aqui lo que devuelve tick_memoria (memoria neuronal) se convierte a
+    texto para escribirlo, sin ese bloque. El compilador tiene que
+    rechazarlo.
+*/
+
+funcion principal(): Vacio {
+    sea e: Entero32 = tick_memoria()
+    escribir(texto(e))
+    salir(0)
+}

@@ -1,0 +1,16 @@
+#español
+
+/*
+    Asignar un instante a otro: los dos son del dominio de tiempo civil, y
+    la regla CDR-007 dice que el tiempo civil no necesita bloque
+    peligroso. Tiene que compilar y el instante copiado tiene que ser el
+    mismo.
+*/
+
+funcion principal(): Vacio {
+    sea marca = fecha(2026, 11, 12, 10, 30, 0)
+    sea mutable copia = reloj_pared()
+    copia = marca
+    escribir(fecha_iso(copia) + " " + texto(distancia(copia, marca)) + "\n")
+    salir(0)
+}

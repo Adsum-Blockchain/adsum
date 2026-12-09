@@ -1,0 +1,4 @@
+{
+    "descripcion": "Una medición cuántica pasa directo a memoria local sin bloque peligroso",
+    "espec": "CDR-005: el resultado de una medición cuántica es un valor clásico y puede pasar directo a memoria local"
+}

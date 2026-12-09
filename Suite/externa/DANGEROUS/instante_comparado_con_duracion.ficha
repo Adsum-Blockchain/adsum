@@ -1,0 +1,5 @@
+{
+    "descripcion": "Comparar un Instante con una Duracion se rechaza",
+    "compila": false,
+    "espec": "CDR-007: compararlo con una Duracion está prohibido"
+}
