@@ -1,0 +1,7 @@
+Ry(2pi/5), medicion 1: 0
+Ry(2pi/5), medicion 2: 1
+Rx(pi/15), medicion 1: 0
+Rx(pi/15), medicion 2: 1
+H y Ry(4pi/15), medicion 1: 2
+H y Ry(4pi/15), medicion 2: 0
+Ry(2pi/5), al borde de una frontera: 1

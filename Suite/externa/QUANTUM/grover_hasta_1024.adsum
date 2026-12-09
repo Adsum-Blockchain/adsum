@@ -1,0 +1,38 @@
+#español
+
+/*
+    Grover con la cuarta parte de las entradas como soluciones acierta con
+    probabilidad exactamente 1, para cualquier N: una iteracion deja toda
+    la amplitud en las soluciones. Aqui N crece de 4 a 1024 (de 2 a 10
+    qubits) y cada busqueda se repite 20 veces con el azar real: las 20
+    tienen que dar una solucion.
+
+    La funcion marca los multiplos de 4, que son justo la cuarta parte de
+    0..N-1. Se cuenta cuantas de las 20 respuestas son una solucion.
+*/
+
+funcion multiplo_de_4(x: Entero32): Booleano {
+    retornar x % 4 == 0
+}
+
+funcion aciertos(n: Entero32): Entero32 {
+    sea mutable buenos: Entero32 = 0
+    sea mutable i: Entero32 = 0
+    mientras i < 20 {
+        sea r: Entero128 = grover(n, multiplo_de_4)
+        si entero128_operador(r) == 8 && multiplo_de_4(entero128_a(r)) && entero128_a(r) < n {
+            buenos = buenos + 1
+        }
+        i = i + 1
+    }
+    retornar buenos
+}
+
+funcion principal(): Vacio {
+    escribir("N = 4: " + texto(aciertos(4)) + " de 20\n")
+    escribir("N = 16: " + texto(aciertos(16)) + " de 20\n")
+    escribir("N = 64: " + texto(aciertos(64)) + " de 20\n")
+    escribir("N = 256: " + texto(aciertos(256)) + " de 20\n")
+    escribir("N = 1024: " + texto(aciertos(1024)) + " de 20\n")
+    salir(0)
+}

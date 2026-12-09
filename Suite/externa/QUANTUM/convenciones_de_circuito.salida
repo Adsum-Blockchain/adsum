@@ -1,0 +1,9 @@
+X en el qubit 0 de 3: 4
+X en el qubit 2 de 3: 1
+X(0), CNOT control 0 objetivo 1: 6
+X(1), CNOT control 0 objetivo 1: 2
+X(1), CNOT control 1 objetivo 0: 6
+CNOT control 0 objetivo 1, luego X(0): 4
+X(0), X(1), Toffoli 0 1 -> 2: 7
+X(0), Toffoli 0 1 -> 2: 4
+X(0), X(2), Toffoli 0 2 -> 1: 7

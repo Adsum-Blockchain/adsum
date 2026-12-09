@@ -1,0 +1,74 @@
+#español
+
+/*
+    Deutsch-Jozsa y Bernstein-Vazirani con 15 qubits de entrada: funciones
+    sobre 32.768 valores, resueltas con UNA consulta y respuesta exacta.
+
+    Deutsch-Jozsa da 1 si la funcion es constante y 0 si es balanceada:
+      - siempre falso y siempre verdadero (constantes);
+      - el bit mas bajo de x, y el bit 14 de x (balanceadas: la mitad de
+        las entradas da verdadero).
+
+    Bernstein-Vazirani devuelve la cadena secreta s de f(x) = s.x mod 2,
+    para tres cadenas de 15 bits. Un programa clasico necesita 15
+    consultas para cada una.
+*/
+
+// Escribe el resultado del algoritmo: su valor si es un VALOR
+// (operador 8), o "sin valor" y el operador si no lo es.
+funcion valor(m: Entero128): Texto {
+    si entero128_operador(m) == 8 {
+        retornar texto(entero128_a(m))
+    }
+    retornar "sin valor, operador " + texto(entero128_operador(m))
+}
+
+// 1 si x tiene encendido el bit de ese peso (1, 2, 4, 8...), 0 si no.
+funcion bit(x: Entero32, peso: Entero32): Entero32 {
+    si x % (2 * peso) >= peso {
+        retornar 1
+    }
+    retornar 0
+}
+
+funcion siempre_falso(x: Entero32): Booleano {
+    retornar falso
+}
+
+funcion siempre_verdadero(x: Entero32): Booleano {
+    retornar verdadero
+}
+
+funcion bit_bajo(x: Entero32): Booleano {
+    retornar bit(x, 1) == 1
+}
+
+funcion bit_14(x: Entero32): Booleano {
+    retornar bit(x, 16384) == 1
+}
+
+// s = 21845 (101010101010101 en binario).
+funcion producto_a(x: Entero32): Booleano {
+    retornar (bit(x, 1) + bit(x, 4) + bit(x, 16) + bit(x, 64) + bit(x, 256) + bit(x, 1024) + bit(x, 4096) + bit(x, 16384)) % 2 == 1
+}
+
+// s = 32767 (111111111111111 en binario).
+funcion producto_b(x: Entero32): Booleano {
+    retornar (bit(x, 1) + bit(x, 2) + bit(x, 4) + bit(x, 8) + bit(x, 16) + bit(x, 32) + bit(x, 64) + bit(x, 128) + bit(x, 256) + bit(x, 512) + bit(x, 1024) + bit(x, 2048) + bit(x, 4096) + bit(x, 8192) + bit(x, 16384)) % 2 == 1
+}
+
+// s = 16385 (100000000000001 en binario).
+funcion producto_c(x: Entero32): Booleano {
+    retornar (bit(x, 1) + bit(x, 16384)) % 2 == 1
+}
+
+funcion principal(): Vacio {
+    escribir("constante, siempre falso: " + valor(deutsch_jozsa(15, siempre_falso)) + "\n")
+    escribir("constante, siempre verdadero: " + valor(deutsch_jozsa(15, siempre_verdadero)) + "\n")
+    escribir("balanceada, bit mas bajo: " + valor(deutsch_jozsa(15, bit_bajo)) + "\n")
+    escribir("balanceada, bit 14: " + valor(deutsch_jozsa(15, bit_14)) + "\n")
+    escribir("s = 21845: " + valor(bernstein_vazirani(15, producto_a)) + "\n")
+    escribir("s = 32767: " + valor(bernstein_vazirani(15, producto_b)) + "\n")
+    escribir("s = 16385: " + valor(bernstein_vazirani(15, producto_c)) + "\n")
+    salir(0)
+}

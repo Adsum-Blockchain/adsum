@@ -1,0 +1,4 @@
+Ry(pi/3), Ry(-pi/3): 0
+Rx(2pi/3) tres veces: 0
+H, Rz(2pi/5) cinco veces, H: 0
+X, Rx(2pi/9) nueve veces: 1

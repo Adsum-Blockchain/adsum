@@ -1,0 +1,44 @@
+#español
+
+/*
+    Ángulos no diádicos: θ = π·p/d con d que no es potencia de 2. Sus
+    amplitudes viven en el anillo compuesto (sci/composite_spec.py), y
+    cada circuito vuelve a un estado de la base, así que lo que se mide
+    no depende del azar:
+
+    1. Ry(π/3) y luego Ry(−π/3) se deshacen: 0.
+    2. Rx(2π/3) tres veces es Rx(2π) = −I: 0.
+    3. H, Rz(2π/5) cinco veces (Rz(2π) = −I) y H: 0.
+    4. X y Rx(2π/9) nueve veces (Rx(2π) = −I): 1.
+
+    Q, el mcm de las partes impares de los denominadores, es 45.
+*/
+
+funcion mostrar(m: Entero128): Vacio {
+    si entero128_operador(m) == 8 {
+        escribir(texto(entero128_a(m)) + "\n")
+    } sino {
+        escribir("sin valor, operador " + texto(entero128_operador(m)) + "\n")
+    }
+}
+
+funcion principal(): Vacio {
+    sea c1 = rotar_y(rotar_y(circuito(1), 0, 1, 3), 0, -1, 3)
+    sea c2 = rotar_x(rotar_x(rotar_x(circuito(1), 0, 2, 3), 0, 2, 3), 0, 2, 3)
+    sea c3 = hadamard(rotar_z(rotar_z(rotar_z(rotar_z(rotar_z(
+                 hadamard(circuito(1), 0),
+                 0, 2, 5), 0, 2, 5), 0, 2, 5), 0, 2, 5), 0, 2, 5), 0)
+    sea c4 = rotar_x(rotar_x(rotar_x(rotar_x(rotar_x(rotar_x(rotar_x(rotar_x(rotar_x(
+                 pauli_x(circuito(1), 0),
+                 0, 2, 9), 0, 2, 9), 0, 2, 9), 0, 2, 9), 0, 2, 9),
+                 0, 2, 9), 0, 2, 9), 0, 2, 9), 0, 2, 9)
+    escribir("Ry(pi/3), Ry(-pi/3): ")
+    mostrar(ejecutar(c1))
+    escribir("Rx(2pi/3) tres veces: ")
+    mostrar(ejecutar(c2))
+    escribir("H, Rz(2pi/5) cinco veces, H: ")
+    mostrar(ejecutar(c3))
+    escribir("X, Rx(2pi/9) nueve veces: ")
+    mostrar(ejecutar(c4))
+    salir(0)
+}

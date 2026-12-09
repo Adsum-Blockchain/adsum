@@ -1,0 +1,57 @@
+#español
+
+/*
+    Las tres convenciones de un circuito, cada una con el caso más pequeño
+    que la fija. Si una cambia, falla su línea y no ocho números de otra
+    prueba.
+
+    1. El qubit 0 es el bit MÁS significativo de medir_todo: X en el
+       qubit 0 de 3 mide 4 (100); X en el qubit 2 mide 1 (001).
+    2. En no_controlado y toffoli los controles van primero y el objetivo
+       al final.
+    3. Las puertas se aplican de la llamada más interna a la más externa:
+       X y luego CNOT no es lo mismo que CNOT y luego X.
+
+    Lo esperado es la lógica clásica de cada puerta sobre la base.
+*/
+
+funcion principal(): Vacio {
+    sea c0 = pauli_x(circuito(3), 0)
+    sea c1 = pauli_x(circuito(3), 2)
+    sea c2 = no_controlado(pauli_x(circuito(3), 0), 0, 1)
+    sea c3 = no_controlado(pauli_x(circuito(3), 1), 0, 1)
+    sea c4 = no_controlado(pauli_x(circuito(3), 1), 1, 0)
+    sea c5 = pauli_x(no_controlado(circuito(3), 0, 1), 0)
+    sea c6 = toffoli(pauli_x(pauli_x(circuito(3), 0), 1), 0, 1, 2)
+    sea c7 = toffoli(pauli_x(circuito(3), 0), 0, 1, 2)
+    sea c8 = toffoli(pauli_x(pauli_x(circuito(3), 0), 2), 0, 2, 1)
+    sea r = registro_cuantico(3)
+    reiniciar(r)
+    aplicar(r, c0)
+    escribir("X en el qubit 0 de 3: " + texto(medir_todo(r)) + "\n")
+    reiniciar(r)
+    aplicar(r, c1)
+    escribir("X en el qubit 2 de 3: " + texto(medir_todo(r)) + "\n")
+    reiniciar(r)
+    aplicar(r, c2)
+    escribir("X(0), CNOT control 0 objetivo 1: " + texto(medir_todo(r)) + "\n")
+    reiniciar(r)
+    aplicar(r, c3)
+    escribir("X(1), CNOT control 0 objetivo 1: " + texto(medir_todo(r)) + "\n")
+    reiniciar(r)
+    aplicar(r, c4)
+    escribir("X(1), CNOT control 1 objetivo 0: " + texto(medir_todo(r)) + "\n")
+    reiniciar(r)
+    aplicar(r, c5)
+    escribir("CNOT control 0 objetivo 1, luego X(0): " + texto(medir_todo(r)) + "\n")
+    reiniciar(r)
+    aplicar(r, c6)
+    escribir("X(0), X(1), Toffoli 0 1 -> 2: " + texto(medir_todo(r)) + "\n")
+    reiniciar(r)
+    aplicar(r, c7)
+    escribir("X(0), Toffoli 0 1 -> 2: " + texto(medir_todo(r)) + "\n")
+    reiniciar(r)
+    aplicar(r, c8)
+    escribir("X(0), X(2), Toffoli 0 2 -> 1: " + texto(medir_todo(r)) + "\n")
+    salir(0)
+}

@@ -1,0 +1,26 @@
+#español
+
+/*
+    shor(a, N) devuelve el periodo r de a^x mod N: el menor r > 0 con
+    a^r mod N = 1 (descripcion de shor en el manifiesto, SHOR_SPEC).
+
+    Lo esperado no sale de Adsum: es aritmetica, calculada aparte con
+    pow(a, r, N) de Python.
+
+        a   N    r
+        7   15   4    (7^4 = 2401 = 160*15 + 1)
+        2   15   4
+        11  15   2    (11^2 = 121 = 8*15 + 1)
+        2   21   6
+
+    shor no pide azar al procesador (el ejecutable no tiene RDRAND), asi
+    que la ficha no trae "azar": el resultado tiene que ser exacto.
+*/
+
+funcion principal(): Vacio {
+    escribir("shor(7, 15) = " + texto(shor(7, 15)) + "\n")
+    escribir("shor(2, 15) = " + texto(shor(2, 15)) + "\n")
+    escribir("shor(11, 15) = " + texto(shor(11, 15)) + "\n")
+    escribir("shor(2, 21) = " + texto(shor(2, 21)) + "\n")
+    salir(0)
+}

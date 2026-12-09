@@ -1,0 +1,2301 @@
+#español
+
+/*
+    Métricas del módulo cuántico de Adsum.
+
+    Cada capa se mide sobre un estado sin estructura de n qubits (H, T y
+    CNOT en cadena: muchos valores distintos). Una repetición es:
+    reiniciar, preparar el estado, medir el tiempo de la capa, deshacer
+    la capa y la preparación, y medir todo. Si las amplitudes se llevaron
+    exactas, el registro vuelve a |0…0⟩ y la medición da 0 con
+    probabilidad 1, sea cual sea el azar.
+
+    Salida estándar: sólo lo exacto (si cada capa volvió a |0…0⟩ y los
+    resultados de los algoritmos). No depende del equipo ni del azar, así
+    que se compara byte a byte entre dos versiones del compilador.
+
+    metricas.txt: una línea por medida,
+        clase | n | capa | puertas | tiempo
+    De cada capa, el menor tiempo de 3 repeticiones; de cada algoritmo
+    y de cada medición, una sola corrida. El tiempo es del equipo donde
+    corre; lo que se compara entre equipos es cómo crece con n
+    (n = 8, 10, 12, 14).
+
+    Entrada estándar: vacía corre todo; "capas", "algoritmos" o
+    "medicion" corre sólo esa parte (para leer la memoria pico de cada
+    una por separado).
+*/
+
+// comparar_texto: la comparación no depende de qué valor use para
+// "iguales", sólo de que sea distinto del de "distintos".
+funcion es(a: Texto, b: Texto): Booleano {
+    retornar comparar_texto(a, b) == comparar_texto(b, b)
+}
+
+funcion multiplo_de_4(x: Entero32): Booleano {
+    retornar x % 4 == 0
+}
+
+funcion bit_bajo(x: Entero32): Booleano {
+    retornar x % 2 == 1
+}
+
+// s = 1 + 4 + 16 + ... (bits pares): la paridad de esos bits de x.
+funcion producto_pares(x: Entero32): Booleano {
+    sea mutable peso: Entero32 = 1
+    sea mutable p: Entero32 = 0
+    mientras peso <= x {
+        si x % (2 * peso) >= peso {
+            p = p + 1
+        }
+        peso = peso * 4
+    }
+    retornar p % 2 == 1
+}
+
+funcion valor(m: Entero128): Texto {
+    si entero128_operador(m) == 8 {
+        retornar texto(entero128_a(m))
+    }
+    retornar "sin valor, operador " + texto(entero128_operador(m))
+}
+
+funcion principal(): Vacio {
+    sea parte = leer()
+    sea todo = es(parte, "")
+    sea mutable informe = "clase | n | capa | puertas | tiempo\n"
+
+    si todo || es(parte, "capas") {
+        // ---- n = 8
+        si verdadero {
+            sea c1_0 = fase_t(fase_t(fase_t(fase_t(fase_t(fase_t(fase_t(fase_t(hadamard(hadamard(hadamard(hadamard(hadamard(hadamard(hadamard(hadamard(circuito(8), 0), 1), 2), 3), 4), 5), 6), 7), 0), 1), 2), 3), 4), 5), 6), 7)
+            sea c1_1 = no_controlado(fase_t(fase_t(fase_t(fase_t(hadamard(hadamard(hadamard(hadamard(no_controlado(no_controlado(no_controlado(no_controlado(no_controlado(no_controlado(no_controlado(c1_0, 0, 1), 1, 2), 2, 3), 3, 4), 4, 5), 5, 6), 6, 7), 0), 2), 4), 6), 1), 3), 5), 7), 1, 0)
+            sea c1_2 = hadamard(hadamard(hadamard(hadamard(no_controlado(no_controlado(no_controlado(no_controlado(no_controlado(no_controlado(c1_1, 2, 1), 3, 2), 4, 3), 5, 4), 6, 5), 7, 6), 1), 3), 5), 7)
+            sea c2_0 = pauli_z(fase_s(fase_t(pauli_z(fase_s(no_controlado(no_controlado(no_controlado(no_controlado(no_controlado(no_controlado(no_controlado(hadamard(hadamard(hadamard(hadamard(circuito(8), 7), 5), 3), 1), 7, 6), 6, 5), 5, 4), 4, 3), 3, 2), 2, 1), 1, 0), 7), 7), 7), 5), 5)
+            sea c2_1 = no_controlado(no_controlado(no_controlado(no_controlado(no_controlado(hadamard(hadamard(hadamard(hadamard(fase_t(pauli_z(fase_s(fase_t(pauli_z(fase_s(fase_t(c2_0, 5), 3), 3), 3), 1), 1), 1), 6), 4), 2), 0), 6, 7), 5, 6), 4, 5), 3, 4), 2, 3)
+            sea c2_2 = pauli_z(fase_s(fase_t(pauli_z(fase_s(fase_t(pauli_z(fase_s(fase_t(pauli_z(fase_s(fase_t(pauli_z(fase_s(no_controlado(no_controlado(c2_1, 1, 2), 0, 1), 7), 7), 7), 6), 6), 6), 5), 5), 5), 4), 4), 4), 3), 3)
+            sea c2_3 = hadamard(hadamard(hadamard(hadamard(hadamard(hadamard(fase_t(pauli_z(fase_s(fase_t(pauli_z(fase_s(fase_t(pauli_z(fase_s(fase_t(c2_2, 3), 2), 2), 2), 1), 1), 1), 0), 0), 0), 7), 6), 5), 4), 3), 2)
+            sea c2_4 = hadamard(hadamard(c2_3, 1), 0)
+            sea r = registro_cuantico(8)
+            sea c3_0 = pauli_x(pauli_x(pauli_x(pauli_x(pauli_x(pauli_x(pauli_x(pauli_x(circuito(8), 0), 1), 2), 3), 4), 5), 6), 7)
+            sea c4_0 = pauli_x(pauli_x(pauli_x(pauli_x(pauli_x(pauli_x(pauli_x(pauli_x(circuito(8), 7), 6), 5), 4), 3), 2), 1), 0)
+            si verdadero {
+                sea mutable mejor = reloj_transcurrido(temporizador())
+                sea mutable fallos: Entero32 = 0
+                sea mutable i: Entero32 = 0
+                mientras i < 3 {
+                    reiniciar(r)
+                    aplicar(r, c1_2)
+                    sea t0 = temporizador()
+                    aplicar(r, c3_0)
+                    sea d = reloj_transcurrido(t0)
+                    si i == 0 || d < mejor {
+                        mejor = d
+                    }
+                    aplicar(r, c4_0)
+                    aplicar(r, c2_4)
+                    si medir_todo(r) != 0 {
+                        fallos = fallos + 1
+                    }
+                    i = i + 1
+                }
+                informe = informe + "monomial | 8 | X en todos | 8 | " + texto(mejor) + "\n"
+                si fallos == 0 {
+                    escribir("n = 8, X en todos: exacto\n")
+                } sino {
+                    escribir("n = 8, X en todos: NO volvio a 0 en " + texto(fallos) + " de 3\n")
+                }
+            }
+            sea c5_0 = pauli_y(pauli_y(pauli_y(pauli_y(pauli_y(pauli_y(pauli_y(pauli_y(circuito(8), 0), 1), 2), 3), 4), 5), 6), 7)
+            sea c6_0 = pauli_y(pauli_y(pauli_y(pauli_y(pauli_y(pauli_y(pauli_y(pauli_y(circuito(8), 7), 6), 5), 4), 3), 2), 1), 0)
+            si verdadero {
+                sea mutable mejor = reloj_transcurrido(temporizador())
+                sea mutable fallos: Entero32 = 0
+                sea mutable i: Entero32 = 0
+                mientras i < 3 {
+                    reiniciar(r)
+                    aplicar(r, c1_2)
+                    sea t0 = temporizador()
+                    aplicar(r, c5_0)
+                    sea d = reloj_transcurrido(t0)
+                    si i == 0 || d < mejor {
+                        mejor = d
+                    }
+                    aplicar(r, c6_0)
+                    aplicar(r, c2_4)
+                    si medir_todo(r) != 0 {
+                        fallos = fallos + 1
+                    }
+                    i = i + 1
+                }
+                informe = informe + "monomial | 8 | Y en todos | 8 | " + texto(mejor) + "\n"
+                si fallos == 0 {
+                    escribir("n = 8, Y en todos: exacto\n")
+                } sino {
+                    escribir("n = 8, Y en todos: NO volvio a 0 en " + texto(fallos) + " de 3\n")
+                }
+            }
+            sea c7_0 = pauli_z(pauli_z(pauli_z(pauli_z(pauli_z(pauli_z(pauli_z(pauli_z(circuito(8), 0), 1), 2), 3), 4), 5), 6), 7)
+            sea c8_0 = pauli_z(pauli_z(pauli_z(pauli_z(pauli_z(pauli_z(pauli_z(pauli_z(circuito(8), 7), 6), 5), 4), 3), 2), 1), 0)
+            si verdadero {
+                sea mutable mejor = reloj_transcurrido(temporizador())
+                sea mutable fallos: Entero32 = 0
+                sea mutable i: Entero32 = 0
+                mientras i < 3 {
+                    reiniciar(r)
+                    aplicar(r, c1_2)
+                    sea t0 = temporizador()
+                    aplicar(r, c7_0)
+                    sea d = reloj_transcurrido(t0)
+                    si i == 0 || d < mejor {
+                        mejor = d
+                    }
+                    aplicar(r, c8_0)
+                    aplicar(r, c2_4)
+                    si medir_todo(r) != 0 {
+                        fallos = fallos + 1
+                    }
+                    i = i + 1
+                }
+                informe = informe + "monomial | 8 | Z en todos | 8 | " + texto(mejor) + "\n"
+                si fallos == 0 {
+                    escribir("n = 8, Z en todos: exacto\n")
+                } sino {
+                    escribir("n = 8, Z en todos: NO volvio a 0 en " + texto(fallos) + " de 3\n")
+                }
+            }
+            sea c9_0 = fase_s(fase_s(fase_s(fase_s(fase_s(fase_s(fase_s(fase_s(circuito(8), 0), 1), 2), 3), 4), 5), 6), 7)
+            sea c10_0 = pauli_z(fase_s(pauli_z(fase_s(pauli_z(fase_s(pauli_z(fase_s(pauli_z(fase_s(pauli_z(fase_s(pauli_z(fase_s(pauli_z(fase_s(circuito(8), 7), 7), 6), 6), 5), 5), 4), 4), 3), 3), 2), 2), 1), 1), 0), 0)
+            si verdadero {
+                sea mutable mejor = reloj_transcurrido(temporizador())
+                sea mutable fallos: Entero32 = 0
+                sea mutable i: Entero32 = 0
+                mientras i < 3 {
+                    reiniciar(r)
+                    aplicar(r, c1_2)
+                    sea t0 = temporizador()
+                    aplicar(r, c9_0)
+                    sea d = reloj_transcurrido(t0)
+                    si i == 0 || d < mejor {
+                        mejor = d
+                    }
+                    aplicar(r, c10_0)
+                    aplicar(r, c2_4)
+                    si medir_todo(r) != 0 {
+                        fallos = fallos + 1
+                    }
+                    i = i + 1
+                }
+                informe = informe + "monomial | 8 | S en todos | 8 | " + texto(mejor) + "\n"
+                si fallos == 0 {
+                    escribir("n = 8, S en todos: exacto\n")
+                } sino {
+                    escribir("n = 8, S en todos: NO volvio a 0 en " + texto(fallos) + " de 3\n")
+                }
+            }
+            sea c11_0 = fase_t(fase_t(fase_t(fase_t(fase_t(fase_t(fase_t(fase_t(circuito(8), 0), 1), 2), 3), 4), 5), 6), 7)
+            sea c12_0 = fase_s(fase_t(pauli_z(fase_s(fase_t(pauli_z(fase_s(fase_t(pauli_z(fase_s(fase_t(pauli_z(fase_s(fase_t(pauli_z(fase_s(circuito(8), 7), 7), 7), 6), 6), 6), 5), 5), 5), 4), 4), 4), 3), 3), 3), 2)
+            sea c12_1 = fase_t(pauli_z(fase_s(fase_t(pauli_z(fase_s(fase_t(pauli_z(c12_0, 2), 2), 1), 1), 1), 0), 0), 0)
+            si verdadero {
+                sea mutable mejor = reloj_transcurrido(temporizador())
+                sea mutable fallos: Entero32 = 0
+                sea mutable i: Entero32 = 0
+                mientras i < 3 {
+                    reiniciar(r)
+                    aplicar(r, c1_2)
+                    sea t0 = temporizador()
+                    aplicar(r, c11_0)
+                    sea d = reloj_transcurrido(t0)
+                    si i == 0 || d < mejor {
+                        mejor = d
+                    }
+                    aplicar(r, c12_1)
+                    aplicar(r, c2_4)
+                    si medir_todo(r) != 0 {
+                        fallos = fallos + 1
+                    }
+                    i = i + 1
+                }
+                informe = informe + "monomial | 8 | T en todos | 8 | " + texto(mejor) + "\n"
+                si fallos == 0 {
+                    escribir("n = 8, T en todos: exacto\n")
+                } sino {
+                    escribir("n = 8, T en todos: NO volvio a 0 en " + texto(fallos) + " de 3\n")
+                }
+            }
+            sea c13_0 = rotar_z(rotar_z(rotar_z(rotar_z(rotar_z(rotar_z(rotar_z(rotar_z(circuito(8), 0, 1, 16), 1, 1, 16), 2, 1, 16), 3, 1, 16), 4, 1, 16), 5, 1, 16), 6, 1, 16), 7, 1, 16)
+            sea c14_0 = rotar_z(rotar_z(rotar_z(rotar_z(rotar_z(rotar_z(rotar_z(rotar_z(circuito(8), 7, 63, 16), 6, 63, 16), 5, 63, 16), 4, 63, 16), 3, 63, 16), 2, 63, 16), 1, 63, 16), 0, 63, 16)
+            si verdadero {
+                sea mutable mejor = reloj_transcurrido(temporizador())
+                sea mutable fallos: Entero32 = 0
+                sea mutable i: Entero32 = 0
+                mientras i < 3 {
+                    reiniciar(r)
+                    aplicar(r, c1_2)
+                    sea t0 = temporizador()
+                    aplicar(r, c13_0)
+                    sea d = reloj_transcurrido(t0)
+                    si i == 0 || d < mejor {
+                        mejor = d
+                    }
+                    aplicar(r, c14_0)
+                    aplicar(r, c2_4)
+                    si medir_todo(r) != 0 {
+                        fallos = fallos + 1
+                    }
+                    i = i + 1
+                }
+                informe = informe + "monomial | 8 | Rz pi/16 en todos | 8 | " + texto(mejor) + "\n"
+                si fallos == 0 {
+                    escribir("n = 8, Rz pi/16 en todos: exacto\n")
+                } sino {
+                    escribir("n = 8, Rz pi/16 en todos: NO volvio a 0 en " + texto(fallos) + " de 3\n")
+                }
+            }
+            sea c15_0 = rotar_z(rotar_z(rotar_z(rotar_z(rotar_z(rotar_z(rotar_z(rotar_z(circuito(8), 0, 1, 1024), 1, 1, 1024), 2, 1, 1024), 3, 1, 1024), 4, 1, 1024), 5, 1, 1024), 6, 1, 1024), 7, 1, 1024)
+            sea c16_0 = rotar_z(rotar_z(rotar_z(rotar_z(rotar_z(rotar_z(rotar_z(rotar_z(circuito(8), 7, 4095, 1024), 6, 4095, 1024), 5, 4095, 1024), 4, 4095, 1024), 3, 4095, 1024), 2, 4095, 1024), 1, 4095, 1024), 0, 4095, 1024)
+            si verdadero {
+                sea mutable mejor = reloj_transcurrido(temporizador())
+                sea mutable fallos: Entero32 = 0
+                sea mutable i: Entero32 = 0
+                mientras i < 3 {
+                    reiniciar(r)
+                    aplicar(r, c1_2)
+                    sea t0 = temporizador()
+                    aplicar(r, c15_0)
+                    sea d = reloj_transcurrido(t0)
+                    si i == 0 || d < mejor {
+                        mejor = d
+                    }
+                    aplicar(r, c16_0)
+                    aplicar(r, c2_4)
+                    si medir_todo(r) != 0 {
+                        fallos = fallos + 1
+                    }
+                    i = i + 1
+                }
+                informe = informe + "monomial | 8 | Rz pi/1024 en todos | 8 | " + texto(mejor) + "\n"
+                si fallos == 0 {
+                    escribir("n = 8, Rz pi/1024 en todos: exacto\n")
+                } sino {
+                    escribir("n = 8, Rz pi/1024 en todos: NO volvio a 0 en " + texto(fallos) + " de 3\n")
+                }
+            }
+            sea c17_0 = no_controlado(no_controlado(no_controlado(no_controlado(no_controlado(no_controlado(no_controlado(circuito(8), 0, 1), 1, 2), 2, 3), 3, 4), 4, 5), 5, 6), 6, 7)
+            sea c18_0 = no_controlado(no_controlado(no_controlado(no_controlado(no_controlado(no_controlado(no_controlado(circuito(8), 6, 7), 5, 6), 4, 5), 3, 4), 2, 3), 1, 2), 0, 1)
+            si verdadero {
+                sea mutable mejor = reloj_transcurrido(temporizador())
+                sea mutable fallos: Entero32 = 0
+                sea mutable i: Entero32 = 0
+                mientras i < 3 {
+                    reiniciar(r)
+                    aplicar(r, c1_2)
+                    sea t0 = temporizador()
+                    aplicar(r, c17_0)
+                    sea d = reloj_transcurrido(t0)
+                    si i == 0 || d < mejor {
+                        mejor = d
+                    }
+                    aplicar(r, c18_0)
+                    aplicar(r, c2_4)
+                    si medir_todo(r) != 0 {
+                        fallos = fallos + 1
+                    }
+                    i = i + 1
+                }
+                informe = informe + "monomial | 8 | CNOT en cadena | 7 | " + texto(mejor) + "\n"
+                si fallos == 0 {
+                    escribir("n = 8, CNOT en cadena: exacto\n")
+                } sino {
+                    escribir("n = 8, CNOT en cadena: NO volvio a 0 en " + texto(fallos) + " de 3\n")
+                }
+            }
+            sea c19_0 = z_controlada(z_controlada(z_controlada(z_controlada(z_controlada(z_controlada(z_controlada(circuito(8), 0, 1), 1, 2), 2, 3), 3, 4), 4, 5), 5, 6), 6, 7)
+            sea c20_0 = z_controlada(z_controlada(z_controlada(z_controlada(z_controlada(z_controlada(z_controlada(circuito(8), 6, 7), 5, 6), 4, 5), 3, 4), 2, 3), 1, 2), 0, 1)
+            si verdadero {
+                sea mutable mejor = reloj_transcurrido(temporizador())
+                sea mutable fallos: Entero32 = 0
+                sea mutable i: Entero32 = 0
+                mientras i < 3 {
+                    reiniciar(r)
+                    aplicar(r, c1_2)
+                    sea t0 = temporizador()
+                    aplicar(r, c19_0)
+                    sea d = reloj_transcurrido(t0)
+                    si i == 0 || d < mejor {
+                        mejor = d
+                    }
+                    aplicar(r, c20_0)
+                    aplicar(r, c2_4)
+                    si medir_todo(r) != 0 {
+                        fallos = fallos + 1
+                    }
+                    i = i + 1
+                }
+                informe = informe + "monomial | 8 | CZ en cadena | 7 | " + texto(mejor) + "\n"
+                si fallos == 0 {
+                    escribir("n = 8, CZ en cadena: exacto\n")
+                } sino {
+                    escribir("n = 8, CZ en cadena: NO volvio a 0 en " + texto(fallos) + " de 3\n")
+                }
+            }
+            sea c21_0 = intercambiar(intercambiar(intercambiar(intercambiar(circuito(8), 0, 1), 2, 3), 4, 5), 6, 7)
+            sea c22_0 = intercambiar(intercambiar(intercambiar(intercambiar(circuito(8), 6, 7), 4, 5), 2, 3), 0, 1)
+            si verdadero {
+                sea mutable mejor = reloj_transcurrido(temporizador())
+                sea mutable fallos: Entero32 = 0
+                sea mutable i: Entero32 = 0
+                mientras i < 3 {
+                    reiniciar(r)
+                    aplicar(r, c1_2)
+                    sea t0 = temporizador()
+                    aplicar(r, c21_0)
+                    sea d = reloj_transcurrido(t0)
+                    si i == 0 || d < mejor {
+                        mejor = d
+                    }
+                    aplicar(r, c22_0)
+                    aplicar(r, c2_4)
+                    si medir_todo(r) != 0 {
+                        fallos = fallos + 1
+                    }
+                    i = i + 1
+                }
+                informe = informe + "monomial | 8 | SWAP por pares | 4 | " + texto(mejor) + "\n"
+                si fallos == 0 {
+                    escribir("n = 8, SWAP por pares: exacto\n")
+                } sino {
+                    escribir("n = 8, SWAP por pares: NO volvio a 0 en " + texto(fallos) + " de 3\n")
+                }
+            }
+            sea c23_0 = toffoli(toffoli(toffoli(toffoli(toffoli(toffoli(circuito(8), 0, 1, 2), 1, 2, 3), 2, 3, 4), 3, 4, 5), 4, 5, 6), 5, 6, 7)
+            sea c24_0 = toffoli(toffoli(toffoli(toffoli(toffoli(toffoli(circuito(8), 5, 6, 7), 4, 5, 6), 3, 4, 5), 2, 3, 4), 1, 2, 3), 0, 1, 2)
+            si verdadero {
+                sea mutable mejor = reloj_transcurrido(temporizador())
+                sea mutable fallos: Entero32 = 0
+                sea mutable i: Entero32 = 0
+                mientras i < 3 {
+                    reiniciar(r)
+                    aplicar(r, c1_2)
+                    sea t0 = temporizador()
+                    aplicar(r, c23_0)
+                    sea d = reloj_transcurrido(t0)
+                    si i == 0 || d < mejor {
+                        mejor = d
+                    }
+                    aplicar(r, c24_0)
+                    aplicar(r, c2_4)
+                    si medir_todo(r) != 0 {
+                        fallos = fallos + 1
+                    }
+                    i = i + 1
+                }
+                informe = informe + "monomial | 8 | Toffoli en cadena | 6 | " + texto(mejor) + "\n"
+                si fallos == 0 {
+                    escribir("n = 8, Toffoli en cadena: exacto\n")
+                } sino {
+                    escribir("n = 8, Toffoli en cadena: NO volvio a 0 en " + texto(fallos) + " de 3\n")
+                }
+            }
+            sea c25_0 = hadamard(hadamard(hadamard(hadamard(hadamard(hadamard(hadamard(hadamard(circuito(8), 0), 1), 2), 3), 4), 5), 6), 7)
+            sea c26_0 = hadamard(hadamard(hadamard(hadamard(hadamard(hadamard(hadamard(hadamard(circuito(8), 7), 6), 5), 4), 3), 2), 1), 0)
+            si verdadero {
+                sea mutable mejor = reloj_transcurrido(temporizador())
+                sea mutable fallos: Entero32 = 0
+                sea mutable i: Entero32 = 0
+                mientras i < 3 {
+                    reiniciar(r)
+                    aplicar(r, c1_2)
+                    sea t0 = temporizador()
+                    aplicar(r, c25_0)
+                    sea d = reloj_transcurrido(t0)
+                    si i == 0 || d < mejor {
+                        mejor = d
+                    }
+                    aplicar(r, c26_0)
+                    aplicar(r, c2_4)
+                    si medir_todo(r) != 0 {
+                        fallos = fallos + 1
+                    }
+                    i = i + 1
+                }
+                informe = informe + "dos entradas | 8 | H en todos | 8 | " + texto(mejor) + "\n"
+                si fallos == 0 {
+                    escribir("n = 8, H en todos: exacto\n")
+                } sino {
+                    escribir("n = 8, H en todos: NO volvio a 0 en " + texto(fallos) + " de 3\n")
+                }
+            }
+            sea c27_0 = raiz_x(raiz_x(raiz_x(raiz_x(raiz_x(raiz_x(raiz_x(raiz_x(circuito(8), 0), 1), 2), 3), 4), 5), 6), 7)
+            sea c28_0 = raiz_x(raiz_x(raiz_x(raiz_x(raiz_x(raiz_x(raiz_x(raiz_x(raiz_x(raiz_x(raiz_x(raiz_x(raiz_x(raiz_x(raiz_x(raiz_x(circuito(8), 7), 7), 7), 6), 6), 6), 5), 5), 5), 4), 4), 4), 3), 3), 3), 2)
+            sea c28_1 = raiz_x(raiz_x(raiz_x(raiz_x(raiz_x(raiz_x(raiz_x(raiz_x(c28_0, 2), 2), 1), 1), 1), 0), 0), 0)
+            si verdadero {
+                sea mutable mejor = reloj_transcurrido(temporizador())
+                sea mutable fallos: Entero32 = 0
+                sea mutable i: Entero32 = 0
+                mientras i < 3 {
+                    reiniciar(r)
+                    aplicar(r, c1_2)
+                    sea t0 = temporizador()
+                    aplicar(r, c27_0)
+                    sea d = reloj_transcurrido(t0)
+                    si i == 0 || d < mejor {
+                        mejor = d
+                    }
+                    aplicar(r, c28_1)
+                    aplicar(r, c2_4)
+                    si medir_todo(r) != 0 {
+                        fallos = fallos + 1
+                    }
+                    i = i + 1
+                }
+                informe = informe + "dos entradas | 8 | SX en todos | 8 | " + texto(mejor) + "\n"
+                si fallos == 0 {
+                    escribir("n = 8, SX en todos: exacto\n")
+                } sino {
+                    escribir("n = 8, SX en todos: NO volvio a 0 en " + texto(fallos) + " de 3\n")
+                }
+            }
+            sea c29_0 = rotar_x(rotar_x(rotar_x(rotar_x(rotar_x(rotar_x(rotar_x(rotar_x(circuito(8), 0, 1, 8), 1, 1, 8), 2, 1, 8), 3, 1, 8), 4, 1, 8), 5, 1, 8), 6, 1, 8), 7, 1, 8)
+            sea c30_0 = rotar_x(rotar_x(rotar_x(rotar_x(rotar_x(rotar_x(rotar_x(rotar_x(circuito(8), 7, 31, 8), 6, 31, 8), 5, 31, 8), 4, 31, 8), 3, 31, 8), 2, 31, 8), 1, 31, 8), 0, 31, 8)
+            si verdadero {
+                sea mutable mejor = reloj_transcurrido(temporizador())
+                sea mutable fallos: Entero32 = 0
+                sea mutable i: Entero32 = 0
+                mientras i < 3 {
+                    reiniciar(r)
+                    aplicar(r, c1_2)
+                    sea t0 = temporizador()
+                    aplicar(r, c29_0)
+                    sea d = reloj_transcurrido(t0)
+                    si i == 0 || d < mejor {
+                        mejor = d
+                    }
+                    aplicar(r, c30_0)
+                    aplicar(r, c2_4)
+                    si medir_todo(r) != 0 {
+                        fallos = fallos + 1
+                    }
+                    i = i + 1
+                }
+                informe = informe + "dos entradas | 8 | Rx pi/8 en todos | 8 | " + texto(mejor) + "\n"
+                si fallos == 0 {
+                    escribir("n = 8, Rx pi/8 en todos: exacto\n")
+                } sino {
+                    escribir("n = 8, Rx pi/8 en todos: NO volvio a 0 en " + texto(fallos) + " de 3\n")
+                }
+            }
+            sea c31_0 = rotar_y(rotar_y(rotar_y(rotar_y(rotar_y(rotar_y(rotar_y(rotar_y(circuito(8), 0, 1, 8), 1, 1, 8), 2, 1, 8), 3, 1, 8), 4, 1, 8), 5, 1, 8), 6, 1, 8), 7, 1, 8)
+            sea c32_0 = rotar_y(rotar_y(rotar_y(rotar_y(rotar_y(rotar_y(rotar_y(rotar_y(circuito(8), 7, 31, 8), 6, 31, 8), 5, 31, 8), 4, 31, 8), 3, 31, 8), 2, 31, 8), 1, 31, 8), 0, 31, 8)
+            si verdadero {
+                sea mutable mejor = reloj_transcurrido(temporizador())
+                sea mutable fallos: Entero32 = 0
+                sea mutable i: Entero32 = 0
+                mientras i < 3 {
+                    reiniciar(r)
+                    aplicar(r, c1_2)
+                    sea t0 = temporizador()
+                    aplicar(r, c31_0)
+                    sea d = reloj_transcurrido(t0)
+                    si i == 0 || d < mejor {
+                        mejor = d
+                    }
+                    aplicar(r, c32_0)
+                    aplicar(r, c2_4)
+                    si medir_todo(r) != 0 {
+                        fallos = fallos + 1
+                    }
+                    i = i + 1
+                }
+                informe = informe + "dos entradas | 8 | Ry pi/8 en todos | 8 | " + texto(mejor) + "\n"
+                si fallos == 0 {
+                    escribir("n = 8, Ry pi/8 en todos: exacto\n")
+                } sino {
+                    escribir("n = 8, Ry pi/8 en todos: NO volvio a 0 en " + texto(fallos) + " de 3\n")
+                }
+            }
+            sea c33_0 = rotar_y(rotar_y(rotar_y(rotar_y(rotar_y(rotar_y(rotar_y(rotar_y(circuito(8), 0, 1, 64), 1, 1, 64), 2, 1, 64), 3, 1, 64), 4, 1, 64), 5, 1, 64), 6, 1, 64), 7, 1, 64)
+            sea c34_0 = rotar_y(rotar_y(rotar_y(rotar_y(rotar_y(rotar_y(rotar_y(rotar_y(circuito(8), 7, 255, 64), 6, 255, 64), 5, 255, 64), 4, 255, 64), 3, 255, 64), 2, 255, 64), 1, 255, 64), 0, 255, 64)
+            si verdadero {
+                sea mutable mejor = reloj_transcurrido(temporizador())
+                sea mutable fallos: Entero32 = 0
+                sea mutable i: Entero32 = 0
+                mientras i < 3 {
+                    reiniciar(r)
+                    aplicar(r, c1_2)
+                    sea t0 = temporizador()
+                    aplicar(r, c33_0)
+                    sea d = reloj_transcurrido(t0)
+                    si i == 0 || d < mejor {
+                        mejor = d
+                    }
+                    aplicar(r, c34_0)
+                    aplicar(r, c2_4)
+                    si medir_todo(r) != 0 {
+                        fallos = fallos + 1
+                    }
+                    i = i + 1
+                }
+                informe = informe + "dos entradas | 8 | Ry pi/64 en todos | 8 | " + texto(mejor) + "\n"
+                si fallos == 0 {
+                    escribir("n = 8, Ry pi/64 en todos: exacto\n")
+                } sino {
+                    escribir("n = 8, Ry pi/64 en todos: NO volvio a 0 en " + texto(fallos) + " de 3\n")
+                }
+            }
+        }
+        // ---- n = 10
+        si verdadero {
+            sea c35_0 = fase_t(fase_t(fase_t(fase_t(fase_t(fase_t(hadamard(hadamard(hadamard(hadamard(hadamard(hadamard(hadamard(hadamard(hadamard(hadamard(circuito(10), 0), 1), 2), 3), 4), 5), 6), 7), 8), 9), 0), 1), 2), 3), 4), 5)
+            sea c35_1 = hadamard(hadamard(hadamard(no_controlado(no_controlado(no_controlado(no_controlado(no_controlado(no_controlado(no_controlado(no_controlado(no_controlado(fase_t(fase_t(fase_t(fase_t(c35_0, 6), 7), 8), 9), 0, 1), 1, 2), 2, 3), 3, 4), 4, 5), 5, 6), 6, 7), 7, 8), 8, 9), 0), 2), 4)
+            sea c35_2 = no_controlado(no_controlado(no_controlado(no_controlado(no_controlado(no_controlado(no_controlado(no_controlado(no_controlado(fase_t(fase_t(fase_t(fase_t(fase_t(hadamard(hadamard(c35_1, 6), 8), 1), 3), 5), 7), 9), 1, 0), 2, 1), 3, 2), 4, 3), 5, 4), 6, 5), 7, 6), 8, 7), 9, 8)
+            sea c35_3 = hadamard(hadamard(hadamard(hadamard(hadamard(c35_2, 1), 3), 5), 7), 9)
+            sea c36_0 = pauli_z(fase_s(no_controlado(no_controlado(no_controlado(no_controlado(no_controlado(no_controlado(no_controlado(no_controlado(no_controlado(hadamard(hadamard(hadamard(hadamard(hadamard(circuito(10), 9), 7), 5), 3), 1), 9, 8), 8, 7), 7, 6), 6, 5), 5, 4), 4, 3), 3, 2), 2, 1), 1, 0), 9), 9)
+            sea c36_1 = hadamard(hadamard(hadamard(fase_t(pauli_z(fase_s(fase_t(pauli_z(fase_s(fase_t(pauli_z(fase_s(fase_t(pauli_z(fase_s(fase_t(c36_0, 9), 7), 7), 7), 5), 5), 5), 3), 3), 3), 1), 1), 1), 8), 6), 4)
+            sea c36_2 = pauli_z(fase_s(fase_t(pauli_z(fase_s(no_controlado(no_controlado(no_controlado(no_controlado(no_controlado(no_controlado(no_controlado(no_controlado(no_controlado(hadamard(hadamard(c36_1, 2), 0), 8, 9), 7, 8), 6, 7), 5, 6), 4, 5), 3, 4), 2, 3), 1, 2), 0, 1), 9), 9), 9), 8), 8)
+            sea c36_3 = fase_t(pauli_z(fase_s(fase_t(pauli_z(fase_s(fase_t(pauli_z(fase_s(fase_t(pauli_z(fase_s(fase_t(pauli_z(fase_s(fase_t(c36_2, 8), 7), 7), 7), 6), 6), 6), 5), 5), 5), 4), 4), 4), 3), 3), 3)
+            sea c36_4 = hadamard(hadamard(hadamard(hadamard(hadamard(hadamard(hadamard(fase_t(pauli_z(fase_s(fase_t(pauli_z(fase_s(fase_t(pauli_z(fase_s(c36_3, 2), 2), 2), 1), 1), 1), 0), 0), 0), 9), 8), 7), 6), 5), 4), 3)
+            sea c36_5 = hadamard(hadamard(hadamard(c36_4, 2), 1), 0)
+            sea r = registro_cuantico(10)
+            sea c37_0 = pauli_x(pauli_x(pauli_x(pauli_x(pauli_x(pauli_x(pauli_x(pauli_x(pauli_x(pauli_x(circuito(10), 0), 1), 2), 3), 4), 5), 6), 7), 8), 9)
+            sea c38_0 = pauli_x(pauli_x(pauli_x(pauli_x(pauli_x(pauli_x(pauli_x(pauli_x(pauli_x(pauli_x(circuito(10), 9), 8), 7), 6), 5), 4), 3), 2), 1), 0)
+            si verdadero {
+                sea mutable mejor = reloj_transcurrido(temporizador())
+                sea mutable fallos: Entero32 = 0
+                sea mutable i: Entero32 = 0
+                mientras i < 3 {
+                    reiniciar(r)
+                    aplicar(r, c35_3)
+                    sea t0 = temporizador()
+                    aplicar(r, c37_0)
+                    sea d = reloj_transcurrido(t0)
+                    si i == 0 || d < mejor {
+                        mejor = d
+                    }
+                    aplicar(r, c38_0)
+                    aplicar(r, c36_5)
+                    si medir_todo(r) != 0 {
+                        fallos = fallos + 1
+                    }
+                    i = i + 1
+                }
+                informe = informe + "monomial | 10 | X en todos | 10 | " + texto(mejor) + "\n"
+                si fallos == 0 {
+                    escribir("n = 10, X en todos: exacto\n")
+                } sino {
+                    escribir("n = 10, X en todos: NO volvio a 0 en " + texto(fallos) + " de 3\n")
+                }
+            }
+            sea c39_0 = pauli_y(pauli_y(pauli_y(pauli_y(pauli_y(pauli_y(pauli_y(pauli_y(pauli_y(pauli_y(circuito(10), 0), 1), 2), 3), 4), 5), 6), 7), 8), 9)
+            sea c40_0 = pauli_y(pauli_y(pauli_y(pauli_y(pauli_y(pauli_y(pauli_y(pauli_y(pauli_y(pauli_y(circuito(10), 9), 8), 7), 6), 5), 4), 3), 2), 1), 0)
+            si verdadero {
+                sea mutable mejor = reloj_transcurrido(temporizador())
+                sea mutable fallos: Entero32 = 0
+                sea mutable i: Entero32 = 0
+                mientras i < 3 {
+                    reiniciar(r)
+                    aplicar(r, c35_3)
+                    sea t0 = temporizador()
+                    aplicar(r, c39_0)
+                    sea d = reloj_transcurrido(t0)
+                    si i == 0 || d < mejor {
+                        mejor = d
+                    }
+                    aplicar(r, c40_0)
+                    aplicar(r, c36_5)
+                    si medir_todo(r) != 0 {
+                        fallos = fallos + 1
+                    }
+                    i = i + 1
+                }
+                informe = informe + "monomial | 10 | Y en todos | 10 | " + texto(mejor) + "\n"
+                si fallos == 0 {
+                    escribir("n = 10, Y en todos: exacto\n")
+                } sino {
+                    escribir("n = 10, Y en todos: NO volvio a 0 en " + texto(fallos) + " de 3\n")
+                }
+            }
+            sea c41_0 = pauli_z(pauli_z(pauli_z(pauli_z(pauli_z(pauli_z(pauli_z(pauli_z(pauli_z(pauli_z(circuito(10), 0), 1), 2), 3), 4), 5), 6), 7), 8), 9)
+            sea c42_0 = pauli_z(pauli_z(pauli_z(pauli_z(pauli_z(pauli_z(pauli_z(pauli_z(pauli_z(pauli_z(circuito(10), 9), 8), 7), 6), 5), 4), 3), 2), 1), 0)
+            si verdadero {
+                sea mutable mejor = reloj_transcurrido(temporizador())
+                sea mutable fallos: Entero32 = 0
+                sea mutable i: Entero32 = 0
+                mientras i < 3 {
+                    reiniciar(r)
+                    aplicar(r, c35_3)
+                    sea t0 = temporizador()
+                    aplicar(r, c41_0)
+                    sea d = reloj_transcurrido(t0)
+                    si i == 0 || d < mejor {
+                        mejor = d
+                    }
+                    aplicar(r, c42_0)
+                    aplicar(r, c36_5)
+                    si medir_todo(r) != 0 {
+                        fallos = fallos + 1
+                    }
+                    i = i + 1
+                }
+                informe = informe + "monomial | 10 | Z en todos | 10 | " + texto(mejor) + "\n"
+                si fallos == 0 {
+                    escribir("n = 10, Z en todos: exacto\n")
+                } sino {
+                    escribir("n = 10, Z en todos: NO volvio a 0 en " + texto(fallos) + " de 3\n")
+                }
+            }
+            sea c43_0 = fase_s(fase_s(fase_s(fase_s(fase_s(fase_s(fase_s(fase_s(fase_s(fase_s(circuito(10), 0), 1), 2), 3), 4), 5), 6), 7), 8), 9)
+            sea c44_0 = pauli_z(fase_s(pauli_z(fase_s(pauli_z(fase_s(pauli_z(fase_s(pauli_z(fase_s(pauli_z(fase_s(pauli_z(fase_s(pauli_z(fase_s(circuito(10), 9), 9), 8), 8), 7), 7), 6), 6), 5), 5), 4), 4), 3), 3), 2), 2)
+            sea c44_1 = pauli_z(fase_s(pauli_z(fase_s(c44_0, 1), 1), 0), 0)
+            si verdadero {
+                sea mutable mejor = reloj_transcurrido(temporizador())
+                sea mutable fallos: Entero32 = 0
+                sea mutable i: Entero32 = 0
+                mientras i < 3 {
+                    reiniciar(r)
+                    aplicar(r, c35_3)
+                    sea t0 = temporizador()
+                    aplicar(r, c43_0)
+                    sea d = reloj_transcurrido(t0)
+                    si i == 0 || d < mejor {
+                        mejor = d
+                    }
+                    aplicar(r, c44_1)
+                    aplicar(r, c36_5)
+                    si medir_todo(r) != 0 {
+                        fallos = fallos + 1
+                    }
+                    i = i + 1
+                }
+                informe = informe + "monomial | 10 | S en todos | 10 | " + texto(mejor) + "\n"
+                si fallos == 0 {
+                    escribir("n = 10, S en todos: exacto\n")
+                } sino {
+                    escribir("n = 10, S en todos: NO volvio a 0 en " + texto(fallos) + " de 3\n")
+                }
+            }
+            sea c45_0 = fase_t(fase_t(fase_t(fase_t(fase_t(fase_t(fase_t(fase_t(fase_t(fase_t(circuito(10), 0), 1), 2), 3), 4), 5), 6), 7), 8), 9)
+            sea c46_0 = fase_s(fase_t(pauli_z(fase_s(fase_t(pauli_z(fase_s(fase_t(pauli_z(fase_s(fase_t(pauli_z(fase_s(fase_t(pauli_z(fase_s(circuito(10), 9), 9), 9), 8), 8), 8), 7), 7), 7), 6), 6), 6), 5), 5), 5), 4)
+            sea c46_1 = fase_t(pauli_z(fase_s(fase_t(pauli_z(fase_s(fase_t(pauli_z(fase_s(fase_t(pauli_z(fase_s(fase_t(pauli_z(c46_0, 4), 4), 3), 3), 3), 2), 2), 2), 1), 1), 1), 0), 0), 0)
+            si verdadero {
+                sea mutable mejor = reloj_transcurrido(temporizador())
+                sea mutable fallos: Entero32 = 0
+                sea mutable i: Entero32 = 0
+                mientras i < 3 {
+                    reiniciar(r)
+                    aplicar(r, c35_3)
+                    sea t0 = temporizador()
+                    aplicar(r, c45_0)
+                    sea d = reloj_transcurrido(t0)
+                    si i == 0 || d < mejor {
+                        mejor = d
+                    }
+                    aplicar(r, c46_1)
+                    aplicar(r, c36_5)
+                    si medir_todo(r) != 0 {
+                        fallos = fallos + 1
+                    }
+                    i = i + 1
+                }
+                informe = informe + "monomial | 10 | T en todos | 10 | " + texto(mejor) + "\n"
+                si fallos == 0 {
+                    escribir("n = 10, T en todos: exacto\n")
+                } sino {
+                    escribir("n = 10, T en todos: NO volvio a 0 en " + texto(fallos) + " de 3\n")
+                }
+            }
+            sea c47_0 = rotar_z(rotar_z(rotar_z(rotar_z(rotar_z(rotar_z(rotar_z(rotar_z(rotar_z(rotar_z(circuito(10), 0, 1, 16), 1, 1, 16), 2, 1, 16), 3, 1, 16), 4, 1, 16), 5, 1, 16), 6, 1, 16), 7, 1, 16), 8, 1, 16), 9, 1, 16)
+            sea c48_0 = rotar_z(rotar_z(rotar_z(rotar_z(rotar_z(rotar_z(rotar_z(rotar_z(rotar_z(rotar_z(circuito(10), 9, 63, 16), 8, 63, 16), 7, 63, 16), 6, 63, 16), 5, 63, 16), 4, 63, 16), 3, 63, 16), 2, 63, 16), 1, 63, 16), 0, 63, 16)
+            si verdadero {
+                sea mutable mejor = reloj_transcurrido(temporizador())
+                sea mutable fallos: Entero32 = 0
+                sea mutable i: Entero32 = 0
+                mientras i < 3 {
+                    reiniciar(r)
+                    aplicar(r, c35_3)
+                    sea t0 = temporizador()
+                    aplicar(r, c47_0)
+                    sea d = reloj_transcurrido(t0)
+                    si i == 0 || d < mejor {
+                        mejor = d
+                    }
+                    aplicar(r, c48_0)
+                    aplicar(r, c36_5)
+                    si medir_todo(r) != 0 {
+                        fallos = fallos + 1
+                    }
+                    i = i + 1
+                }
+                informe = informe + "monomial | 10 | Rz pi/16 en todos | 10 | " + texto(mejor) + "\n"
+                si fallos == 0 {
+                    escribir("n = 10, Rz pi/16 en todos: exacto\n")
+                } sino {
+                    escribir("n = 10, Rz pi/16 en todos: NO volvio a 0 en " + texto(fallos) + " de 3\n")
+                }
+            }
+            sea c49_0 = rotar_z(rotar_z(rotar_z(rotar_z(rotar_z(rotar_z(rotar_z(rotar_z(rotar_z(rotar_z(circuito(10), 0, 1, 1024), 1, 1, 1024), 2, 1, 1024), 3, 1, 1024), 4, 1, 1024), 5, 1, 1024), 6, 1, 1024), 7, 1, 1024), 8, 1, 1024), 9, 1, 1024)
+            sea c50_0 = rotar_z(rotar_z(rotar_z(rotar_z(rotar_z(rotar_z(rotar_z(rotar_z(rotar_z(rotar_z(circuito(10), 9, 4095, 1024), 8, 4095, 1024), 7, 4095, 1024), 6, 4095, 1024), 5, 4095, 1024), 4, 4095, 1024), 3, 4095, 1024), 2, 4095, 1024), 1, 4095, 1024), 0, 4095, 1024)
+            si verdadero {
+                sea mutable mejor = reloj_transcurrido(temporizador())
+                sea mutable fallos: Entero32 = 0
+                sea mutable i: Entero32 = 0
+                mientras i < 3 {
+                    reiniciar(r)
+                    aplicar(r, c35_3)
+                    sea t0 = temporizador()
+                    aplicar(r, c49_0)
+                    sea d = reloj_transcurrido(t0)
+                    si i == 0 || d < mejor {
+                        mejor = d
+                    }
+                    aplicar(r, c50_0)
+                    aplicar(r, c36_5)
+                    si medir_todo(r) != 0 {
+                        fallos = fallos + 1
+                    }
+                    i = i + 1
+                }
+                informe = informe + "monomial | 10 | Rz pi/1024 en todos | 10 | " + texto(mejor) + "\n"
+                si fallos == 0 {
+                    escribir("n = 10, Rz pi/1024 en todos: exacto\n")
+                } sino {
+                    escribir("n = 10, Rz pi/1024 en todos: NO volvio a 0 en " + texto(fallos) + " de 3\n")
+                }
+            }
+            sea c51_0 = no_controlado(no_controlado(no_controlado(no_controlado(no_controlado(no_controlado(no_controlado(no_controlado(no_controlado(circuito(10), 0, 1), 1, 2), 2, 3), 3, 4), 4, 5), 5, 6), 6, 7), 7, 8), 8, 9)
+            sea c52_0 = no_controlado(no_controlado(no_controlado(no_controlado(no_controlado(no_controlado(no_controlado(no_controlado(no_controlado(circuito(10), 8, 9), 7, 8), 6, 7), 5, 6), 4, 5), 3, 4), 2, 3), 1, 2), 0, 1)
+            si verdadero {
+                sea mutable mejor = reloj_transcurrido(temporizador())
+                sea mutable fallos: Entero32 = 0
+                sea mutable i: Entero32 = 0
+                mientras i < 3 {
+                    reiniciar(r)
+                    aplicar(r, c35_3)
+                    sea t0 = temporizador()
+                    aplicar(r, c51_0)
+                    sea d = reloj_transcurrido(t0)
+                    si i == 0 || d < mejor {
+                        mejor = d
+                    }
+                    aplicar(r, c52_0)
+                    aplicar(r, c36_5)
+                    si medir_todo(r) != 0 {
+                        fallos = fallos + 1
+                    }
+                    i = i + 1
+                }
+                informe = informe + "monomial | 10 | CNOT en cadena | 9 | " + texto(mejor) + "\n"
+                si fallos == 0 {
+                    escribir("n = 10, CNOT en cadena: exacto\n")
+                } sino {
+                    escribir("n = 10, CNOT en cadena: NO volvio a 0 en " + texto(fallos) + " de 3\n")
+                }
+            }
+            sea c53_0 = z_controlada(z_controlada(z_controlada(z_controlada(z_controlada(z_controlada(z_controlada(z_controlada(z_controlada(circuito(10), 0, 1), 1, 2), 2, 3), 3, 4), 4, 5), 5, 6), 6, 7), 7, 8), 8, 9)
+            sea c54_0 = z_controlada(z_controlada(z_controlada(z_controlada(z_controlada(z_controlada(z_controlada(z_controlada(z_controlada(circuito(10), 8, 9), 7, 8), 6, 7), 5, 6), 4, 5), 3, 4), 2, 3), 1, 2), 0, 1)
+            si verdadero {
+                sea mutable mejor = reloj_transcurrido(temporizador())
+                sea mutable fallos: Entero32 = 0
+                sea mutable i: Entero32 = 0
+                mientras i < 3 {
+                    reiniciar(r)
+                    aplicar(r, c35_3)
+                    sea t0 = temporizador()
+                    aplicar(r, c53_0)
+                    sea d = reloj_transcurrido(t0)
+                    si i == 0 || d < mejor {
+                        mejor = d
+                    }
+                    aplicar(r, c54_0)
+                    aplicar(r, c36_5)
+                    si medir_todo(r) != 0 {
+                        fallos = fallos + 1
+                    }
+                    i = i + 1
+                }
+                informe = informe + "monomial | 10 | CZ en cadena | 9 | " + texto(mejor) + "\n"
+                si fallos == 0 {
+                    escribir("n = 10, CZ en cadena: exacto\n")
+                } sino {
+                    escribir("n = 10, CZ en cadena: NO volvio a 0 en " + texto(fallos) + " de 3\n")
+                }
+            }
+            sea c55_0 = intercambiar(intercambiar(intercambiar(intercambiar(intercambiar(circuito(10), 0, 1), 2, 3), 4, 5), 6, 7), 8, 9)
+            sea c56_0 = intercambiar(intercambiar(intercambiar(intercambiar(intercambiar(circuito(10), 8, 9), 6, 7), 4, 5), 2, 3), 0, 1)
+            si verdadero {
+                sea mutable mejor = reloj_transcurrido(temporizador())
+                sea mutable fallos: Entero32 = 0
+                sea mutable i: Entero32 = 0
+                mientras i < 3 {
+                    reiniciar(r)
+                    aplicar(r, c35_3)
+                    sea t0 = temporizador()
+                    aplicar(r, c55_0)
+                    sea d = reloj_transcurrido(t0)
+                    si i == 0 || d < mejor {
+                        mejor = d
+                    }
+                    aplicar(r, c56_0)
+                    aplicar(r, c36_5)
+                    si medir_todo(r) != 0 {
+                        fallos = fallos + 1
+                    }
+                    i = i + 1
+                }
+                informe = informe + "monomial | 10 | SWAP por pares | 5 | " + texto(mejor) + "\n"
+                si fallos == 0 {
+                    escribir("n = 10, SWAP por pares: exacto\n")
+                } sino {
+                    escribir("n = 10, SWAP por pares: NO volvio a 0 en " + texto(fallos) + " de 3\n")
+                }
+            }
+            sea c57_0 = toffoli(toffoli(toffoli(toffoli(toffoli(toffoli(toffoli(toffoli(circuito(10), 0, 1, 2), 1, 2, 3), 2, 3, 4), 3, 4, 5), 4, 5, 6), 5, 6, 7), 6, 7, 8), 7, 8, 9)
+            sea c58_0 = toffoli(toffoli(toffoli(toffoli(toffoli(toffoli(toffoli(toffoli(circuito(10), 7, 8, 9), 6, 7, 8), 5, 6, 7), 4, 5, 6), 3, 4, 5), 2, 3, 4), 1, 2, 3), 0, 1, 2)
+            si verdadero {
+                sea mutable mejor = reloj_transcurrido(temporizador())
+                sea mutable fallos: Entero32 = 0
+                sea mutable i: Entero32 = 0
+                mientras i < 3 {
+                    reiniciar(r)
+                    aplicar(r, c35_3)
+                    sea t0 = temporizador()
+                    aplicar(r, c57_0)
+                    sea d = reloj_transcurrido(t0)
+                    si i == 0 || d < mejor {
+                        mejor = d
+                    }
+                    aplicar(r, c58_0)
+                    aplicar(r, c36_5)
+                    si medir_todo(r) != 0 {
+                        fallos = fallos + 1
+                    }
+                    i = i + 1
+                }
+                informe = informe + "monomial | 10 | Toffoli en cadena | 8 | " + texto(mejor) + "\n"
+                si fallos == 0 {
+                    escribir("n = 10, Toffoli en cadena: exacto\n")
+                } sino {
+                    escribir("n = 10, Toffoli en cadena: NO volvio a 0 en " + texto(fallos) + " de 3\n")
+                }
+            }
+            sea c59_0 = hadamard(hadamard(hadamard(hadamard(hadamard(hadamard(hadamard(hadamard(hadamard(hadamard(circuito(10), 0), 1), 2), 3), 4), 5), 6), 7), 8), 9)
+            sea c60_0 = hadamard(hadamard(hadamard(hadamard(hadamard(hadamard(hadamard(hadamard(hadamard(hadamard(circuito(10), 9), 8), 7), 6), 5), 4), 3), 2), 1), 0)
+            si verdadero {
+                sea mutable mejor = reloj_transcurrido(temporizador())
+                sea mutable fallos: Entero32 = 0
+                sea mutable i: Entero32 = 0
+                mientras i < 3 {
+                    reiniciar(r)
+                    aplicar(r, c35_3)
+                    sea t0 = temporizador()
+                    aplicar(r, c59_0)
+                    sea d = reloj_transcurrido(t0)
+                    si i == 0 || d < mejor {
+                        mejor = d
+                    }
+                    aplicar(r, c60_0)
+                    aplicar(r, c36_5)
+                    si medir_todo(r) != 0 {
+                        fallos = fallos + 1
+                    }
+                    i = i + 1
+                }
+                informe = informe + "dos entradas | 10 | H en todos | 10 | " + texto(mejor) + "\n"
+                si fallos == 0 {
+                    escribir("n = 10, H en todos: exacto\n")
+                } sino {
+                    escribir("n = 10, H en todos: NO volvio a 0 en " + texto(fallos) + " de 3\n")
+                }
+            }
+            sea c61_0 = raiz_x(raiz_x(raiz_x(raiz_x(raiz_x(raiz_x(raiz_x(raiz_x(raiz_x(raiz_x(circuito(10), 0), 1), 2), 3), 4), 5), 6), 7), 8), 9)
+            sea c62_0 = raiz_x(raiz_x(raiz_x(raiz_x(raiz_x(raiz_x(raiz_x(raiz_x(raiz_x(raiz_x(raiz_x(raiz_x(raiz_x(raiz_x(raiz_x(raiz_x(circuito(10), 9), 9), 9), 8), 8), 8), 7), 7), 7), 6), 6), 6), 5), 5), 5), 4)
+            sea c62_1 = raiz_x(raiz_x(raiz_x(raiz_x(raiz_x(raiz_x(raiz_x(raiz_x(raiz_x(raiz_x(raiz_x(raiz_x(raiz_x(raiz_x(c62_0, 4), 4), 3), 3), 3), 2), 2), 2), 1), 1), 1), 0), 0), 0)
+            si verdadero {
+                sea mutable mejor = reloj_transcurrido(temporizador())
+                sea mutable fallos: Entero32 = 0
+                sea mutable i: Entero32 = 0
+                mientras i < 3 {
+                    reiniciar(r)
+                    aplicar(r, c35_3)
+                    sea t0 = temporizador()
+                    aplicar(r, c61_0)
+                    sea d = reloj_transcurrido(t0)
+                    si i == 0 || d < mejor {
+                        mejor = d
+                    }
+                    aplicar(r, c62_1)
+                    aplicar(r, c36_5)
+                    si medir_todo(r) != 0 {
+                        fallos = fallos + 1
+                    }
+                    i = i + 1
+                }
+                informe = informe + "dos entradas | 10 | SX en todos | 10 | " + texto(mejor) + "\n"
+                si fallos == 0 {
+                    escribir("n = 10, SX en todos: exacto\n")
+                } sino {
+                    escribir("n = 10, SX en todos: NO volvio a 0 en " + texto(fallos) + " de 3\n")
+                }
+            }
+            sea c63_0 = rotar_x(rotar_x(rotar_x(rotar_x(rotar_x(rotar_x(rotar_x(rotar_x(rotar_x(rotar_x(circuito(10), 0, 1, 8), 1, 1, 8), 2, 1, 8), 3, 1, 8), 4, 1, 8), 5, 1, 8), 6, 1, 8), 7, 1, 8), 8, 1, 8), 9, 1, 8)
+            sea c64_0 = rotar_x(rotar_x(rotar_x(rotar_x(rotar_x(rotar_x(rotar_x(rotar_x(rotar_x(rotar_x(circuito(10), 9, 31, 8), 8, 31, 8), 7, 31, 8), 6, 31, 8), 5, 31, 8), 4, 31, 8), 3, 31, 8), 2, 31, 8), 1, 31, 8), 0, 31, 8)
+            si verdadero {
+                sea mutable mejor = reloj_transcurrido(temporizador())
+                sea mutable fallos: Entero32 = 0
+                sea mutable i: Entero32 = 0
+                mientras i < 3 {
+                    reiniciar(r)
+                    aplicar(r, c35_3)
+                    sea t0 = temporizador()
+                    aplicar(r, c63_0)
+                    sea d = reloj_transcurrido(t0)
+                    si i == 0 || d < mejor {
+                        mejor = d
+                    }
+                    aplicar(r, c64_0)
+                    aplicar(r, c36_5)
+                    si medir_todo(r) != 0 {
+                        fallos = fallos + 1
+                    }
+                    i = i + 1
+                }
+                informe = informe + "dos entradas | 10 | Rx pi/8 en todos | 10 | " + texto(mejor) + "\n"
+                si fallos == 0 {
+                    escribir("n = 10, Rx pi/8 en todos: exacto\n")
+                } sino {
+                    escribir("n = 10, Rx pi/8 en todos: NO volvio a 0 en " + texto(fallos) + " de 3\n")
+                }
+            }
+            sea c65_0 = rotar_y(rotar_y(rotar_y(rotar_y(rotar_y(rotar_y(rotar_y(rotar_y(rotar_y(rotar_y(circuito(10), 0, 1, 8), 1, 1, 8), 2, 1, 8), 3, 1, 8), 4, 1, 8), 5, 1, 8), 6, 1, 8), 7, 1, 8), 8, 1, 8), 9, 1, 8)
+            sea c66_0 = rotar_y(rotar_y(rotar_y(rotar_y(rotar_y(rotar_y(rotar_y(rotar_y(rotar_y(rotar_y(circuito(10), 9, 31, 8), 8, 31, 8), 7, 31, 8), 6, 31, 8), 5, 31, 8), 4, 31, 8), 3, 31, 8), 2, 31, 8), 1, 31, 8), 0, 31, 8)
+            si verdadero {
+                sea mutable mejor = reloj_transcurrido(temporizador())
+                sea mutable fallos: Entero32 = 0
+                sea mutable i: Entero32 = 0
+                mientras i < 3 {
+                    reiniciar(r)
+                    aplicar(r, c35_3)
+                    sea t0 = temporizador()
+                    aplicar(r, c65_0)
+                    sea d = reloj_transcurrido(t0)
+                    si i == 0 || d < mejor {
+                        mejor = d
+                    }
+                    aplicar(r, c66_0)
+                    aplicar(r, c36_5)
+                    si medir_todo(r) != 0 {
+                        fallos = fallos + 1
+                    }
+                    i = i + 1
+                }
+                informe = informe + "dos entradas | 10 | Ry pi/8 en todos | 10 | " + texto(mejor) + "\n"
+                si fallos == 0 {
+                    escribir("n = 10, Ry pi/8 en todos: exacto\n")
+                } sino {
+                    escribir("n = 10, Ry pi/8 en todos: NO volvio a 0 en " + texto(fallos) + " de 3\n")
+                }
+            }
+            sea c67_0 = rotar_y(rotar_y(rotar_y(rotar_y(rotar_y(rotar_y(rotar_y(rotar_y(rotar_y(rotar_y(circuito(10), 0, 1, 64), 1, 1, 64), 2, 1, 64), 3, 1, 64), 4, 1, 64), 5, 1, 64), 6, 1, 64), 7, 1, 64), 8, 1, 64), 9, 1, 64)
+            sea c68_0 = rotar_y(rotar_y(rotar_y(rotar_y(rotar_y(rotar_y(rotar_y(rotar_y(rotar_y(rotar_y(circuito(10), 9, 255, 64), 8, 255, 64), 7, 255, 64), 6, 255, 64), 5, 255, 64), 4, 255, 64), 3, 255, 64), 2, 255, 64), 1, 255, 64), 0, 255, 64)
+            si verdadero {
+                sea mutable mejor = reloj_transcurrido(temporizador())
+                sea mutable fallos: Entero32 = 0
+                sea mutable i: Entero32 = 0
+                mientras i < 3 {
+                    reiniciar(r)
+                    aplicar(r, c35_3)
+                    sea t0 = temporizador()
+                    aplicar(r, c67_0)
+                    sea d = reloj_transcurrido(t0)
+                    si i == 0 || d < mejor {
+                        mejor = d
+                    }
+                    aplicar(r, c68_0)
+                    aplicar(r, c36_5)
+                    si medir_todo(r) != 0 {
+                        fallos = fallos + 1
+                    }
+                    i = i + 1
+                }
+                informe = informe + "dos entradas | 10 | Ry pi/64 en todos | 10 | " + texto(mejor) + "\n"
+                si fallos == 0 {
+                    escribir("n = 10, Ry pi/64 en todos: exacto\n")
+                } sino {
+                    escribir("n = 10, Ry pi/64 en todos: NO volvio a 0 en " + texto(fallos) + " de 3\n")
+                }
+            }
+        }
+        // ---- n = 12
+        si verdadero {
+            sea c69_0 = fase_t(fase_t(fase_t(fase_t(hadamard(hadamard(hadamard(hadamard(hadamard(hadamard(hadamard(hadamard(hadamard(hadamard(hadamard(hadamard(circuito(12), 0), 1), 2), 3), 4), 5), 6), 7), 8), 9), 10), 11), 0), 1), 2), 3)
+            sea c69_1 = no_controlado(no_controlado(no_controlado(no_controlado(no_controlado(no_controlado(no_controlado(no_controlado(fase_t(fase_t(fase_t(fase_t(fase_t(fase_t(fase_t(fase_t(c69_0, 4), 5), 6), 7), 8), 9), 10), 11), 0, 1), 1, 2), 2, 3), 3, 4), 4, 5), 5, 6), 6, 7), 7, 8)
+            sea c69_2 = no_controlado(fase_t(fase_t(fase_t(fase_t(fase_t(fase_t(hadamard(hadamard(hadamard(hadamard(hadamard(hadamard(no_controlado(no_controlado(no_controlado(c69_1, 8, 9), 9, 10), 10, 11), 0), 2), 4), 6), 8), 10), 1), 3), 5), 7), 9), 11), 1, 0)
+            sea c69_3 = hadamard(hadamard(hadamard(hadamard(hadamard(hadamard(no_controlado(no_controlado(no_controlado(no_controlado(no_controlado(no_controlado(no_controlado(no_controlado(no_controlado(no_controlado(c69_2, 2, 1), 3, 2), 4, 3), 5, 4), 6, 5), 7, 6), 8, 7), 9, 8), 10, 9), 11, 10), 1), 3), 5), 7), 9), 11)
+            sea c70_0 = no_controlado(no_controlado(no_controlado(no_controlado(no_controlado(no_controlado(no_controlado(no_controlado(no_controlado(no_controlado(hadamard(hadamard(hadamard(hadamard(hadamard(hadamard(circuito(12), 11), 9), 7), 5), 3), 1), 11, 10), 10, 9), 9, 8), 8, 7), 7, 6), 6, 5), 5, 4), 4, 3), 3, 2), 2, 1)
+            sea c70_1 = fase_t(pauli_z(fase_s(fase_t(pauli_z(fase_s(fase_t(pauli_z(fase_s(fase_t(pauli_z(fase_s(fase_t(pauli_z(fase_s(no_controlado(c70_0, 1, 0), 11), 11), 11), 9), 9), 9), 7), 7), 7), 5), 5), 5), 3), 3), 3)
+            sea c70_2 = no_controlado(no_controlado(no_controlado(no_controlado(no_controlado(no_controlado(no_controlado(hadamard(hadamard(hadamard(hadamard(hadamard(hadamard(fase_t(pauli_z(fase_s(c70_1, 1), 1), 1), 10), 8), 6), 4), 2), 0), 10, 11), 9, 10), 8, 9), 7, 8), 6, 7), 5, 6), 4, 5)
+            sea c70_3 = fase_t(pauli_z(fase_s(fase_t(pauli_z(fase_s(fase_t(pauli_z(fase_s(fase_t(pauli_z(fase_s(no_controlado(no_controlado(no_controlado(no_controlado(c70_2, 3, 4), 2, 3), 1, 2), 0, 1), 11), 11), 11), 10), 10), 10), 9), 9), 9), 8), 8), 8)
+            sea c70_4 = fase_s(fase_t(pauli_z(fase_s(fase_t(pauli_z(fase_s(fase_t(pauli_z(fase_s(fase_t(pauli_z(fase_s(fase_t(pauli_z(fase_s(c70_3, 7), 7), 7), 6), 6), 6), 5), 5), 5), 4), 4), 4), 3), 3), 3), 2)
+            sea c70_5 = hadamard(hadamard(hadamard(hadamard(hadamard(hadamard(hadamard(hadamard(fase_t(pauli_z(fase_s(fase_t(pauli_z(fase_s(fase_t(pauli_z(c70_4, 2), 2), 1), 1), 1), 0), 0), 0), 11), 10), 9), 8), 7), 6), 5), 4)
+            sea c70_6 = hadamard(hadamard(hadamard(hadamard(c70_5, 3), 2), 1), 0)
+            sea r = registro_cuantico(12)
+            sea c71_0 = pauli_x(pauli_x(pauli_x(pauli_x(pauli_x(pauli_x(pauli_x(pauli_x(pauli_x(pauli_x(pauli_x(pauli_x(circuito(12), 0), 1), 2), 3), 4), 5), 6), 7), 8), 9), 10), 11)
+            sea c72_0 = pauli_x(pauli_x(pauli_x(pauli_x(pauli_x(pauli_x(pauli_x(pauli_x(pauli_x(pauli_x(pauli_x(pauli_x(circuito(12), 11), 10), 9), 8), 7), 6), 5), 4), 3), 2), 1), 0)
+            si verdadero {
+                sea mutable mejor = reloj_transcurrido(temporizador())
+                sea mutable fallos: Entero32 = 0
+                sea mutable i: Entero32 = 0
+                mientras i < 3 {
+                    reiniciar(r)
+                    aplicar(r, c69_3)
+                    sea t0 = temporizador()
+                    aplicar(r, c71_0)
+                    sea d = reloj_transcurrido(t0)
+                    si i == 0 || d < mejor {
+                        mejor = d
+                    }
+                    aplicar(r, c72_0)
+                    aplicar(r, c70_6)
+                    si medir_todo(r) != 0 {
+                        fallos = fallos + 1
+                    }
+                    i = i + 1
+                }
+                informe = informe + "monomial | 12 | X en todos | 12 | " + texto(mejor) + "\n"
+                si fallos == 0 {
+                    escribir("n = 12, X en todos: exacto\n")
+                } sino {
+                    escribir("n = 12, X en todos: NO volvio a 0 en " + texto(fallos) + " de 3\n")
+                }
+            }
+            sea c73_0 = pauli_y(pauli_y(pauli_y(pauli_y(pauli_y(pauli_y(pauli_y(pauli_y(pauli_y(pauli_y(pauli_y(pauli_y(circuito(12), 0), 1), 2), 3), 4), 5), 6), 7), 8), 9), 10), 11)
+            sea c74_0 = pauli_y(pauli_y(pauli_y(pauli_y(pauli_y(pauli_y(pauli_y(pauli_y(pauli_y(pauli_y(pauli_y(pauli_y(circuito(12), 11), 10), 9), 8), 7), 6), 5), 4), 3), 2), 1), 0)
+            si verdadero {
+                sea mutable mejor = reloj_transcurrido(temporizador())
+                sea mutable fallos: Entero32 = 0
+                sea mutable i: Entero32 = 0
+                mientras i < 3 {
+                    reiniciar(r)
+                    aplicar(r, c69_3)
+                    sea t0 = temporizador()
+                    aplicar(r, c73_0)
+                    sea d = reloj_transcurrido(t0)
+                    si i == 0 || d < mejor {
+                        mejor = d
+                    }
+                    aplicar(r, c74_0)
+                    aplicar(r, c70_6)
+                    si medir_todo(r) != 0 {
+                        fallos = fallos + 1
+                    }
+                    i = i + 1
+                }
+                informe = informe + "monomial | 12 | Y en todos | 12 | " + texto(mejor) + "\n"
+                si fallos == 0 {
+                    escribir("n = 12, Y en todos: exacto\n")
+                } sino {
+                    escribir("n = 12, Y en todos: NO volvio a 0 en " + texto(fallos) + " de 3\n")
+                }
+            }
+            sea c75_0 = pauli_z(pauli_z(pauli_z(pauli_z(pauli_z(pauli_z(pauli_z(pauli_z(pauli_z(pauli_z(pauli_z(pauli_z(circuito(12), 0), 1), 2), 3), 4), 5), 6), 7), 8), 9), 10), 11)
+            sea c76_0 = pauli_z(pauli_z(pauli_z(pauli_z(pauli_z(pauli_z(pauli_z(pauli_z(pauli_z(pauli_z(pauli_z(pauli_z(circuito(12), 11), 10), 9), 8), 7), 6), 5), 4), 3), 2), 1), 0)
+            si verdadero {
+                sea mutable mejor = reloj_transcurrido(temporizador())
+                sea mutable fallos: Entero32 = 0
+                sea mutable i: Entero32 = 0
+                mientras i < 3 {
+                    reiniciar(r)
+                    aplicar(r, c69_3)
+                    sea t0 = temporizador()
+                    aplicar(r, c75_0)
+                    sea d = reloj_transcurrido(t0)
+                    si i == 0 || d < mejor {
+                        mejor = d
+                    }
+                    aplicar(r, c76_0)
+                    aplicar(r, c70_6)
+                    si medir_todo(r) != 0 {
+                        fallos = fallos + 1
+                    }
+                    i = i + 1
+                }
+                informe = informe + "monomial | 12 | Z en todos | 12 | " + texto(mejor) + "\n"
+                si fallos == 0 {
+                    escribir("n = 12, Z en todos: exacto\n")
+                } sino {
+                    escribir("n = 12, Z en todos: NO volvio a 0 en " + texto(fallos) + " de 3\n")
+                }
+            }
+            sea c77_0 = fase_s(fase_s(fase_s(fase_s(fase_s(fase_s(fase_s(fase_s(fase_s(fase_s(fase_s(fase_s(circuito(12), 0), 1), 2), 3), 4), 5), 6), 7), 8), 9), 10), 11)
+            sea c78_0 = pauli_z(fase_s(pauli_z(fase_s(pauli_z(fase_s(pauli_z(fase_s(pauli_z(fase_s(pauli_z(fase_s(pauli_z(fase_s(pauli_z(fase_s(circuito(12), 11), 11), 10), 10), 9), 9), 8), 8), 7), 7), 6), 6), 5), 5), 4), 4)
+            sea c78_1 = pauli_z(fase_s(pauli_z(fase_s(pauli_z(fase_s(pauli_z(fase_s(c78_0, 3), 3), 2), 2), 1), 1), 0), 0)
+            si verdadero {
+                sea mutable mejor = reloj_transcurrido(temporizador())
+                sea mutable fallos: Entero32 = 0
+                sea mutable i: Entero32 = 0
+                mientras i < 3 {
+                    reiniciar(r)
+                    aplicar(r, c69_3)
+                    sea t0 = temporizador()
+                    aplicar(r, c77_0)
+                    sea d = reloj_transcurrido(t0)
+                    si i == 0 || d < mejor {
+                        mejor = d
+                    }
+                    aplicar(r, c78_1)
+                    aplicar(r, c70_6)
+                    si medir_todo(r) != 0 {
+                        fallos = fallos + 1
+                    }
+                    i = i + 1
+                }
+                informe = informe + "monomial | 12 | S en todos | 12 | " + texto(mejor) + "\n"
+                si fallos == 0 {
+                    escribir("n = 12, S en todos: exacto\n")
+                } sino {
+                    escribir("n = 12, S en todos: NO volvio a 0 en " + texto(fallos) + " de 3\n")
+                }
+            }
+            sea c79_0 = fase_t(fase_t(fase_t(fase_t(fase_t(fase_t(fase_t(fase_t(fase_t(fase_t(fase_t(fase_t(circuito(12), 0), 1), 2), 3), 4), 5), 6), 7), 8), 9), 10), 11)
+            sea c80_0 = fase_s(fase_t(pauli_z(fase_s(fase_t(pauli_z(fase_s(fase_t(pauli_z(fase_s(fase_t(pauli_z(fase_s(fase_t(pauli_z(fase_s(circuito(12), 11), 11), 11), 10), 10), 10), 9), 9), 9), 8), 8), 8), 7), 7), 7), 6)
+            sea c80_1 = pauli_z(fase_s(fase_t(pauli_z(fase_s(fase_t(pauli_z(fase_s(fase_t(pauli_z(fase_s(fase_t(pauli_z(fase_s(fase_t(pauli_z(c80_0, 6), 6), 5), 5), 5), 4), 4), 4), 3), 3), 3), 2), 2), 2), 1), 1)
+            sea c80_2 = fase_t(pauli_z(fase_s(fase_t(c80_1, 1), 0), 0), 0)
+            si verdadero {
+                sea mutable mejor = reloj_transcurrido(temporizador())
+                sea mutable fallos: Entero32 = 0
+                sea mutable i: Entero32 = 0
+                mientras i < 3 {
+                    reiniciar(r)
+                    aplicar(r, c69_3)
+                    sea t0 = temporizador()
+                    aplicar(r, c79_0)
+                    sea d = reloj_transcurrido(t0)
+                    si i == 0 || d < mejor {
+                        mejor = d
+                    }
+                    aplicar(r, c80_2)
+                    aplicar(r, c70_6)
+                    si medir_todo(r) != 0 {
+                        fallos = fallos + 1
+                    }
+                    i = i + 1
+                }
+                informe = informe + "monomial | 12 | T en todos | 12 | " + texto(mejor) + "\n"
+                si fallos == 0 {
+                    escribir("n = 12, T en todos: exacto\n")
+                } sino {
+                    escribir("n = 12, T en todos: NO volvio a 0 en " + texto(fallos) + " de 3\n")
+                }
+            }
+            sea c81_0 = rotar_z(rotar_z(rotar_z(rotar_z(rotar_z(rotar_z(rotar_z(rotar_z(rotar_z(rotar_z(rotar_z(rotar_z(circuito(12), 0, 1, 16), 1, 1, 16), 2, 1, 16), 3, 1, 16), 4, 1, 16), 5, 1, 16), 6, 1, 16), 7, 1, 16), 8, 1, 16), 9, 1, 16), 10, 1, 16), 11, 1, 16)
+            sea c82_0 = rotar_z(rotar_z(rotar_z(rotar_z(rotar_z(rotar_z(rotar_z(rotar_z(rotar_z(rotar_z(rotar_z(rotar_z(circuito(12), 11, 63, 16), 10, 63, 16), 9, 63, 16), 8, 63, 16), 7, 63, 16), 6, 63, 16), 5, 63, 16), 4, 63, 16), 3, 63, 16), 2, 63, 16), 1, 63, 16), 0, 63, 16)
+            si verdadero {
+                sea mutable mejor = reloj_transcurrido(temporizador())
+                sea mutable fallos: Entero32 = 0
+                sea mutable i: Entero32 = 0
+                mientras i < 3 {
+                    reiniciar(r)
+                    aplicar(r, c69_3)
+                    sea t0 = temporizador()
+                    aplicar(r, c81_0)
+                    sea d = reloj_transcurrido(t0)
+                    si i == 0 || d < mejor {
+                        mejor = d
+                    }
+                    aplicar(r, c82_0)
+                    aplicar(r, c70_6)
+                    si medir_todo(r) != 0 {
+                        fallos = fallos + 1
+                    }
+                    i = i + 1
+                }
+                informe = informe + "monomial | 12 | Rz pi/16 en todos | 12 | " + texto(mejor) + "\n"
+                si fallos == 0 {
+                    escribir("n = 12, Rz pi/16 en todos: exacto\n")
+                } sino {
+                    escribir("n = 12, Rz pi/16 en todos: NO volvio a 0 en " + texto(fallos) + " de 3\n")
+                }
+            }
+            sea c83_0 = rotar_z(rotar_z(rotar_z(rotar_z(rotar_z(rotar_z(rotar_z(rotar_z(rotar_z(rotar_z(rotar_z(rotar_z(circuito(12), 0, 1, 1024), 1, 1, 1024), 2, 1, 1024), 3, 1, 1024), 4, 1, 1024), 5, 1, 1024), 6, 1, 1024), 7, 1, 1024), 8, 1, 1024), 9, 1, 1024), 10, 1, 1024), 11, 1, 1024)
+            sea c84_0 = rotar_z(rotar_z(rotar_z(rotar_z(rotar_z(rotar_z(rotar_z(rotar_z(rotar_z(rotar_z(rotar_z(rotar_z(circuito(12), 11, 4095, 1024), 10, 4095, 1024), 9, 4095, 1024), 8, 4095, 1024), 7, 4095, 1024), 6, 4095, 1024), 5, 4095, 1024), 4, 4095, 1024), 3, 4095, 1024), 2, 4095, 1024), 1, 4095, 1024), 0, 4095, 1024)
+            si verdadero {
+                sea mutable mejor = reloj_transcurrido(temporizador())
+                sea mutable fallos: Entero32 = 0
+                sea mutable i: Entero32 = 0
+                mientras i < 3 {
+                    reiniciar(r)
+                    aplicar(r, c69_3)
+                    sea t0 = temporizador()
+                    aplicar(r, c83_0)
+                    sea d = reloj_transcurrido(t0)
+                    si i == 0 || d < mejor {
+                        mejor = d
+                    }
+                    aplicar(r, c84_0)
+                    aplicar(r, c70_6)
+                    si medir_todo(r) != 0 {
+                        fallos = fallos + 1
+                    }
+                    i = i + 1
+                }
+                informe = informe + "monomial | 12 | Rz pi/1024 en todos | 12 | " + texto(mejor) + "\n"
+                si fallos == 0 {
+                    escribir("n = 12, Rz pi/1024 en todos: exacto\n")
+                } sino {
+                    escribir("n = 12, Rz pi/1024 en todos: NO volvio a 0 en " + texto(fallos) + " de 3\n")
+                }
+            }
+            sea c85_0 = no_controlado(no_controlado(no_controlado(no_controlado(no_controlado(no_controlado(no_controlado(no_controlado(no_controlado(no_controlado(no_controlado(circuito(12), 0, 1), 1, 2), 2, 3), 3, 4), 4, 5), 5, 6), 6, 7), 7, 8), 8, 9), 9, 10), 10, 11)
+            sea c86_0 = no_controlado(no_controlado(no_controlado(no_controlado(no_controlado(no_controlado(no_controlado(no_controlado(no_controlado(no_controlado(no_controlado(circuito(12), 10, 11), 9, 10), 8, 9), 7, 8), 6, 7), 5, 6), 4, 5), 3, 4), 2, 3), 1, 2), 0, 1)
+            si verdadero {
+                sea mutable mejor = reloj_transcurrido(temporizador())
+                sea mutable fallos: Entero32 = 0
+                sea mutable i: Entero32 = 0
+                mientras i < 3 {
+                    reiniciar(r)
+                    aplicar(r, c69_3)
+                    sea t0 = temporizador()
+                    aplicar(r, c85_0)
+                    sea d = reloj_transcurrido(t0)
+                    si i == 0 || d < mejor {
+                        mejor = d
+                    }
+                    aplicar(r, c86_0)
+                    aplicar(r, c70_6)
+                    si medir_todo(r) != 0 {
+                        fallos = fallos + 1
+                    }
+                    i = i + 1
+                }
+                informe = informe + "monomial | 12 | CNOT en cadena | 11 | " + texto(mejor) + "\n"
+                si fallos == 0 {
+                    escribir("n = 12, CNOT en cadena: exacto\n")
+                } sino {
+                    escribir("n = 12, CNOT en cadena: NO volvio a 0 en " + texto(fallos) + " de 3\n")
+                }
+            }
+            sea c87_0 = z_controlada(z_controlada(z_controlada(z_controlada(z_controlada(z_controlada(z_controlada(z_controlada(z_controlada(z_controlada(z_controlada(circuito(12), 0, 1), 1, 2), 2, 3), 3, 4), 4, 5), 5, 6), 6, 7), 7, 8), 8, 9), 9, 10), 10, 11)
+            sea c88_0 = z_controlada(z_controlada(z_controlada(z_controlada(z_controlada(z_controlada(z_controlada(z_controlada(z_controlada(z_controlada(z_controlada(circuito(12), 10, 11), 9, 10), 8, 9), 7, 8), 6, 7), 5, 6), 4, 5), 3, 4), 2, 3), 1, 2), 0, 1)
+            si verdadero {
+                sea mutable mejor = reloj_transcurrido(temporizador())
+                sea mutable fallos: Entero32 = 0
+                sea mutable i: Entero32 = 0
+                mientras i < 3 {
+                    reiniciar(r)
+                    aplicar(r, c69_3)
+                    sea t0 = temporizador()
+                    aplicar(r, c87_0)
+                    sea d = reloj_transcurrido(t0)
+                    si i == 0 || d < mejor {
+                        mejor = d
+                    }
+                    aplicar(r, c88_0)
+                    aplicar(r, c70_6)
+                    si medir_todo(r) != 0 {
+                        fallos = fallos + 1
+                    }
+                    i = i + 1
+                }
+                informe = informe + "monomial | 12 | CZ en cadena | 11 | " + texto(mejor) + "\n"
+                si fallos == 0 {
+                    escribir("n = 12, CZ en cadena: exacto\n")
+                } sino {
+                    escribir("n = 12, CZ en cadena: NO volvio a 0 en " + texto(fallos) + " de 3\n")
+                }
+            }
+            sea c89_0 = intercambiar(intercambiar(intercambiar(intercambiar(intercambiar(intercambiar(circuito(12), 0, 1), 2, 3), 4, 5), 6, 7), 8, 9), 10, 11)
+            sea c90_0 = intercambiar(intercambiar(intercambiar(intercambiar(intercambiar(intercambiar(circuito(12), 10, 11), 8, 9), 6, 7), 4, 5), 2, 3), 0, 1)
+            si verdadero {
+                sea mutable mejor = reloj_transcurrido(temporizador())
+                sea mutable fallos: Entero32 = 0
+                sea mutable i: Entero32 = 0
+                mientras i < 3 {
+                    reiniciar(r)
+                    aplicar(r, c69_3)
+                    sea t0 = temporizador()
+                    aplicar(r, c89_0)
+                    sea d = reloj_transcurrido(t0)
+                    si i == 0 || d < mejor {
+                        mejor = d
+                    }
+                    aplicar(r, c90_0)
+                    aplicar(r, c70_6)
+                    si medir_todo(r) != 0 {
+                        fallos = fallos + 1
+                    }
+                    i = i + 1
+                }
+                informe = informe + "monomial | 12 | SWAP por pares | 6 | " + texto(mejor) + "\n"
+                si fallos == 0 {
+                    escribir("n = 12, SWAP por pares: exacto\n")
+                } sino {
+                    escribir("n = 12, SWAP por pares: NO volvio a 0 en " + texto(fallos) + " de 3\n")
+                }
+            }
+            sea c91_0 = toffoli(toffoli(toffoli(toffoli(toffoli(toffoli(toffoli(toffoli(toffoli(toffoli(circuito(12), 0, 1, 2), 1, 2, 3), 2, 3, 4), 3, 4, 5), 4, 5, 6), 5, 6, 7), 6, 7, 8), 7, 8, 9), 8, 9, 10), 9, 10, 11)
+            sea c92_0 = toffoli(toffoli(toffoli(toffoli(toffoli(toffoli(toffoli(toffoli(toffoli(toffoli(circuito(12), 9, 10, 11), 8, 9, 10), 7, 8, 9), 6, 7, 8), 5, 6, 7), 4, 5, 6), 3, 4, 5), 2, 3, 4), 1, 2, 3), 0, 1, 2)
+            si verdadero {
+                sea mutable mejor = reloj_transcurrido(temporizador())
+                sea mutable fallos: Entero32 = 0
+                sea mutable i: Entero32 = 0
+                mientras i < 3 {
+                    reiniciar(r)
+                    aplicar(r, c69_3)
+                    sea t0 = temporizador()
+                    aplicar(r, c91_0)
+                    sea d = reloj_transcurrido(t0)
+                    si i == 0 || d < mejor {
+                        mejor = d
+                    }
+                    aplicar(r, c92_0)
+                    aplicar(r, c70_6)
+                    si medir_todo(r) != 0 {
+                        fallos = fallos + 1
+                    }
+                    i = i + 1
+                }
+                informe = informe + "monomial | 12 | Toffoli en cadena | 10 | " + texto(mejor) + "\n"
+                si fallos == 0 {
+                    escribir("n = 12, Toffoli en cadena: exacto\n")
+                } sino {
+                    escribir("n = 12, Toffoli en cadena: NO volvio a 0 en " + texto(fallos) + " de 3\n")
+                }
+            }
+            sea c93_0 = hadamard(hadamard(hadamard(hadamard(hadamard(hadamard(hadamard(hadamard(hadamard(hadamard(hadamard(hadamard(circuito(12), 0), 1), 2), 3), 4), 5), 6), 7), 8), 9), 10), 11)
+            sea c94_0 = hadamard(hadamard(hadamard(hadamard(hadamard(hadamard(hadamard(hadamard(hadamard(hadamard(hadamard(hadamard(circuito(12), 11), 10), 9), 8), 7), 6), 5), 4), 3), 2), 1), 0)
+            si verdadero {
+                sea mutable mejor = reloj_transcurrido(temporizador())
+                sea mutable fallos: Entero32 = 0
+                sea mutable i: Entero32 = 0
+                mientras i < 3 {
+                    reiniciar(r)
+                    aplicar(r, c69_3)
+                    sea t0 = temporizador()
+                    aplicar(r, c93_0)
+                    sea d = reloj_transcurrido(t0)
+                    si i == 0 || d < mejor {
+                        mejor = d
+                    }
+                    aplicar(r, c94_0)
+                    aplicar(r, c70_6)
+                    si medir_todo(r) != 0 {
+                        fallos = fallos + 1
+                    }
+                    i = i + 1
+                }
+                informe = informe + "dos entradas | 12 | H en todos | 12 | " + texto(mejor) + "\n"
+                si fallos == 0 {
+                    escribir("n = 12, H en todos: exacto\n")
+                } sino {
+                    escribir("n = 12, H en todos: NO volvio a 0 en " + texto(fallos) + " de 3\n")
+                }
+            }
+            sea c95_0 = raiz_x(raiz_x(raiz_x(raiz_x(raiz_x(raiz_x(raiz_x(raiz_x(raiz_x(raiz_x(raiz_x(raiz_x(circuito(12), 0), 1), 2), 3), 4), 5), 6), 7), 8), 9), 10), 11)
+            sea c96_0 = raiz_x(raiz_x(raiz_x(raiz_x(raiz_x(raiz_x(raiz_x(raiz_x(raiz_x(raiz_x(raiz_x(raiz_x(raiz_x(raiz_x(raiz_x(raiz_x(circuito(12), 11), 11), 11), 10), 10), 10), 9), 9), 9), 8), 8), 8), 7), 7), 7), 6)
+            sea c96_1 = raiz_x(raiz_x(raiz_x(raiz_x(raiz_x(raiz_x(raiz_x(raiz_x(raiz_x(raiz_x(raiz_x(raiz_x(raiz_x(raiz_x(raiz_x(raiz_x(c96_0, 6), 6), 5), 5), 5), 4), 4), 4), 3), 3), 3), 2), 2), 2), 1), 1)
+            sea c96_2 = raiz_x(raiz_x(raiz_x(raiz_x(c96_1, 1), 0), 0), 0)
+            si verdadero {
+                sea mutable mejor = reloj_transcurrido(temporizador())
+                sea mutable fallos: Entero32 = 0
+                sea mutable i: Entero32 = 0
+                mientras i < 3 {
+                    reiniciar(r)
+                    aplicar(r, c69_3)
+                    sea t0 = temporizador()
+                    aplicar(r, c95_0)
+                    sea d = reloj_transcurrido(t0)
+                    si i == 0 || d < mejor {
+                        mejor = d
+                    }
+                    aplicar(r, c96_2)
+                    aplicar(r, c70_6)
+                    si medir_todo(r) != 0 {
+                        fallos = fallos + 1
+                    }
+                    i = i + 1
+                }
+                informe = informe + "dos entradas | 12 | SX en todos | 12 | " + texto(mejor) + "\n"
+                si fallos == 0 {
+                    escribir("n = 12, SX en todos: exacto\n")
+                } sino {
+                    escribir("n = 12, SX en todos: NO volvio a 0 en " + texto(fallos) + " de 3\n")
+                }
+            }
+            sea c97_0 = rotar_x(rotar_x(rotar_x(rotar_x(rotar_x(rotar_x(rotar_x(rotar_x(rotar_x(rotar_x(rotar_x(rotar_x(circuito(12), 0, 1, 8), 1, 1, 8), 2, 1, 8), 3, 1, 8), 4, 1, 8), 5, 1, 8), 6, 1, 8), 7, 1, 8), 8, 1, 8), 9, 1, 8), 10, 1, 8), 11, 1, 8)
+            sea c98_0 = rotar_x(rotar_x(rotar_x(rotar_x(rotar_x(rotar_x(rotar_x(rotar_x(rotar_x(rotar_x(rotar_x(rotar_x(circuito(12), 11, 31, 8), 10, 31, 8), 9, 31, 8), 8, 31, 8), 7, 31, 8), 6, 31, 8), 5, 31, 8), 4, 31, 8), 3, 31, 8), 2, 31, 8), 1, 31, 8), 0, 31, 8)
+            si verdadero {
+                sea mutable mejor = reloj_transcurrido(temporizador())
+                sea mutable fallos: Entero32 = 0
+                sea mutable i: Entero32 = 0
+                mientras i < 3 {
+                    reiniciar(r)
+                    aplicar(r, c69_3)
+                    sea t0 = temporizador()
+                    aplicar(r, c97_0)
+                    sea d = reloj_transcurrido(t0)
+                    si i == 0 || d < mejor {
+                        mejor = d
+                    }
+                    aplicar(r, c98_0)
+                    aplicar(r, c70_6)
+                    si medir_todo(r) != 0 {
+                        fallos = fallos + 1
+                    }
+                    i = i + 1
+                }
+                informe = informe + "dos entradas | 12 | Rx pi/8 en todos | 12 | " + texto(mejor) + "\n"
+                si fallos == 0 {
+                    escribir("n = 12, Rx pi/8 en todos: exacto\n")
+                } sino {
+                    escribir("n = 12, Rx pi/8 en todos: NO volvio a 0 en " + texto(fallos) + " de 3\n")
+                }
+            }
+            sea c99_0 = rotar_y(rotar_y(rotar_y(rotar_y(rotar_y(rotar_y(rotar_y(rotar_y(rotar_y(rotar_y(rotar_y(rotar_y(circuito(12), 0, 1, 8), 1, 1, 8), 2, 1, 8), 3, 1, 8), 4, 1, 8), 5, 1, 8), 6, 1, 8), 7, 1, 8), 8, 1, 8), 9, 1, 8), 10, 1, 8), 11, 1, 8)
+            sea c100_0 = rotar_y(rotar_y(rotar_y(rotar_y(rotar_y(rotar_y(rotar_y(rotar_y(rotar_y(rotar_y(rotar_y(rotar_y(circuito(12), 11, 31, 8), 10, 31, 8), 9, 31, 8), 8, 31, 8), 7, 31, 8), 6, 31, 8), 5, 31, 8), 4, 31, 8), 3, 31, 8), 2, 31, 8), 1, 31, 8), 0, 31, 8)
+            si verdadero {
+                sea mutable mejor = reloj_transcurrido(temporizador())
+                sea mutable fallos: Entero32 = 0
+                sea mutable i: Entero32 = 0
+                mientras i < 3 {
+                    reiniciar(r)
+                    aplicar(r, c69_3)
+                    sea t0 = temporizador()
+                    aplicar(r, c99_0)
+                    sea d = reloj_transcurrido(t0)
+                    si i == 0 || d < mejor {
+                        mejor = d
+                    }
+                    aplicar(r, c100_0)
+                    aplicar(r, c70_6)
+                    si medir_todo(r) != 0 {
+                        fallos = fallos + 1
+                    }
+                    i = i + 1
+                }
+                informe = informe + "dos entradas | 12 | Ry pi/8 en todos | 12 | " + texto(mejor) + "\n"
+                si fallos == 0 {
+                    escribir("n = 12, Ry pi/8 en todos: exacto\n")
+                } sino {
+                    escribir("n = 12, Ry pi/8 en todos: NO volvio a 0 en " + texto(fallos) + " de 3\n")
+                }
+            }
+            sea c101_0 = rotar_y(rotar_y(rotar_y(rotar_y(rotar_y(rotar_y(rotar_y(rotar_y(rotar_y(rotar_y(rotar_y(rotar_y(circuito(12), 0, 1, 64), 1, 1, 64), 2, 1, 64), 3, 1, 64), 4, 1, 64), 5, 1, 64), 6, 1, 64), 7, 1, 64), 8, 1, 64), 9, 1, 64), 10, 1, 64), 11, 1, 64)
+            sea c102_0 = rotar_y(rotar_y(rotar_y(rotar_y(rotar_y(rotar_y(rotar_y(rotar_y(rotar_y(rotar_y(rotar_y(rotar_y(circuito(12), 11, 255, 64), 10, 255, 64), 9, 255, 64), 8, 255, 64), 7, 255, 64), 6, 255, 64), 5, 255, 64), 4, 255, 64), 3, 255, 64), 2, 255, 64), 1, 255, 64), 0, 255, 64)
+            si verdadero {
+                sea mutable mejor = reloj_transcurrido(temporizador())
+                sea mutable fallos: Entero32 = 0
+                sea mutable i: Entero32 = 0
+                mientras i < 3 {
+                    reiniciar(r)
+                    aplicar(r, c69_3)
+                    sea t0 = temporizador()
+                    aplicar(r, c101_0)
+                    sea d = reloj_transcurrido(t0)
+                    si i == 0 || d < mejor {
+                        mejor = d
+                    }
+                    aplicar(r, c102_0)
+                    aplicar(r, c70_6)
+                    si medir_todo(r) != 0 {
+                        fallos = fallos + 1
+                    }
+                    i = i + 1
+                }
+                informe = informe + "dos entradas | 12 | Ry pi/64 en todos | 12 | " + texto(mejor) + "\n"
+                si fallos == 0 {
+                    escribir("n = 12, Ry pi/64 en todos: exacto\n")
+                } sino {
+                    escribir("n = 12, Ry pi/64 en todos: NO volvio a 0 en " + texto(fallos) + " de 3\n")
+                }
+            }
+        }
+        // ---- n = 14
+        si verdadero {
+            sea c103_0 = fase_t(fase_t(hadamard(hadamard(hadamard(hadamard(hadamard(hadamard(hadamard(hadamard(hadamard(hadamard(hadamard(hadamard(hadamard(hadamard(circuito(14), 0), 1), 2), 3), 4), 5), 6), 7), 8), 9), 10), 11), 12), 13), 0), 1)
+            sea c103_1 = no_controlado(no_controlado(no_controlado(no_controlado(fase_t(fase_t(fase_t(fase_t(fase_t(fase_t(fase_t(fase_t(fase_t(fase_t(fase_t(fase_t(c103_0, 2), 3), 4), 5), 6), 7), 8), 9), 10), 11), 12), 13), 0, 1), 1, 2), 2, 3), 3, 4)
+            sea c103_2 = hadamard(hadamard(hadamard(hadamard(hadamard(hadamard(hadamard(no_controlado(no_controlado(no_controlado(no_controlado(no_controlado(no_controlado(no_controlado(no_controlado(no_controlado(c103_1, 4, 5), 5, 6), 6, 7), 7, 8), 8, 9), 9, 10), 10, 11), 11, 12), 12, 13), 0), 2), 4), 6), 8), 10), 12)
+            sea c103_3 = no_controlado(no_controlado(no_controlado(no_controlado(no_controlado(no_controlado(no_controlado(no_controlado(no_controlado(fase_t(fase_t(fase_t(fase_t(fase_t(fase_t(fase_t(c103_2, 1), 3), 5), 7), 9), 11), 13), 1, 0), 2, 1), 3, 2), 4, 3), 5, 4), 6, 5), 7, 6), 8, 7), 9, 8)
+            sea c103_4 = hadamard(hadamard(hadamard(hadamard(hadamard(hadamard(hadamard(no_controlado(no_controlado(no_controlado(no_controlado(c103_3, 10, 9), 11, 10), 12, 11), 13, 12), 1), 3), 5), 7), 9), 11), 13)
+            sea c104_0 = no_controlado(no_controlado(no_controlado(no_controlado(no_controlado(no_controlado(no_controlado(no_controlado(no_controlado(hadamard(hadamard(hadamard(hadamard(hadamard(hadamard(hadamard(circuito(14), 13), 11), 9), 7), 5), 3), 1), 13, 12), 12, 11), 11, 10), 10, 9), 9, 8), 8, 7), 7, 6), 6, 5), 5, 4)
+            sea c104_1 = fase_t(pauli_z(fase_s(fase_t(pauli_z(fase_s(fase_t(pauli_z(fase_s(fase_t(pauli_z(fase_s(no_controlado(no_controlado(no_controlado(no_controlado(c104_0, 4, 3), 3, 2), 2, 1), 1, 0), 13), 13), 13), 11), 11), 11), 9), 9), 9), 7), 7), 7)
+            sea c104_2 = hadamard(hadamard(hadamard(hadamard(hadamard(hadamard(hadamard(fase_t(pauli_z(fase_s(fase_t(pauli_z(fase_s(fase_t(pauli_z(fase_s(c104_1, 5), 5), 5), 3), 3), 3), 1), 1), 1), 12), 10), 8), 6), 4), 2), 0)
+            sea c104_3 = fase_t(pauli_z(fase_s(no_controlado(no_controlado(no_controlado(no_controlado(no_controlado(no_controlado(no_controlado(no_controlado(no_controlado(no_controlado(no_controlado(no_controlado(no_controlado(c104_2, 12, 13), 11, 12), 10, 11), 9, 10), 8, 9), 7, 8), 6, 7), 5, 6), 4, 5), 3, 4), 2, 3), 1, 2), 0, 1), 13), 13), 13)
+            sea c104_4 = fase_s(fase_t(pauli_z(fase_s(fase_t(pauli_z(fase_s(fase_t(pauli_z(fase_s(fase_t(pauli_z(fase_s(fase_t(pauli_z(fase_s(c104_3, 12), 12), 12), 11), 11), 11), 10), 10), 10), 9), 9), 9), 8), 8), 8), 7)
+            sea c104_5 = pauli_z(fase_s(fase_t(pauli_z(fase_s(fase_t(pauli_z(fase_s(fase_t(pauli_z(fase_s(fase_t(pauli_z(fase_s(fase_t(pauli_z(c104_4, 7), 7), 6), 6), 6), 5), 5), 5), 4), 4), 4), 3), 3), 3), 2), 2)
+            sea c104_6 = hadamard(hadamard(hadamard(hadamard(hadamard(hadamard(hadamard(hadamard(hadamard(fase_t(pauli_z(fase_s(fase_t(pauli_z(fase_s(fase_t(c104_5, 2), 1), 1), 1), 0), 0), 0), 13), 12), 11), 10), 9), 8), 7), 6), 5)
+            sea c104_7 = hadamard(hadamard(hadamard(hadamard(hadamard(c104_6, 4), 3), 2), 1), 0)
+            sea r = registro_cuantico(14)
+            sea c105_0 = pauli_x(pauli_x(pauli_x(pauli_x(pauli_x(pauli_x(pauli_x(pauli_x(pauli_x(pauli_x(pauli_x(pauli_x(pauli_x(pauli_x(circuito(14), 0), 1), 2), 3), 4), 5), 6), 7), 8), 9), 10), 11), 12), 13)
+            sea c106_0 = pauli_x(pauli_x(pauli_x(pauli_x(pauli_x(pauli_x(pauli_x(pauli_x(pauli_x(pauli_x(pauli_x(pauli_x(pauli_x(pauli_x(circuito(14), 13), 12), 11), 10), 9), 8), 7), 6), 5), 4), 3), 2), 1), 0)
+            si verdadero {
+                sea mutable mejor = reloj_transcurrido(temporizador())
+                sea mutable fallos: Entero32 = 0
+                sea mutable i: Entero32 = 0
+                mientras i < 3 {
+                    reiniciar(r)
+                    aplicar(r, c103_4)
+                    sea t0 = temporizador()
+                    aplicar(r, c105_0)
+                    sea d = reloj_transcurrido(t0)
+                    si i == 0 || d < mejor {
+                        mejor = d
+                    }
+                    aplicar(r, c106_0)
+                    aplicar(r, c104_7)
+                    si medir_todo(r) != 0 {
+                        fallos = fallos + 1
+                    }
+                    i = i + 1
+                }
+                informe = informe + "monomial | 14 | X en todos | 14 | " + texto(mejor) + "\n"
+                si fallos == 0 {
+                    escribir("n = 14, X en todos: exacto\n")
+                } sino {
+                    escribir("n = 14, X en todos: NO volvio a 0 en " + texto(fallos) + " de 3\n")
+                }
+            }
+            sea c107_0 = pauli_y(pauli_y(pauli_y(pauli_y(pauli_y(pauli_y(pauli_y(pauli_y(pauli_y(pauli_y(pauli_y(pauli_y(pauli_y(pauli_y(circuito(14), 0), 1), 2), 3), 4), 5), 6), 7), 8), 9), 10), 11), 12), 13)
+            sea c108_0 = pauli_y(pauli_y(pauli_y(pauli_y(pauli_y(pauli_y(pauli_y(pauli_y(pauli_y(pauli_y(pauli_y(pauli_y(pauli_y(pauli_y(circuito(14), 13), 12), 11), 10), 9), 8), 7), 6), 5), 4), 3), 2), 1), 0)
+            si verdadero {
+                sea mutable mejor = reloj_transcurrido(temporizador())
+                sea mutable fallos: Entero32 = 0
+                sea mutable i: Entero32 = 0
+                mientras i < 3 {
+                    reiniciar(r)
+                    aplicar(r, c103_4)
+                    sea t0 = temporizador()
+                    aplicar(r, c107_0)
+                    sea d = reloj_transcurrido(t0)
+                    si i == 0 || d < mejor {
+                        mejor = d
+                    }
+                    aplicar(r, c108_0)
+                    aplicar(r, c104_7)
+                    si medir_todo(r) != 0 {
+                        fallos = fallos + 1
+                    }
+                    i = i + 1
+                }
+                informe = informe + "monomial | 14 | Y en todos | 14 | " + texto(mejor) + "\n"
+                si fallos == 0 {
+                    escribir("n = 14, Y en todos: exacto\n")
+                } sino {
+                    escribir("n = 14, Y en todos: NO volvio a 0 en " + texto(fallos) + " de 3\n")
+                }
+            }
+            sea c109_0 = pauli_z(pauli_z(pauli_z(pauli_z(pauli_z(pauli_z(pauli_z(pauli_z(pauli_z(pauli_z(pauli_z(pauli_z(pauli_z(pauli_z(circuito(14), 0), 1), 2), 3), 4), 5), 6), 7), 8), 9), 10), 11), 12), 13)
+            sea c110_0 = pauli_z(pauli_z(pauli_z(pauli_z(pauli_z(pauli_z(pauli_z(pauli_z(pauli_z(pauli_z(pauli_z(pauli_z(pauli_z(pauli_z(circuito(14), 13), 12), 11), 10), 9), 8), 7), 6), 5), 4), 3), 2), 1), 0)
+            si verdadero {
+                sea mutable mejor = reloj_transcurrido(temporizador())
+                sea mutable fallos: Entero32 = 0
+                sea mutable i: Entero32 = 0
+                mientras i < 3 {
+                    reiniciar(r)
+                    aplicar(r, c103_4)
+                    sea t0 = temporizador()
+                    aplicar(r, c109_0)
+                    sea d = reloj_transcurrido(t0)
+                    si i == 0 || d < mejor {
+                        mejor = d
+                    }
+                    aplicar(r, c110_0)
+                    aplicar(r, c104_7)
+                    si medir_todo(r) != 0 {
+                        fallos = fallos + 1
+                    }
+                    i = i + 1
+                }
+                informe = informe + "monomial | 14 | Z en todos | 14 | " + texto(mejor) + "\n"
+                si fallos == 0 {
+                    escribir("n = 14, Z en todos: exacto\n")
+                } sino {
+                    escribir("n = 14, Z en todos: NO volvio a 0 en " + texto(fallos) + " de 3\n")
+                }
+            }
+            sea c111_0 = fase_s(fase_s(fase_s(fase_s(fase_s(fase_s(fase_s(fase_s(fase_s(fase_s(fase_s(fase_s(fase_s(fase_s(circuito(14), 0), 1), 2), 3), 4), 5), 6), 7), 8), 9), 10), 11), 12), 13)
+            sea c112_0 = pauli_z(fase_s(pauli_z(fase_s(pauli_z(fase_s(pauli_z(fase_s(pauli_z(fase_s(pauli_z(fase_s(pauli_z(fase_s(pauli_z(fase_s(circuito(14), 13), 13), 12), 12), 11), 11), 10), 10), 9), 9), 8), 8), 7), 7), 6), 6)
+            sea c112_1 = pauli_z(fase_s(pauli_z(fase_s(pauli_z(fase_s(pauli_z(fase_s(pauli_z(fase_s(pauli_z(fase_s(c112_0, 5), 5), 4), 4), 3), 3), 2), 2), 1), 1), 0), 0)
+            si verdadero {
+                sea mutable mejor = reloj_transcurrido(temporizador())
+                sea mutable fallos: Entero32 = 0
+                sea mutable i: Entero32 = 0
+                mientras i < 3 {
+                    reiniciar(r)
+                    aplicar(r, c103_4)
+                    sea t0 = temporizador()
+                    aplicar(r, c111_0)
+                    sea d = reloj_transcurrido(t0)
+                    si i == 0 || d < mejor {
+                        mejor = d
+                    }
+                    aplicar(r, c112_1)
+                    aplicar(r, c104_7)
+                    si medir_todo(r) != 0 {
+                        fallos = fallos + 1
+                    }
+                    i = i + 1
+                }
+                informe = informe + "monomial | 14 | S en todos | 14 | " + texto(mejor) + "\n"
+                si fallos == 0 {
+                    escribir("n = 14, S en todos: exacto\n")
+                } sino {
+                    escribir("n = 14, S en todos: NO volvio a 0 en " + texto(fallos) + " de 3\n")
+                }
+            }
+            sea c113_0 = fase_t(fase_t(fase_t(fase_t(fase_t(fase_t(fase_t(fase_t(fase_t(fase_t(fase_t(fase_t(fase_t(fase_t(circuito(14), 0), 1), 2), 3), 4), 5), 6), 7), 8), 9), 10), 11), 12), 13)
+            sea c114_0 = fase_s(fase_t(pauli_z(fase_s(fase_t(pauli_z(fase_s(fase_t(pauli_z(fase_s(fase_t(pauli_z(fase_s(fase_t(pauli_z(fase_s(circuito(14), 13), 13), 13), 12), 12), 12), 11), 11), 11), 10), 10), 10), 9), 9), 9), 8)
+            sea c114_1 = pauli_z(fase_s(fase_t(pauli_z(fase_s(fase_t(pauli_z(fase_s(fase_t(pauli_z(fase_s(fase_t(pauli_z(fase_s(fase_t(pauli_z(c114_0, 8), 8), 7), 7), 7), 6), 6), 6), 5), 5), 5), 4), 4), 4), 3), 3)
+            sea c114_2 = fase_t(pauli_z(fase_s(fase_t(pauli_z(fase_s(fase_t(pauli_z(fase_s(fase_t(c114_1, 3), 2), 2), 2), 1), 1), 1), 0), 0), 0)
+            si verdadero {
+                sea mutable mejor = reloj_transcurrido(temporizador())
+                sea mutable fallos: Entero32 = 0
+                sea mutable i: Entero32 = 0
+                mientras i < 3 {
+                    reiniciar(r)
+                    aplicar(r, c103_4)
+                    sea t0 = temporizador()
+                    aplicar(r, c113_0)
+                    sea d = reloj_transcurrido(t0)
+                    si i == 0 || d < mejor {
+                        mejor = d
+                    }
+                    aplicar(r, c114_2)
+                    aplicar(r, c104_7)
+                    si medir_todo(r) != 0 {
+                        fallos = fallos + 1
+                    }
+                    i = i + 1
+                }
+                informe = informe + "monomial | 14 | T en todos | 14 | " + texto(mejor) + "\n"
+                si fallos == 0 {
+                    escribir("n = 14, T en todos: exacto\n")
+                } sino {
+                    escribir("n = 14, T en todos: NO volvio a 0 en " + texto(fallos) + " de 3\n")
+                }
+            }
+            sea c115_0 = rotar_z(rotar_z(rotar_z(rotar_z(rotar_z(rotar_z(rotar_z(rotar_z(rotar_z(rotar_z(rotar_z(rotar_z(rotar_z(rotar_z(circuito(14), 0, 1, 16), 1, 1, 16), 2, 1, 16), 3, 1, 16), 4, 1, 16), 5, 1, 16), 6, 1, 16), 7, 1, 16), 8, 1, 16), 9, 1, 16), 10, 1, 16), 11, 1, 16), 12, 1, 16), 13, 1, 16)
+            sea c116_0 = rotar_z(rotar_z(rotar_z(rotar_z(rotar_z(rotar_z(rotar_z(rotar_z(rotar_z(rotar_z(rotar_z(rotar_z(rotar_z(rotar_z(circuito(14), 13, 63, 16), 12, 63, 16), 11, 63, 16), 10, 63, 16), 9, 63, 16), 8, 63, 16), 7, 63, 16), 6, 63, 16), 5, 63, 16), 4, 63, 16), 3, 63, 16), 2, 63, 16), 1, 63, 16), 0, 63, 16)
+            si verdadero {
+                sea mutable mejor = reloj_transcurrido(temporizador())
+                sea mutable fallos: Entero32 = 0
+                sea mutable i: Entero32 = 0
+                mientras i < 3 {
+                    reiniciar(r)
+                    aplicar(r, c103_4)
+                    sea t0 = temporizador()
+                    aplicar(r, c115_0)
+                    sea d = reloj_transcurrido(t0)
+                    si i == 0 || d < mejor {
+                        mejor = d
+                    }
+                    aplicar(r, c116_0)
+                    aplicar(r, c104_7)
+                    si medir_todo(r) != 0 {
+                        fallos = fallos + 1
+                    }
+                    i = i + 1
+                }
+                informe = informe + "monomial | 14 | Rz pi/16 en todos | 14 | " + texto(mejor) + "\n"
+                si fallos == 0 {
+                    escribir("n = 14, Rz pi/16 en todos: exacto\n")
+                } sino {
+                    escribir("n = 14, Rz pi/16 en todos: NO volvio a 0 en " + texto(fallos) + " de 3\n")
+                }
+            }
+            sea c117_0 = rotar_z(rotar_z(rotar_z(rotar_z(rotar_z(rotar_z(rotar_z(rotar_z(rotar_z(rotar_z(rotar_z(rotar_z(rotar_z(rotar_z(circuito(14), 0, 1, 1024), 1, 1, 1024), 2, 1, 1024), 3, 1, 1024), 4, 1, 1024), 5, 1, 1024), 6, 1, 1024), 7, 1, 1024), 8, 1, 1024), 9, 1, 1024), 10, 1, 1024), 11, 1, 1024), 12, 1, 1024), 13, 1, 1024)
+            sea c118_0 = rotar_z(rotar_z(rotar_z(rotar_z(rotar_z(rotar_z(rotar_z(rotar_z(rotar_z(rotar_z(rotar_z(rotar_z(rotar_z(rotar_z(circuito(14), 13, 4095, 1024), 12, 4095, 1024), 11, 4095, 1024), 10, 4095, 1024), 9, 4095, 1024), 8, 4095, 1024), 7, 4095, 1024), 6, 4095, 1024), 5, 4095, 1024), 4, 4095, 1024), 3, 4095, 1024), 2, 4095, 1024), 1, 4095, 1024), 0, 4095, 1024)
+            si verdadero {
+                sea mutable mejor = reloj_transcurrido(temporizador())
+                sea mutable fallos: Entero32 = 0
+                sea mutable i: Entero32 = 0
+                mientras i < 3 {
+                    reiniciar(r)
+                    aplicar(r, c103_4)
+                    sea t0 = temporizador()
+                    aplicar(r, c117_0)
+                    sea d = reloj_transcurrido(t0)
+                    si i == 0 || d < mejor {
+                        mejor = d
+                    }
+                    aplicar(r, c118_0)
+                    aplicar(r, c104_7)
+                    si medir_todo(r) != 0 {
+                        fallos = fallos + 1
+                    }
+                    i = i + 1
+                }
+                informe = informe + "monomial | 14 | Rz pi/1024 en todos | 14 | " + texto(mejor) + "\n"
+                si fallos == 0 {
+                    escribir("n = 14, Rz pi/1024 en todos: exacto\n")
+                } sino {
+                    escribir("n = 14, Rz pi/1024 en todos: NO volvio a 0 en " + texto(fallos) + " de 3\n")
+                }
+            }
+            sea c119_0 = no_controlado(no_controlado(no_controlado(no_controlado(no_controlado(no_controlado(no_controlado(no_controlado(no_controlado(no_controlado(no_controlado(no_controlado(no_controlado(circuito(14), 0, 1), 1, 2), 2, 3), 3, 4), 4, 5), 5, 6), 6, 7), 7, 8), 8, 9), 9, 10), 10, 11), 11, 12), 12, 13)
+            sea c120_0 = no_controlado(no_controlado(no_controlado(no_controlado(no_controlado(no_controlado(no_controlado(no_controlado(no_controlado(no_controlado(no_controlado(no_controlado(no_controlado(circuito(14), 12, 13), 11, 12), 10, 11), 9, 10), 8, 9), 7, 8), 6, 7), 5, 6), 4, 5), 3, 4), 2, 3), 1, 2), 0, 1)
+            si verdadero {
+                sea mutable mejor = reloj_transcurrido(temporizador())
+                sea mutable fallos: Entero32 = 0
+                sea mutable i: Entero32 = 0
+                mientras i < 3 {
+                    reiniciar(r)
+                    aplicar(r, c103_4)
+                    sea t0 = temporizador()
+                    aplicar(r, c119_0)
+                    sea d = reloj_transcurrido(t0)
+                    si i == 0 || d < mejor {
+                        mejor = d
+                    }
+                    aplicar(r, c120_0)
+                    aplicar(r, c104_7)
+                    si medir_todo(r) != 0 {
+                        fallos = fallos + 1
+                    }
+                    i = i + 1
+                }
+                informe = informe + "monomial | 14 | CNOT en cadena | 13 | " + texto(mejor) + "\n"
+                si fallos == 0 {
+                    escribir("n = 14, CNOT en cadena: exacto\n")
+                } sino {
+                    escribir("n = 14, CNOT en cadena: NO volvio a 0 en " + texto(fallos) + " de 3\n")
+                }
+            }
+            sea c121_0 = z_controlada(z_controlada(z_controlada(z_controlada(z_controlada(z_controlada(z_controlada(z_controlada(z_controlada(z_controlada(z_controlada(z_controlada(z_controlada(circuito(14), 0, 1), 1, 2), 2, 3), 3, 4), 4, 5), 5, 6), 6, 7), 7, 8), 8, 9), 9, 10), 10, 11), 11, 12), 12, 13)
+            sea c122_0 = z_controlada(z_controlada(z_controlada(z_controlada(z_controlada(z_controlada(z_controlada(z_controlada(z_controlada(z_controlada(z_controlada(z_controlada(z_controlada(circuito(14), 12, 13), 11, 12), 10, 11), 9, 10), 8, 9), 7, 8), 6, 7), 5, 6), 4, 5), 3, 4), 2, 3), 1, 2), 0, 1)
+            si verdadero {
+                sea mutable mejor = reloj_transcurrido(temporizador())
+                sea mutable fallos: Entero32 = 0
+                sea mutable i: Entero32 = 0
+                mientras i < 3 {
+                    reiniciar(r)
+                    aplicar(r, c103_4)
+                    sea t0 = temporizador()
+                    aplicar(r, c121_0)
+                    sea d = reloj_transcurrido(t0)
+                    si i == 0 || d < mejor {
+                        mejor = d
+                    }
+                    aplicar(r, c122_0)
+                    aplicar(r, c104_7)
+                    si medir_todo(r) != 0 {
+                        fallos = fallos + 1
+                    }
+                    i = i + 1
+                }
+                informe = informe + "monomial | 14 | CZ en cadena | 13 | " + texto(mejor) + "\n"
+                si fallos == 0 {
+                    escribir("n = 14, CZ en cadena: exacto\n")
+                } sino {
+                    escribir("n = 14, CZ en cadena: NO volvio a 0 en " + texto(fallos) + " de 3\n")
+                }
+            }
+            sea c123_0 = intercambiar(intercambiar(intercambiar(intercambiar(intercambiar(intercambiar(intercambiar(circuito(14), 0, 1), 2, 3), 4, 5), 6, 7), 8, 9), 10, 11), 12, 13)
+            sea c124_0 = intercambiar(intercambiar(intercambiar(intercambiar(intercambiar(intercambiar(intercambiar(circuito(14), 12, 13), 10, 11), 8, 9), 6, 7), 4, 5), 2, 3), 0, 1)
+            si verdadero {
+                sea mutable mejor = reloj_transcurrido(temporizador())
+                sea mutable fallos: Entero32 = 0
+                sea mutable i: Entero32 = 0
+                mientras i < 3 {
+                    reiniciar(r)
+                    aplicar(r, c103_4)
+                    sea t0 = temporizador()
+                    aplicar(r, c123_0)
+                    sea d = reloj_transcurrido(t0)
+                    si i == 0 || d < mejor {
+                        mejor = d
+                    }
+                    aplicar(r, c124_0)
+                    aplicar(r, c104_7)
+                    si medir_todo(r) != 0 {
+                        fallos = fallos + 1
+                    }
+                    i = i + 1
+                }
+                informe = informe + "monomial | 14 | SWAP por pares | 7 | " + texto(mejor) + "\n"
+                si fallos == 0 {
+                    escribir("n = 14, SWAP por pares: exacto\n")
+                } sino {
+                    escribir("n = 14, SWAP por pares: NO volvio a 0 en " + texto(fallos) + " de 3\n")
+                }
+            }
+            sea c125_0 = toffoli(toffoli(toffoli(toffoli(toffoli(toffoli(toffoli(toffoli(toffoli(toffoli(toffoli(toffoli(circuito(14), 0, 1, 2), 1, 2, 3), 2, 3, 4), 3, 4, 5), 4, 5, 6), 5, 6, 7), 6, 7, 8), 7, 8, 9), 8, 9, 10), 9, 10, 11), 10, 11, 12), 11, 12, 13)
+            sea c126_0 = toffoli(toffoli(toffoli(toffoli(toffoli(toffoli(toffoli(toffoli(toffoli(toffoli(toffoli(toffoli(circuito(14), 11, 12, 13), 10, 11, 12), 9, 10, 11), 8, 9, 10), 7, 8, 9), 6, 7, 8), 5, 6, 7), 4, 5, 6), 3, 4, 5), 2, 3, 4), 1, 2, 3), 0, 1, 2)
+            si verdadero {
+                sea mutable mejor = reloj_transcurrido(temporizador())
+                sea mutable fallos: Entero32 = 0
+                sea mutable i: Entero32 = 0
+                mientras i < 3 {
+                    reiniciar(r)
+                    aplicar(r, c103_4)
+                    sea t0 = temporizador()
+                    aplicar(r, c125_0)
+                    sea d = reloj_transcurrido(t0)
+                    si i == 0 || d < mejor {
+                        mejor = d
+                    }
+                    aplicar(r, c126_0)
+                    aplicar(r, c104_7)
+                    si medir_todo(r) != 0 {
+                        fallos = fallos + 1
+                    }
+                    i = i + 1
+                }
+                informe = informe + "monomial | 14 | Toffoli en cadena | 12 | " + texto(mejor) + "\n"
+                si fallos == 0 {
+                    escribir("n = 14, Toffoli en cadena: exacto\n")
+                } sino {
+                    escribir("n = 14, Toffoli en cadena: NO volvio a 0 en " + texto(fallos) + " de 3\n")
+                }
+            }
+            sea c127_0 = hadamard(hadamard(hadamard(hadamard(hadamard(hadamard(hadamard(hadamard(hadamard(hadamard(hadamard(hadamard(hadamard(hadamard(circuito(14), 0), 1), 2), 3), 4), 5), 6), 7), 8), 9), 10), 11), 12), 13)
+            sea c128_0 = hadamard(hadamard(hadamard(hadamard(hadamard(hadamard(hadamard(hadamard(hadamard(hadamard(hadamard(hadamard(hadamard(hadamard(circuito(14), 13), 12), 11), 10), 9), 8), 7), 6), 5), 4), 3), 2), 1), 0)
+            si verdadero {
+                sea mutable mejor = reloj_transcurrido(temporizador())
+                sea mutable fallos: Entero32 = 0
+                sea mutable i: Entero32 = 0
+                mientras i < 3 {
+                    reiniciar(r)
+                    aplicar(r, c103_4)
+                    sea t0 = temporizador()
+                    aplicar(r, c127_0)
+                    sea d = reloj_transcurrido(t0)
+                    si i == 0 || d < mejor {
+                        mejor = d
+                    }
+                    aplicar(r, c128_0)
+                    aplicar(r, c104_7)
+                    si medir_todo(r) != 0 {
+                        fallos = fallos + 1
+                    }
+                    i = i + 1
+                }
+                informe = informe + "dos entradas | 14 | H en todos | 14 | " + texto(mejor) + "\n"
+                si fallos == 0 {
+                    escribir("n = 14, H en todos: exacto\n")
+                } sino {
+                    escribir("n = 14, H en todos: NO volvio a 0 en " + texto(fallos) + " de 3\n")
+                }
+            }
+            sea c129_0 = raiz_x(raiz_x(raiz_x(raiz_x(raiz_x(raiz_x(raiz_x(raiz_x(raiz_x(raiz_x(raiz_x(raiz_x(raiz_x(raiz_x(circuito(14), 0), 1), 2), 3), 4), 5), 6), 7), 8), 9), 10), 11), 12), 13)
+            sea c130_0 = raiz_x(raiz_x(raiz_x(raiz_x(raiz_x(raiz_x(raiz_x(raiz_x(raiz_x(raiz_x(raiz_x(raiz_x(raiz_x(raiz_x(raiz_x(raiz_x(circuito(14), 13), 13), 13), 12), 12), 12), 11), 11), 11), 10), 10), 10), 9), 9), 9), 8)
+            sea c130_1 = raiz_x(raiz_x(raiz_x(raiz_x(raiz_x(raiz_x(raiz_x(raiz_x(raiz_x(raiz_x(raiz_x(raiz_x(raiz_x(raiz_x(raiz_x(raiz_x(c130_0, 8), 8), 7), 7), 7), 6), 6), 6), 5), 5), 5), 4), 4), 4), 3), 3)
+            sea c130_2 = raiz_x(raiz_x(raiz_x(raiz_x(raiz_x(raiz_x(raiz_x(raiz_x(raiz_x(raiz_x(c130_1, 3), 2), 2), 2), 1), 1), 1), 0), 0), 0)
+            si verdadero {
+                sea mutable mejor = reloj_transcurrido(temporizador())
+                sea mutable fallos: Entero32 = 0
+                sea mutable i: Entero32 = 0
+                mientras i < 3 {
+                    reiniciar(r)
+                    aplicar(r, c103_4)
+                    sea t0 = temporizador()
+                    aplicar(r, c129_0)
+                    sea d = reloj_transcurrido(t0)
+                    si i == 0 || d < mejor {
+                        mejor = d
+                    }
+                    aplicar(r, c130_2)
+                    aplicar(r, c104_7)
+                    si medir_todo(r) != 0 {
+                        fallos = fallos + 1
+                    }
+                    i = i + 1
+                }
+                informe = informe + "dos entradas | 14 | SX en todos | 14 | " + texto(mejor) + "\n"
+                si fallos == 0 {
+                    escribir("n = 14, SX en todos: exacto\n")
+                } sino {
+                    escribir("n = 14, SX en todos: NO volvio a 0 en " + texto(fallos) + " de 3\n")
+                }
+            }
+            sea c131_0 = rotar_x(rotar_x(rotar_x(rotar_x(rotar_x(rotar_x(rotar_x(rotar_x(rotar_x(rotar_x(rotar_x(rotar_x(rotar_x(rotar_x(circuito(14), 0, 1, 8), 1, 1, 8), 2, 1, 8), 3, 1, 8), 4, 1, 8), 5, 1, 8), 6, 1, 8), 7, 1, 8), 8, 1, 8), 9, 1, 8), 10, 1, 8), 11, 1, 8), 12, 1, 8), 13, 1, 8)
+            sea c132_0 = rotar_x(rotar_x(rotar_x(rotar_x(rotar_x(rotar_x(rotar_x(rotar_x(rotar_x(rotar_x(rotar_x(rotar_x(rotar_x(rotar_x(circuito(14), 13, 31, 8), 12, 31, 8), 11, 31, 8), 10, 31, 8), 9, 31, 8), 8, 31, 8), 7, 31, 8), 6, 31, 8), 5, 31, 8), 4, 31, 8), 3, 31, 8), 2, 31, 8), 1, 31, 8), 0, 31, 8)
+            si verdadero {
+                sea mutable mejor = reloj_transcurrido(temporizador())
+                sea mutable fallos: Entero32 = 0
+                sea mutable i: Entero32 = 0
+                mientras i < 3 {
+                    reiniciar(r)
+                    aplicar(r, c103_4)
+                    sea t0 = temporizador()
+                    aplicar(r, c131_0)
+                    sea d = reloj_transcurrido(t0)
+                    si i == 0 || d < mejor {
+                        mejor = d
+                    }
+                    aplicar(r, c132_0)
+                    aplicar(r, c104_7)
+                    si medir_todo(r) != 0 {
+                        fallos = fallos + 1
+                    }
+                    i = i + 1
+                }
+                informe = informe + "dos entradas | 14 | Rx pi/8 en todos | 14 | " + texto(mejor) + "\n"
+                si fallos == 0 {
+                    escribir("n = 14, Rx pi/8 en todos: exacto\n")
+                } sino {
+                    escribir("n = 14, Rx pi/8 en todos: NO volvio a 0 en " + texto(fallos) + " de 3\n")
+                }
+            }
+            sea c133_0 = rotar_y(rotar_y(rotar_y(rotar_y(rotar_y(rotar_y(rotar_y(rotar_y(rotar_y(rotar_y(rotar_y(rotar_y(rotar_y(rotar_y(circuito(14), 0, 1, 8), 1, 1, 8), 2, 1, 8), 3, 1, 8), 4, 1, 8), 5, 1, 8), 6, 1, 8), 7, 1, 8), 8, 1, 8), 9, 1, 8), 10, 1, 8), 11, 1, 8), 12, 1, 8), 13, 1, 8)
+            sea c134_0 = rotar_y(rotar_y(rotar_y(rotar_y(rotar_y(rotar_y(rotar_y(rotar_y(rotar_y(rotar_y(rotar_y(rotar_y(rotar_y(rotar_y(circuito(14), 13, 31, 8), 12, 31, 8), 11, 31, 8), 10, 31, 8), 9, 31, 8), 8, 31, 8), 7, 31, 8), 6, 31, 8), 5, 31, 8), 4, 31, 8), 3, 31, 8), 2, 31, 8), 1, 31, 8), 0, 31, 8)
+            si verdadero {
+                sea mutable mejor = reloj_transcurrido(temporizador())
+                sea mutable fallos: Entero32 = 0
+                sea mutable i: Entero32 = 0
+                mientras i < 3 {
+                    reiniciar(r)
+                    aplicar(r, c103_4)
+                    sea t0 = temporizador()
+                    aplicar(r, c133_0)
+                    sea d = reloj_transcurrido(t0)
+                    si i == 0 || d < mejor {
+                        mejor = d
+                    }
+                    aplicar(r, c134_0)
+                    aplicar(r, c104_7)
+                    si medir_todo(r) != 0 {
+                        fallos = fallos + 1
+                    }
+                    i = i + 1
+                }
+                informe = informe + "dos entradas | 14 | Ry pi/8 en todos | 14 | " + texto(mejor) + "\n"
+                si fallos == 0 {
+                    escribir("n = 14, Ry pi/8 en todos: exacto\n")
+                } sino {
+                    escribir("n = 14, Ry pi/8 en todos: NO volvio a 0 en " + texto(fallos) + " de 3\n")
+                }
+            }
+            sea c135_0 = rotar_y(rotar_y(rotar_y(rotar_y(rotar_y(rotar_y(rotar_y(rotar_y(rotar_y(rotar_y(rotar_y(rotar_y(rotar_y(rotar_y(circuito(14), 0, 1, 64), 1, 1, 64), 2, 1, 64), 3, 1, 64), 4, 1, 64), 5, 1, 64), 6, 1, 64), 7, 1, 64), 8, 1, 64), 9, 1, 64), 10, 1, 64), 11, 1, 64), 12, 1, 64), 13, 1, 64)
+            sea c136_0 = rotar_y(rotar_y(rotar_y(rotar_y(rotar_y(rotar_y(rotar_y(rotar_y(rotar_y(rotar_y(rotar_y(rotar_y(rotar_y(rotar_y(circuito(14), 13, 255, 64), 12, 255, 64), 11, 255, 64), 10, 255, 64), 9, 255, 64), 8, 255, 64), 7, 255, 64), 6, 255, 64), 5, 255, 64), 4, 255, 64), 3, 255, 64), 2, 255, 64), 1, 255, 64), 0, 255, 64)
+            si verdadero {
+                sea mutable mejor = reloj_transcurrido(temporizador())
+                sea mutable fallos: Entero32 = 0
+                sea mutable i: Entero32 = 0
+                mientras i < 3 {
+                    reiniciar(r)
+                    aplicar(r, c103_4)
+                    sea t0 = temporizador()
+                    aplicar(r, c135_0)
+                    sea d = reloj_transcurrido(t0)
+                    si i == 0 || d < mejor {
+                        mejor = d
+                    }
+                    aplicar(r, c136_0)
+                    aplicar(r, c104_7)
+                    si medir_todo(r) != 0 {
+                        fallos = fallos + 1
+                    }
+                    i = i + 1
+                }
+                informe = informe + "dos entradas | 14 | Ry pi/64 en todos | 14 | " + texto(mejor) + "\n"
+                si fallos == 0 {
+                    escribir("n = 14, Ry pi/64 en todos: exacto\n")
+                } sino {
+                    escribir("n = 14, Ry pi/64 en todos: NO volvio a 0 en " + texto(fallos) + " de 3\n")
+                }
+            }
+        }
+    }
+
+    si todo || es(parte, "algoritmos") {
+        si verdadero {
+            sea t0 = temporizador()
+            sea m: Entero128 = qft(8)
+            sea d = reloj_transcurrido(t0)
+            informe = informe + "algoritmo | 8 | qft(8) | - | " + texto(d) + "\n"
+            si entero128_operador(m) == 8 && entero128_a(m) >= 0 && entero128_a(m) < 256 {
+                escribir("qft(8): resultado dentro de 0..255\n")
+            } sino {
+                escribir("qft(8): " + valor(m) + "\n")
+            }
+        }
+        si verdadero {
+            sea t0 = temporizador()
+            sea m: Entero128 = qft(10)
+            sea d = reloj_transcurrido(t0)
+            informe = informe + "algoritmo | 10 | qft(10) | - | " + texto(d) + "\n"
+            si entero128_operador(m) == 8 && entero128_a(m) >= 0 && entero128_a(m) < 1024 {
+                escribir("qft(10): resultado dentro de 0..1023\n")
+            } sino {
+                escribir("qft(10): " + valor(m) + "\n")
+            }
+        }
+        si verdadero {
+            sea t0 = temporizador()
+            sea m: Entero128 = qft(12)
+            sea d = reloj_transcurrido(t0)
+            informe = informe + "algoritmo | 12 | qft(12) | - | " + texto(d) + "\n"
+            si entero128_operador(m) == 8 && entero128_a(m) >= 0 && entero128_a(m) < 4096 {
+                escribir("qft(12): resultado dentro de 0..4095\n")
+            } sino {
+                escribir("qft(12): " + valor(m) + "\n")
+            }
+        }
+        si verdadero {
+            sea t0 = temporizador()
+            sea m: Entero128 = qft(14)
+            sea d = reloj_transcurrido(t0)
+            informe = informe + "algoritmo | 14 | qft(14) | - | " + texto(d) + "\n"
+            si entero128_operador(m) == 8 && entero128_a(m) >= 0 && entero128_a(m) < 16384 {
+                escribir("qft(14): resultado dentro de 0..16383\n")
+            } sino {
+                escribir("qft(14): " + valor(m) + "\n")
+            }
+        }
+        si verdadero {
+            sea t0 = temporizador()
+            sea m: Entero128 = shor(7, 15)
+            sea d = reloj_transcurrido(t0)
+            informe = informe + "algoritmo | - | shor(7, 15) | - | " + texto(d) + "\n"
+            escribir("shor(7, 15) = " + valor(m) + "\n")
+        }
+        si verdadero {
+            sea t0 = temporizador()
+            sea m: Entero128 = shor(2, 21)
+            sea d = reloj_transcurrido(t0)
+            informe = informe + "algoritmo | - | shor(2, 21) | - | " + texto(d) + "\n"
+            escribir("shor(2, 21) = " + valor(m) + "\n")
+        }
+        si verdadero {
+            sea t0 = temporizador()
+            sea m: Entero128 = shor(11, 15)
+            sea d = reloj_transcurrido(t0)
+            informe = informe + "algoritmo | - | shor(11, 15) | - | " + texto(d) + "\n"
+            escribir("shor(11, 15) = " + valor(m) + "\n")
+        }
+        si verdadero {
+            sea t0 = temporizador()
+            sea m: Entero128 = grover(256, multiplo_de_4)
+            sea d = reloj_transcurrido(t0)
+            informe = informe + "algoritmo | 8 | grover(256, multiplo_de_4) | - | " + texto(d) + "\n"
+            si entero128_operador(m) == 8 && multiplo_de_4(entero128_a(m)) && entero128_a(m) < 256 {
+                escribir("grover(256, multiplo_de_4): salio una solucion\n")
+            } sino {
+                escribir("grover(256, multiplo_de_4): NO salio una solucion, " + valor(m) + "\n")
+            }
+        }
+        si verdadero {
+            sea t0 = temporizador()
+            sea m: Entero128 = grover(1024, multiplo_de_4)
+            sea d = reloj_transcurrido(t0)
+            informe = informe + "algoritmo | 10 | grover(1024, multiplo_de_4) | - | " + texto(d) + "\n"
+            si entero128_operador(m) == 8 && multiplo_de_4(entero128_a(m)) && entero128_a(m) < 1024 {
+                escribir("grover(1024, multiplo_de_4): salio una solucion\n")
+            } sino {
+                escribir("grover(1024, multiplo_de_4): NO salio una solucion, " + valor(m) + "\n")
+            }
+        }
+        si verdadero {
+            sea t0 = temporizador()
+            sea m: Entero128 = grover(4096, multiplo_de_4)
+            sea d = reloj_transcurrido(t0)
+            informe = informe + "algoritmo | 12 | grover(4096, multiplo_de_4) | - | " + texto(d) + "\n"
+            si entero128_operador(m) == 8 && multiplo_de_4(entero128_a(m)) && entero128_a(m) < 4096 {
+                escribir("grover(4096, multiplo_de_4): salio una solucion\n")
+            } sino {
+                escribir("grover(4096, multiplo_de_4): NO salio una solucion, " + valor(m) + "\n")
+            }
+        }
+        si verdadero {
+            sea t0 = temporizador()
+            sea m: Entero128 = grover(16384, multiplo_de_4)
+            sea d = reloj_transcurrido(t0)
+            informe = informe + "algoritmo | 14 | grover(16384, multiplo_de_4) | - | " + texto(d) + "\n"
+            si entero128_operador(m) == 8 && multiplo_de_4(entero128_a(m)) && entero128_a(m) < 16384 {
+                escribir("grover(16384, multiplo_de_4): salio una solucion\n")
+            } sino {
+                escribir("grover(16384, multiplo_de_4): NO salio una solucion, " + valor(m) + "\n")
+            }
+        }
+        si verdadero {
+            sea t0 = temporizador()
+            sea m: Entero128 = deutsch_jozsa(8, bit_bajo)
+            sea d = reloj_transcurrido(t0)
+            informe = informe + "algoritmo | - | deutsch_jozsa(8, bit_bajo) | - | " + texto(d) + "\n"
+            escribir("deutsch_jozsa(8, bit_bajo) = " + valor(m) + "\n")
+        }
+        si verdadero {
+            sea t0 = temporizador()
+            sea m: Entero128 = bernstein_vazirani(8, producto_pares)
+            sea d = reloj_transcurrido(t0)
+            informe = informe + "algoritmo | - | bernstein_vazirani(8, producto_pares) | - | " + texto(d) + "\n"
+            escribir("bernstein_vazirani(8, producto_pares) = " + valor(m) + "\n")
+        }
+        si verdadero {
+            sea t0 = temporizador()
+            sea m: Entero128 = deutsch_jozsa(10, bit_bajo)
+            sea d = reloj_transcurrido(t0)
+            informe = informe + "algoritmo | - | deutsch_jozsa(10, bit_bajo) | - | " + texto(d) + "\n"
+            escribir("deutsch_jozsa(10, bit_bajo) = " + valor(m) + "\n")
+        }
+        si verdadero {
+            sea t0 = temporizador()
+            sea m: Entero128 = bernstein_vazirani(10, producto_pares)
+            sea d = reloj_transcurrido(t0)
+            informe = informe + "algoritmo | - | bernstein_vazirani(10, producto_pares) | - | " + texto(d) + "\n"
+            escribir("bernstein_vazirani(10, producto_pares) = " + valor(m) + "\n")
+        }
+        si verdadero {
+            sea t0 = temporizador()
+            sea m: Entero128 = deutsch_jozsa(12, bit_bajo)
+            sea d = reloj_transcurrido(t0)
+            informe = informe + "algoritmo | - | deutsch_jozsa(12, bit_bajo) | - | " + texto(d) + "\n"
+            escribir("deutsch_jozsa(12, bit_bajo) = " + valor(m) + "\n")
+        }
+        si verdadero {
+            sea t0 = temporizador()
+            sea m: Entero128 = bernstein_vazirani(12, producto_pares)
+            sea d = reloj_transcurrido(t0)
+            informe = informe + "algoritmo | - | bernstein_vazirani(12, producto_pares) | - | " + texto(d) + "\n"
+            escribir("bernstein_vazirani(12, producto_pares) = " + valor(m) + "\n")
+        }
+        si verdadero {
+            sea t0 = temporizador()
+            sea m: Entero128 = deutsch_jozsa(14, bit_bajo)
+            sea d = reloj_transcurrido(t0)
+            informe = informe + "algoritmo | - | deutsch_jozsa(14, bit_bajo) | - | " + texto(d) + "\n"
+            escribir("deutsch_jozsa(14, bit_bajo) = " + valor(m) + "\n")
+        }
+        si verdadero {
+            sea t0 = temporizador()
+            sea m: Entero128 = bernstein_vazirani(14, producto_pares)
+            sea d = reloj_transcurrido(t0)
+            informe = informe + "algoritmo | - | bernstein_vazirani(14, producto_pares) | - | " + texto(d) + "\n"
+            escribir("bernstein_vazirani(14, producto_pares) = " + valor(m) + "\n")
+        }
+    }
+
+    si todo || es(parte, "medicion") {
+        si verdadero {
+            sea c137_0 = fase_t(fase_t(fase_t(fase_t(fase_t(fase_t(fase_t(fase_t(hadamard(hadamard(hadamard(hadamard(hadamard(hadamard(hadamard(hadamard(circuito(8), 0), 1), 2), 3), 4), 5), 6), 7), 0), 1), 2), 3), 4), 5), 6), 7)
+            sea c137_1 = no_controlado(fase_t(fase_t(fase_t(fase_t(hadamard(hadamard(hadamard(hadamard(no_controlado(no_controlado(no_controlado(no_controlado(no_controlado(no_controlado(no_controlado(c137_0, 0, 1), 1, 2), 2, 3), 3, 4), 4, 5), 5, 6), 6, 7), 0), 2), 4), 6), 1), 3), 5), 7), 1, 0)
+            sea c137_2 = hadamard(hadamard(hadamard(hadamard(no_controlado(no_controlado(no_controlado(no_controlado(no_controlado(no_controlado(c137_1, 2, 1), 3, 2), 4, 3), 5, 4), 6, 5), 7, 6), 1), 3), 5), 7)
+            sea r = registro_cuantico(8)
+            si verdadero {
+                reiniciar(r)
+                aplicar(r, c137_2)
+                sea t0 = temporizador()
+                sea v = medir_todo(r)
+                sea d = reloj_transcurrido(t0)
+                informe = informe + "medicion | 8 | medir_todo | - | " + texto(d) + "\n"
+            }
+            si verdadero {
+                reiniciar(r)
+                aplicar(r, c137_2)
+                sea t0 = temporizador()
+                sea v = medir(r, 0)
+                sea d = reloj_transcurrido(t0)
+                informe = informe + "medicion | 8 | medir qubit 0 | - | " + texto(d) + "\n"
+            }
+            si verdadero {
+                reiniciar(r)
+                aplicar(r, c137_2)
+                sea t0 = temporizador()
+                sea v = muestras(r, 1000)
+                sea d = reloj_transcurrido(t0)
+                informe = informe + "medicion | 8 | muestras 1000 | - | " + texto(d) + "\n"
+            }
+        }
+        escribir("n = 8, medicion: hecha\n")
+        si verdadero {
+            sea c138_0 = fase_t(fase_t(fase_t(fase_t(fase_t(fase_t(hadamard(hadamard(hadamard(hadamard(hadamard(hadamard(hadamard(hadamard(hadamard(hadamard(circuito(10), 0), 1), 2), 3), 4), 5), 6), 7), 8), 9), 0), 1), 2), 3), 4), 5)
+            sea c138_1 = hadamard(hadamard(hadamard(no_controlado(no_controlado(no_controlado(no_controlado(no_controlado(no_controlado(no_controlado(no_controlado(no_controlado(fase_t(fase_t(fase_t(fase_t(c138_0, 6), 7), 8), 9), 0, 1), 1, 2), 2, 3), 3, 4), 4, 5), 5, 6), 6, 7), 7, 8), 8, 9), 0), 2), 4)
+            sea c138_2 = no_controlado(no_controlado(no_controlado(no_controlado(no_controlado(no_controlado(no_controlado(no_controlado(no_controlado(fase_t(fase_t(fase_t(fase_t(fase_t(hadamard(hadamard(c138_1, 6), 8), 1), 3), 5), 7), 9), 1, 0), 2, 1), 3, 2), 4, 3), 5, 4), 6, 5), 7, 6), 8, 7), 9, 8)
+            sea c138_3 = hadamard(hadamard(hadamard(hadamard(hadamard(c138_2, 1), 3), 5), 7), 9)
+            sea r = registro_cuantico(10)
+            si verdadero {
+                reiniciar(r)
+                aplicar(r, c138_3)
+                sea t0 = temporizador()
+                sea v = medir_todo(r)
+                sea d = reloj_transcurrido(t0)
+                informe = informe + "medicion | 10 | medir_todo | - | " + texto(d) + "\n"
+            }
+            si verdadero {
+                reiniciar(r)
+                aplicar(r, c138_3)
+                sea t0 = temporizador()
+                sea v = medir(r, 0)
+                sea d = reloj_transcurrido(t0)
+                informe = informe + "medicion | 10 | medir qubit 0 | - | " + texto(d) + "\n"
+            }
+            si verdadero {
+                reiniciar(r)
+                aplicar(r, c138_3)
+                sea t0 = temporizador()
+                sea v = muestras(r, 1000)
+                sea d = reloj_transcurrido(t0)
+                informe = informe + "medicion | 10 | muestras 1000 | - | " + texto(d) + "\n"
+            }
+        }
+        escribir("n = 10, medicion: hecha\n")
+        si verdadero {
+            sea c139_0 = fase_t(fase_t(fase_t(fase_t(hadamard(hadamard(hadamard(hadamard(hadamard(hadamard(hadamard(hadamard(hadamard(hadamard(hadamard(hadamard(circuito(12), 0), 1), 2), 3), 4), 5), 6), 7), 8), 9), 10), 11), 0), 1), 2), 3)
+            sea c139_1 = no_controlado(no_controlado(no_controlado(no_controlado(no_controlado(no_controlado(no_controlado(no_controlado(fase_t(fase_t(fase_t(fase_t(fase_t(fase_t(fase_t(fase_t(c139_0, 4), 5), 6), 7), 8), 9), 10), 11), 0, 1), 1, 2), 2, 3), 3, 4), 4, 5), 5, 6), 6, 7), 7, 8)
+            sea c139_2 = no_controlado(fase_t(fase_t(fase_t(fase_t(fase_t(fase_t(hadamard(hadamard(hadamard(hadamard(hadamard(hadamard(no_controlado(no_controlado(no_controlado(c139_1, 8, 9), 9, 10), 10, 11), 0), 2), 4), 6), 8), 10), 1), 3), 5), 7), 9), 11), 1, 0)
+            sea c139_3 = hadamard(hadamard(hadamard(hadamard(hadamard(hadamard(no_controlado(no_controlado(no_controlado(no_controlado(no_controlado(no_controlado(no_controlado(no_controlado(no_controlado(no_controlado(c139_2, 2, 1), 3, 2), 4, 3), 5, 4), 6, 5), 7, 6), 8, 7), 9, 8), 10, 9), 11, 10), 1), 3), 5), 7), 9), 11)
+            sea r = registro_cuantico(12)
+            si verdadero {
+                reiniciar(r)
+                aplicar(r, c139_3)
+                sea t0 = temporizador()
+                sea v = medir_todo(r)
+                sea d = reloj_transcurrido(t0)
+                informe = informe + "medicion | 12 | medir_todo | - | " + texto(d) + "\n"
+            }
+            si verdadero {
+                reiniciar(r)
+                aplicar(r, c139_3)
+                sea t0 = temporizador()
+                sea v = medir(r, 0)
+                sea d = reloj_transcurrido(t0)
+                informe = informe + "medicion | 12 | medir qubit 0 | - | " + texto(d) + "\n"
+            }
+            si verdadero {
+                reiniciar(r)
+                aplicar(r, c139_3)
+                sea t0 = temporizador()
+                sea v = muestras(r, 1000)
+                sea d = reloj_transcurrido(t0)
+                informe = informe + "medicion | 12 | muestras 1000 | - | " + texto(d) + "\n"
+            }
+        }
+        escribir("n = 12, medicion: hecha\n")
+        si verdadero {
+            sea c140_0 = fase_t(fase_t(hadamard(hadamard(hadamard(hadamard(hadamard(hadamard(hadamard(hadamard(hadamard(hadamard(hadamard(hadamard(hadamard(hadamard(circuito(14), 0), 1), 2), 3), 4), 5), 6), 7), 8), 9), 10), 11), 12), 13), 0), 1)
+            sea c140_1 = no_controlado(no_controlado(no_controlado(no_controlado(fase_t(fase_t(fase_t(fase_t(fase_t(fase_t(fase_t(fase_t(fase_t(fase_t(fase_t(fase_t(c140_0, 2), 3), 4), 5), 6), 7), 8), 9), 10), 11), 12), 13), 0, 1), 1, 2), 2, 3), 3, 4)
+            sea c140_2 = hadamard(hadamard(hadamard(hadamard(hadamard(hadamard(hadamard(no_controlado(no_controlado(no_controlado(no_controlado(no_controlado(no_controlado(no_controlado(no_controlado(no_controlado(c140_1, 4, 5), 5, 6), 6, 7), 7, 8), 8, 9), 9, 10), 10, 11), 11, 12), 12, 13), 0), 2), 4), 6), 8), 10), 12)
+            sea c140_3 = no_controlado(no_controlado(no_controlado(no_controlado(no_controlado(no_controlado(no_controlado(no_controlado(no_controlado(fase_t(fase_t(fase_t(fase_t(fase_t(fase_t(fase_t(c140_2, 1), 3), 5), 7), 9), 11), 13), 1, 0), 2, 1), 3, 2), 4, 3), 5, 4), 6, 5), 7, 6), 8, 7), 9, 8)
+            sea c140_4 = hadamard(hadamard(hadamard(hadamard(hadamard(hadamard(hadamard(no_controlado(no_controlado(no_controlado(no_controlado(c140_3, 10, 9), 11, 10), 12, 11), 13, 12), 1), 3), 5), 7), 9), 11), 13)
+            sea r = registro_cuantico(14)
+            si verdadero {
+                reiniciar(r)
+                aplicar(r, c140_4)
+                sea t0 = temporizador()
+                sea v = medir_todo(r)
+                sea d = reloj_transcurrido(t0)
+                informe = informe + "medicion | 14 | medir_todo | - | " + texto(d) + "\n"
+            }
+            si verdadero {
+                reiniciar(r)
+                aplicar(r, c140_4)
+                sea t0 = temporizador()
+                sea v = medir(r, 0)
+                sea d = reloj_transcurrido(t0)
+                informe = informe + "medicion | 14 | medir qubit 0 | - | " + texto(d) + "\n"
+            }
+            si verdadero {
+                reiniciar(r)
+                aplicar(r, c140_4)
+                sea t0 = temporizador()
+                sea v = muestras(r, 1000)
+                sea d = reloj_transcurrido(t0)
+                informe = informe + "medicion | 14 | muestras 1000 | - | " + texto(d) + "\n"
+            }
+        }
+        escribir("n = 14, medicion: hecha\n")
+    }
+
+    escribir_archivo("metricas.txt", informe, longitud(informe))
+    salir(0)
+}

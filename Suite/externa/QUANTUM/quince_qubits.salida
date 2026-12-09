@@ -1,0 +1,7 @@
+constante, siempre falso: 1
+constante, siempre verdadero: 1
+balanceada, bit mas bajo: 0
+balanceada, bit 14: 0
+s = 21845: 21845
+s = 32767: 32767
+s = 16385: 16385

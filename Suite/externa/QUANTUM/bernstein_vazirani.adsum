@@ -1,0 +1,63 @@
+#español
+
+/*
+    bernstein_vazirani(n, f) encuentra con UNA consulta la cadena secreta
+    s de una funcion f(x) = s.x mod 2 (la paridad de los bits que x
+    comparte con s). Un programa clasico necesita n consultas. El
+    resultado es seguro, no probable.
+
+    Cinco cadenas secretas de 4 bits. Cada funcion se escribe con sus
+    bits a la vista, y lo esperado es la cadena con que se escribio.
+*/
+
+// Escribe la etiqueta y el resultado del algoritmo: su valor si es un
+// VALOR (operador 8), o "sin valor" y el operador si no lo es.
+funcion mostrar(etiqueta: Texto, m: Entero128): Vacio {
+    si entero128_operador(m) == 8 {
+        escribir(etiqueta + " " + texto(entero128_a(m)) + "\n")
+    } sino {
+        escribir(etiqueta + " sin valor, operador " + texto(entero128_operador(m)) + "\n")
+    }
+}
+
+// 1 si x tiene encendido el bit de ese peso (1, 2, 4, 8...), 0 si no.
+funcion bit(x: Entero32, peso: Entero32): Entero32 {
+    si x % (2 * peso) >= peso {
+        retornar 1
+    }
+    retornar 0
+}
+
+// s = 11 (1011 en binario).
+funcion producto_11(x: Entero32): Booleano {
+    retornar (bit(x, 1) + bit(x, 2) + bit(x, 8)) % 2 == 1
+}
+
+// s = 1 (0001 en binario).
+funcion producto_1(x: Entero32): Booleano {
+    retornar (bit(x, 1)) % 2 == 1
+}
+
+// s = 8 (1000 en binario).
+funcion producto_8(x: Entero32): Booleano {
+    retornar (bit(x, 8)) % 2 == 1
+}
+
+// s = 15 (1111 en binario).
+funcion producto_15(x: Entero32): Booleano {
+    retornar (bit(x, 1) + bit(x, 2) + bit(x, 4) + bit(x, 8)) % 2 == 1
+}
+
+// s = 0 (0000 en binario).
+funcion producto_0(x: Entero32): Booleano {
+    retornar falso
+}
+
+funcion principal(): Vacio {
+    mostrar("s = 11:", bernstein_vazirani(4, producto_11))
+    mostrar("s = 1:", bernstein_vazirani(4, producto_1))
+    mostrar("s = 8:", bernstein_vazirani(4, producto_8))
+    mostrar("s = 15:", bernstein_vazirani(4, producto_15))
+    mostrar("s = 0:", bernstein_vazirani(4, producto_0))
+    salir(0)
+}

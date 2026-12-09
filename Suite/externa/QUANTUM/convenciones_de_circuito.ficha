@@ -1,0 +1,1 @@
+{"descripcion": "Circuito: el qubit 0 es el bit más significativo, el objetivo va al final y las puertas se aplican de dentro hacia fuera", "espec": "Convenciones de circuito: orden de bits de medir_todo, posición del objetivo y orden de aplicación"}

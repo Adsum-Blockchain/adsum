@@ -1,0 +1,4 @@
+{
+    "descripcion": "Shor da el período de a^x mod N",
+    "espec": "SHOR_SPEC: shor(a, N) es el menor r > 0 con a^r mod N = 1"
+}

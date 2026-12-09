@@ -1,0 +1,87 @@
+n = 8, X en todos: exacto
+n = 8, Y en todos: exacto
+n = 8, Z en todos: exacto
+n = 8, S en todos: exacto
+n = 8, T en todos: exacto
+n = 8, Rz pi/16 en todos: exacto
+n = 8, Rz pi/1024 en todos: exacto
+n = 8, CNOT en cadena: exacto
+n = 8, CZ en cadena: exacto
+n = 8, SWAP por pares: exacto
+n = 8, Toffoli en cadena: exacto
+n = 8, H en todos: exacto
+n = 8, SX en todos: exacto
+n = 8, Rx pi/8 en todos: exacto
+n = 8, Ry pi/8 en todos: exacto
+n = 8, Ry pi/64 en todos: exacto
+n = 10, X en todos: exacto
+n = 10, Y en todos: exacto
+n = 10, Z en todos: exacto
+n = 10, S en todos: exacto
+n = 10, T en todos: exacto
+n = 10, Rz pi/16 en todos: exacto
+n = 10, Rz pi/1024 en todos: exacto
+n = 10, CNOT en cadena: exacto
+n = 10, CZ en cadena: exacto
+n = 10, SWAP por pares: exacto
+n = 10, Toffoli en cadena: exacto
+n = 10, H en todos: exacto
+n = 10, SX en todos: exacto
+n = 10, Rx pi/8 en todos: exacto
+n = 10, Ry pi/8 en todos: exacto
+n = 10, Ry pi/64 en todos: exacto
+n = 12, X en todos: exacto
+n = 12, Y en todos: exacto
+n = 12, Z en todos: exacto
+n = 12, S en todos: exacto
+n = 12, T en todos: exacto
+n = 12, Rz pi/16 en todos: exacto
+n = 12, Rz pi/1024 en todos: exacto
+n = 12, CNOT en cadena: exacto
+n = 12, CZ en cadena: exacto
+n = 12, SWAP por pares: exacto
+n = 12, Toffoli en cadena: exacto
+n = 12, H en todos: exacto
+n = 12, SX en todos: exacto
+n = 12, Rx pi/8 en todos: exacto
+n = 12, Ry pi/8 en todos: exacto
+n = 12, Ry pi/64 en todos: exacto
+n = 14, X en todos: exacto
+n = 14, Y en todos: exacto
+n = 14, Z en todos: exacto
+n = 14, S en todos: exacto
+n = 14, T en todos: exacto
+n = 14, Rz pi/16 en todos: exacto
+n = 14, Rz pi/1024 en todos: exacto
+n = 14, CNOT en cadena: exacto
+n = 14, CZ en cadena: exacto
+n = 14, SWAP por pares: exacto
+n = 14, Toffoli en cadena: exacto
+n = 14, H en todos: exacto
+n = 14, SX en todos: exacto
+n = 14, Rx pi/8 en todos: exacto
+n = 14, Ry pi/8 en todos: exacto
+n = 14, Ry pi/64 en todos: exacto
+qft(8): resultado dentro de 0..255
+qft(10): resultado dentro de 0..1023
+qft(12): resultado dentro de 0..4095
+qft(14): resultado dentro de 0..16383
+shor(7, 15) = 4
+shor(2, 21) = 6
+shor(11, 15) = 2
+grover(256, multiplo_de_4): salio una solucion
+grover(1024, multiplo_de_4): salio una solucion
+grover(4096, multiplo_de_4): salio una solucion
+grover(16384, multiplo_de_4): salio una solucion
+deutsch_jozsa(8, bit_bajo) = 0
+bernstein_vazirani(8, producto_pares) = 85
+deutsch_jozsa(10, bit_bajo) = 0
+bernstein_vazirani(10, producto_pares) = 341
+deutsch_jozsa(12, bit_bajo) = 0
+bernstein_vazirani(12, producto_pares) = 1365
+deutsch_jozsa(14, bit_bajo) = 0
+bernstein_vazirani(14, producto_pares) = 5461
+n = 8, medicion: hecha
+n = 10, medicion: hecha
+n = 12, medicion: hecha
+n = 14, medicion: hecha

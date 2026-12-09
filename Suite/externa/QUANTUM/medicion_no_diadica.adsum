@@ -1,0 +1,46 @@
+#español
+
+/*
+    Medición de amplitudes compuestas: estados cuyos pesos no se
+    reducen a ℤ[√2] ni al anillo diádico, medidos con el azar fijado en
+    la ficha. Cada línea es una medición completa (ejecutar) y lo que
+    escribe es el índice que elige la referencia, register_spec con
+    composite_spec.real_sample_index, con los mismos valores de azar.
+
+    1-2. Ry(2π/5) en |0⟩: P(0) = cos²(π/5) = (3 + √5)/8.
+    3-4. Rx(π/15) en |0⟩: P(0) = cos²(π/30).
+    5-6. H en el qubit 0 y Ry(4π/15) en el 1.
+    7.   Ry(2π/5) con un azar que sigue los bits de P(0): las fronteras
+         cortan el intervalo y la medición pide varias tandas.
+
+    Q, el mcm de las partes impares de los denominadores, es 15.
+*/
+
+funcion mostrar(m: Entero128): Vacio {
+    si entero128_operador(m) == 8 {
+        escribir(texto(entero128_a(m)) + "\n")
+    } sino {
+        escribir("sin valor, operador " + texto(entero128_operador(m)) + "\n")
+    }
+}
+
+funcion principal(): Vacio {
+    sea a = rotar_y(circuito(1), 0, 2, 5)
+    sea b = rotar_x(circuito(1), 0, 1, 15)
+    sea c = rotar_y(hadamard(circuito(2), 0), 1, 4, 15)
+    escribir("Ry(2pi/5), medicion 1: ")
+    mostrar(ejecutar(a))
+    escribir("Ry(2pi/5), medicion 2: ")
+    mostrar(ejecutar(a))
+    escribir("Rx(pi/15), medicion 1: ")
+    mostrar(ejecutar(b))
+    escribir("Rx(pi/15), medicion 2: ")
+    mostrar(ejecutar(b))
+    escribir("H y Ry(4pi/15), medicion 1: ")
+    mostrar(ejecutar(c))
+    escribir("H y Ry(4pi/15), medicion 2: ")
+    mostrar(ejecutar(c))
+    escribir("Ry(2pi/5), al borde de una frontera: ")
+    mostrar(ejecutar(a))
+    salir(0)
+}

@@ -1,0 +1,72 @@
+#español
+
+/*
+    grover(N, f) busca un x menor que N con f(x) verdadero.
+
+    Cuando las soluciones son exactamente la cuarta parte de las entradas,
+    una sola iteracion de Grover deja TODA la probabilidad en las
+    soluciones: el resultado es seguro, no probable.
+
+      - N = 4 con una solucion: cada una de las cuatro posiciones. La
+        respuesta es esa posicion, siempre.
+      - N = 16 con cuatro soluciones (los x que terminan en 01 en
+        binario: 1, 5, 9 y 13) y N = 64 con dieciseis (los multiplos de
+        4): la medicion elige una de ellas al azar, asi que el programa
+        no escribe cual salio, sino si lo que salio ES una solucion.
+*/
+
+// Escribe la etiqueta y el resultado del algoritmo: su valor si es un
+// VALOR (operador 8), o "sin valor" y el operador si no lo es.
+funcion mostrar(etiqueta: Texto, m: Entero128): Vacio {
+    si entero128_operador(m) == 8 {
+        escribir(etiqueta + " " + texto(entero128_a(m)) + "\n")
+    } sino {
+        escribir(etiqueta + " sin valor, operador " + texto(entero128_operador(m)) + "\n")
+    }
+}
+
+funcion es_0(x: Entero32): Booleano {
+    retornar x == 0
+}
+
+funcion es_1(x: Entero32): Booleano {
+    retornar x == 1
+}
+
+funcion es_2(x: Entero32): Booleano {
+    retornar x == 2
+}
+
+funcion es_3(x: Entero32): Booleano {
+    retornar x == 3
+}
+
+funcion termina_en_01(x: Entero32): Booleano {
+    retornar x % 4 == 1
+}
+
+funcion multiplo_de_4(x: Entero32): Booleano {
+    retornar x % 4 == 0
+}
+
+funcion principal(): Vacio {
+    mostrar("N = 4, solucion 0:", grover(4, es_0))
+    mostrar("N = 4, solucion 1:", grover(4, es_1))
+    mostrar("N = 4, solucion 2:", grover(4, es_2))
+    mostrar("N = 4, solucion 3:", grover(4, es_3))
+
+    sea a: Entero128 = grover(16, termina_en_01)
+    si entero128_operador(a) == 8 && termina_en_01(entero128_a(a)) {
+        escribir("N = 16, cuatro soluciones: salio una solucion\n")
+    } sino {
+        escribir("N = 16, cuatro soluciones: NO salio una solucion\n")
+    }
+
+    sea b: Entero128 = grover(64, multiplo_de_4)
+    si entero128_operador(b) == 8 && multiplo_de_4(entero128_a(b)) {
+        escribir("N = 64, dieciseis soluciones: salio una solucion\n")
+    } sino {
+        escribir("N = 64, dieciseis soluciones: NO salio una solucion\n")
+    }
+    salir(0)
+}

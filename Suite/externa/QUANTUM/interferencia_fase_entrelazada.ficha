@@ -1,0 +1,3 @@
+{
+  "descripcion": "Interferencia de fase en un estado de Bell: H(q0), CNOT, Z(q0), CNOT y H(q0) deben producir |10> (índice 2), según cálculo matricial independiente. No se aplica el inverso del circuito."
+}

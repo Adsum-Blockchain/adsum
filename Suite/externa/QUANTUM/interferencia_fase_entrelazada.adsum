@@ -1,0 +1,32 @@
+#español
+
+/*
+    Prueba de interferencia de fase en un circuito de dos qubits entrelazados.
+
+    No se aplica el inverso del circuito. La fase relativa introducida por
+    Z(q0), después del entrelazamiento, cambia la salida de la interferencia.
+
+    Convención: q0 es el bit más significativo del índice medido.
+
+    Cálculo independiente por matrices, en la base [|00>, |01>, |10>, |11>]:
+
+      |00> -- H(q0) --> (|00> + |10>)/sqrt(2)
+           -- CNOT(0,1) --> (|00> + |11>)/sqrt(2)
+           -- Z(q0) --> (|00> - |11>)/sqrt(2)
+           -- CNOT(0,1) --> (|00> - |10>)/sqrt(2)
+           -- H(q0) --> |10>
+
+    Por tanto, la probabilidad teórica es P(10)=1 y las demás son 0.
+    El resultado decimal del estado |10> en la convención indicada es 2.
+*/
+
+funcion principal(): Entero32 {
+    sea c0 = circuito(2)
+    sea c1 = hadamard(c0, 0)
+    sea c2 = no_controlado(c1, 0, 1)
+    sea c3 = pauli_z(c2, 0)
+    sea c4 = no_controlado(c3, 0, 1)
+    sea c5 = hadamard(c4, 0)
+    escribir("medicion=" + texto(ejecutar(c5)) + "\n")
+    retornar 0
+}

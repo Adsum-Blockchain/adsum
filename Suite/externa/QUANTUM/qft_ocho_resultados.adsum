@@ -1,0 +1,31 @@
+#español
+
+/*
+    qft(n) aplica la transformada cuantica de Fourier a n qubits en cero
+    y mide. El estado que deja es la superposicion uniforme: los 2^n
+    resultados son igual de probables, asi que cual sale lo decide el
+    azar de la medicion.
+
+    Esta prueba fija ese azar (clave "azar" de su ficha). La medicion
+    pide dos valores: el primero elige el valor de la amplitud, que aqui
+    es uno solo, y el segundo elige cual de los resultados que lo
+    comparten sale. Con el segundo valor de 0 a 7, qft(3) tiene que dar
+    cada uno de sus ocho resultados, en orden.
+*/
+
+funcion mostrar(m: Entero128): Vacio {
+    si entero128_operador(m) == 8 {
+        escribir(texto(entero128_a(m)) + "\n")
+    } sino {
+        escribir("sin valor, operador " + texto(entero128_operador(m)) + "\n")
+    }
+}
+
+funcion principal(): Vacio {
+    sea mutable i: Entero32 = 0
+    mientras i < 8 {
+        mostrar(qft(3))
+        i = i + 1
+    }
+    salir(0)
+}

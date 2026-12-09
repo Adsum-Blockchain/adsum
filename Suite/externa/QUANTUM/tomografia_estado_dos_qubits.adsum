@@ -1,0 +1,292 @@
+#español
+
+/*
+    Tomografía de un estado de dos qubits mediante las nueve bases de Pauli.
+
+    Estado preparado desde |00>:
+      H(q0) -> Ry(pi/3)(q1) -> CNOT(0,1)
+      -> Rz(pi/5)(q1) -> H(q1)
+
+    Se mide en ZZ, ZX, ZY, XZ, XX, XY, YZ, YX y YY, con 256
+    mediciones individuales por base.
+
+    Cada ejecución se contabiliza dentro de Adsum. A partir de los cuatro
+    conteos se calculan los dos valores marginales y la correlación de
+    cada base. En total se contrastan los 15 coeficientes de Pauli no
+    triviales de un estado de dos qubits.
+
+    Oráculo matricial independiente, base [00, 01, 10, 11]:
+      alpha00 =  0.6495836808469542 - 0.05655403507117186 i
+      alpha01 =  0.1740554226993776 - 0.21106253225864552 i
+      alpha10 =  0.6495836808469542 + 0.05655403507117186 i
+      alpha11 = -0.1740554226993776 - 0.21106253225864552 i
+
+    Los coeficientes esperados, multiplicados por 256 y redondeados, son:
+      marginales: XI=222, YI=0, ZI=0, IX=0, IY=-130, IZ=179.
+      correlaciones: ZZ=0, ZX=128, ZY=0, XZ=207, XX=0, XY=-150,
+                    YZ=75, YX=0, YY=104.
+
+    Cada estimación empírica debe quedar a no más
+    de 32 unidades de ese valor, es decir, una tolerancia de 0.125 en el
+    valor esperado normalizado. Cada base debe contener exactamente 256
+    resultados válidos.
+
+    La ficha fija exactamente los 4608 valores de azar consumidos por las
+    2304 ejecuciones. La suite compara la salida completa byte a byte,
+    el código de salida y el consumo de azar.
+*/
+
+funcion dentro_de_tolerancia(observado: Entero32, esperado: Entero32): Booleano {
+    sea diferencia = observado - esperado
+    retornar diferencia >= -32 && diferencia <= 32
+}
+
+funcion verificar_coeficientes(q0: Entero32, q1: Entero32, producto: Entero32, esperado_q0: Entero32, esperado_q1: Entero32, esperado_producto: Entero32): Booleano {
+    retornar dentro_de_tolerancia(q0, esperado_q0) &&
+             dentro_de_tolerancia(q1, esperado_q1) &&
+             dentro_de_tolerancia(producto, esperado_producto)
+}
+
+funcion principal(): Entero32 {
+    sea c0 = circuito(2)
+    sea c1 = hadamard(c0, 0)
+    sea c2 = rotar_y(c1, 1, 1, 3)
+    sea c3 = no_controlado(c2, 0, 1)
+    sea c4 = rotar_z(c3, 1, 1, 5)
+    sea base = hadamard(c4, 1)
+
+    // Las nueve bases de Pauli.
+    sea zz = base
+    sea zx = hadamard(base, 1)
+    sea zy = hadamard(rotar_z(base, 1, -1, 2), 1)
+    sea xz = hadamard(base, 0)
+    sea xx = hadamard(xz, 1)
+    sea xy = hadamard(rotar_z(xz, 1, -1, 2), 1)
+    sea yz = hadamard(rotar_z(base, 0, -1, 2), 0)
+    sea yx = hadamard(yz, 1)
+    sea yy = hadamard(rotar_z(yz, 1, -1, 2), 1)
+
+    // Base ZZ: 256 ejecuciones individuales y cuatro conteos.
+    sea mutable zz_n0: Entero32 = 0
+    sea mutable zz_n1: Entero32 = 0
+    sea mutable zz_n2: Entero32 = 0
+    sea mutable zz_n3: Entero32 = 0
+    sea mutable zz_i: Entero32 = 0
+    mientras zz_i < 256 {
+        sea zz_m = ejecutar(zz)
+        si entero128_operador(zz_m) == 8 {
+            sea zz_r = entero128_a(zz_m)
+            si zz_r == 0 { zz_n0 = zz_n0 + 1 }
+            si zz_r == 1 { zz_n1 = zz_n1 + 1 }
+            si zz_r == 2 { zz_n2 = zz_n2 + 1 }
+            si zz_r == 3 { zz_n3 = zz_n3 + 1 }
+        }
+        zz_i = zz_i + 1
+    }
+    sea zz_q0 = zz_n0 + zz_n1 - zz_n2 - zz_n3
+    sea zz_q1 = zz_n0 - zz_n1 + zz_n2 - zz_n3
+    sea zz_producto = zz_n0 - zz_n1 - zz_n2 + zz_n3
+    sea zz_total = zz_n0 + zz_n1 + zz_n2 + zz_n3
+    sea ok_zz = zz_total == 256 && verificar_coeficientes(zz_q0, zz_q1, zz_producto, 0, 179, 0)
+    escribir("ZZ=[" + texto(zz_n0) + "," + texto(zz_n1) + "," + texto(zz_n2) + "," + texto(zz_n3) + "]\n")
+
+    // Base ZX: 256 ejecuciones individuales y cuatro conteos.
+    sea mutable zx_n0: Entero32 = 0
+    sea mutable zx_n1: Entero32 = 0
+    sea mutable zx_n2: Entero32 = 0
+    sea mutable zx_n3: Entero32 = 0
+    sea mutable zx_i: Entero32 = 0
+    mientras zx_i < 256 {
+        sea zx_m = ejecutar(zx)
+        si entero128_operador(zx_m) == 8 {
+            sea zx_r = entero128_a(zx_m)
+            si zx_r == 0 { zx_n0 = zx_n0 + 1 }
+            si zx_r == 1 { zx_n1 = zx_n1 + 1 }
+            si zx_r == 2 { zx_n2 = zx_n2 + 1 }
+            si zx_r == 3 { zx_n3 = zx_n3 + 1 }
+        }
+        zx_i = zx_i + 1
+    }
+    sea zx_q0 = zx_n0 + zx_n1 - zx_n2 - zx_n3
+    sea zx_q1 = zx_n0 - zx_n1 + zx_n2 - zx_n3
+    sea zx_producto = zx_n0 - zx_n1 - zx_n2 + zx_n3
+    sea zx_total = zx_n0 + zx_n1 + zx_n2 + zx_n3
+    sea ok_zx = zx_total == 256 && verificar_coeficientes(zx_q0, zx_q1, zx_producto, 0, 0, 128)
+    escribir("ZX=[" + texto(zx_n0) + "," + texto(zx_n1) + "," + texto(zx_n2) + "," + texto(zx_n3) + "]\n")
+
+    // Base ZY: 256 ejecuciones individuales y cuatro conteos.
+    sea mutable zy_n0: Entero32 = 0
+    sea mutable zy_n1: Entero32 = 0
+    sea mutable zy_n2: Entero32 = 0
+    sea mutable zy_n3: Entero32 = 0
+    sea mutable zy_i: Entero32 = 0
+    mientras zy_i < 256 {
+        sea zy_m = ejecutar(zy)
+        si entero128_operador(zy_m) == 8 {
+            sea zy_r = entero128_a(zy_m)
+            si zy_r == 0 { zy_n0 = zy_n0 + 1 }
+            si zy_r == 1 { zy_n1 = zy_n1 + 1 }
+            si zy_r == 2 { zy_n2 = zy_n2 + 1 }
+            si zy_r == 3 { zy_n3 = zy_n3 + 1 }
+        }
+        zy_i = zy_i + 1
+    }
+    sea zy_q0 = zy_n0 + zy_n1 - zy_n2 - zy_n3
+    sea zy_q1 = zy_n0 - zy_n1 + zy_n2 - zy_n3
+    sea zy_producto = zy_n0 - zy_n1 - zy_n2 + zy_n3
+    sea zy_total = zy_n0 + zy_n1 + zy_n2 + zy_n3
+    sea ok_zy = zy_total == 256 && verificar_coeficientes(zy_q0, zy_q1, zy_producto, 0, -130, 0)
+    escribir("ZY=[" + texto(zy_n0) + "," + texto(zy_n1) + "," + texto(zy_n2) + "," + texto(zy_n3) + "]\n")
+
+    // Base XZ: 256 ejecuciones individuales y cuatro conteos.
+    sea mutable xz_n0: Entero32 = 0
+    sea mutable xz_n1: Entero32 = 0
+    sea mutable xz_n2: Entero32 = 0
+    sea mutable xz_n3: Entero32 = 0
+    sea mutable xz_i: Entero32 = 0
+    mientras xz_i < 256 {
+        sea xz_m = ejecutar(xz)
+        si entero128_operador(xz_m) == 8 {
+            sea xz_r = entero128_a(xz_m)
+            si xz_r == 0 { xz_n0 = xz_n0 + 1 }
+            si xz_r == 1 { xz_n1 = xz_n1 + 1 }
+            si xz_r == 2 { xz_n2 = xz_n2 + 1 }
+            si xz_r == 3 { xz_n3 = xz_n3 + 1 }
+        }
+        xz_i = xz_i + 1
+    }
+    sea xz_q0 = xz_n0 + xz_n1 - xz_n2 - xz_n3
+    sea xz_q1 = xz_n0 - xz_n1 + xz_n2 - xz_n3
+    sea xz_producto = xz_n0 - xz_n1 - xz_n2 + xz_n3
+    sea xz_total = xz_n0 + xz_n1 + xz_n2 + xz_n3
+    sea ok_xz = xz_total == 256 && verificar_coeficientes(xz_q0, xz_q1, xz_producto, 222, 179, 207)
+    escribir("XZ=[" + texto(xz_n0) + "," + texto(xz_n1) + "," + texto(xz_n2) + "," + texto(xz_n3) + "]\n")
+
+    // Base XX: 256 ejecuciones individuales y cuatro conteos.
+    sea mutable xx_n0: Entero32 = 0
+    sea mutable xx_n1: Entero32 = 0
+    sea mutable xx_n2: Entero32 = 0
+    sea mutable xx_n3: Entero32 = 0
+    sea mutable xx_i: Entero32 = 0
+    mientras xx_i < 256 {
+        sea xx_m = ejecutar(xx)
+        si entero128_operador(xx_m) == 8 {
+            sea xx_r = entero128_a(xx_m)
+            si xx_r == 0 { xx_n0 = xx_n0 + 1 }
+            si xx_r == 1 { xx_n1 = xx_n1 + 1 }
+            si xx_r == 2 { xx_n2 = xx_n2 + 1 }
+            si xx_r == 3 { xx_n3 = xx_n3 + 1 }
+        }
+        xx_i = xx_i + 1
+    }
+    sea xx_q0 = xx_n0 + xx_n1 - xx_n2 - xx_n3
+    sea xx_q1 = xx_n0 - xx_n1 + xx_n2 - xx_n3
+    sea xx_producto = xx_n0 - xx_n1 - xx_n2 + xx_n3
+    sea xx_total = xx_n0 + xx_n1 + xx_n2 + xx_n3
+    sea ok_xx = xx_total == 256 && verificar_coeficientes(xx_q0, xx_q1, xx_producto, 222, 0, 0)
+    escribir("XX=[" + texto(xx_n0) + "," + texto(xx_n1) + "," + texto(xx_n2) + "," + texto(xx_n3) + "]\n")
+
+    // Base XY: 256 ejecuciones individuales y cuatro conteos.
+    sea mutable xy_n0: Entero32 = 0
+    sea mutable xy_n1: Entero32 = 0
+    sea mutable xy_n2: Entero32 = 0
+    sea mutable xy_n3: Entero32 = 0
+    sea mutable xy_i: Entero32 = 0
+    mientras xy_i < 256 {
+        sea xy_m = ejecutar(xy)
+        si entero128_operador(xy_m) == 8 {
+            sea xy_r = entero128_a(xy_m)
+            si xy_r == 0 { xy_n0 = xy_n0 + 1 }
+            si xy_r == 1 { xy_n1 = xy_n1 + 1 }
+            si xy_r == 2 { xy_n2 = xy_n2 + 1 }
+            si xy_r == 3 { xy_n3 = xy_n3 + 1 }
+        }
+        xy_i = xy_i + 1
+    }
+    sea xy_q0 = xy_n0 + xy_n1 - xy_n2 - xy_n3
+    sea xy_q1 = xy_n0 - xy_n1 + xy_n2 - xy_n3
+    sea xy_producto = xy_n0 - xy_n1 - xy_n2 + xy_n3
+    sea xy_total = xy_n0 + xy_n1 + xy_n2 + xy_n3
+    sea ok_xy = xy_total == 256 && verificar_coeficientes(xy_q0, xy_q1, xy_producto, 222, -130, -150)
+    escribir("XY=[" + texto(xy_n0) + "," + texto(xy_n1) + "," + texto(xy_n2) + "," + texto(xy_n3) + "]\n")
+
+    // Base YZ: 256 ejecuciones individuales y cuatro conteos.
+    sea mutable yz_n0: Entero32 = 0
+    sea mutable yz_n1: Entero32 = 0
+    sea mutable yz_n2: Entero32 = 0
+    sea mutable yz_n3: Entero32 = 0
+    sea mutable yz_i: Entero32 = 0
+    mientras yz_i < 256 {
+        sea yz_m = ejecutar(yz)
+        si entero128_operador(yz_m) == 8 {
+            sea yz_r = entero128_a(yz_m)
+            si yz_r == 0 { yz_n0 = yz_n0 + 1 }
+            si yz_r == 1 { yz_n1 = yz_n1 + 1 }
+            si yz_r == 2 { yz_n2 = yz_n2 + 1 }
+            si yz_r == 3 { yz_n3 = yz_n3 + 1 }
+        }
+        yz_i = yz_i + 1
+    }
+    sea yz_q0 = yz_n0 + yz_n1 - yz_n2 - yz_n3
+    sea yz_q1 = yz_n0 - yz_n1 + yz_n2 - yz_n3
+    sea yz_producto = yz_n0 - yz_n1 - yz_n2 + yz_n3
+    sea yz_total = yz_n0 + yz_n1 + yz_n2 + yz_n3
+    sea ok_yz = yz_total == 256 && verificar_coeficientes(yz_q0, yz_q1, yz_producto, 0, 179, 75)
+    escribir("YZ=[" + texto(yz_n0) + "," + texto(yz_n1) + "," + texto(yz_n2) + "," + texto(yz_n3) + "]\n")
+
+    // Base YX: 256 ejecuciones individuales y cuatro conteos.
+    sea mutable yx_n0: Entero32 = 0
+    sea mutable yx_n1: Entero32 = 0
+    sea mutable yx_n2: Entero32 = 0
+    sea mutable yx_n3: Entero32 = 0
+    sea mutable yx_i: Entero32 = 0
+    mientras yx_i < 256 {
+        sea yx_m = ejecutar(yx)
+        si entero128_operador(yx_m) == 8 {
+            sea yx_r = entero128_a(yx_m)
+            si yx_r == 0 { yx_n0 = yx_n0 + 1 }
+            si yx_r == 1 { yx_n1 = yx_n1 + 1 }
+            si yx_r == 2 { yx_n2 = yx_n2 + 1 }
+            si yx_r == 3 { yx_n3 = yx_n3 + 1 }
+        }
+        yx_i = yx_i + 1
+    }
+    sea yx_q0 = yx_n0 + yx_n1 - yx_n2 - yx_n3
+    sea yx_q1 = yx_n0 - yx_n1 + yx_n2 - yx_n3
+    sea yx_producto = yx_n0 - yx_n1 - yx_n2 + yx_n3
+    sea yx_total = yx_n0 + yx_n1 + yx_n2 + yx_n3
+    sea ok_yx = yx_total == 256 && verificar_coeficientes(yx_q0, yx_q1, yx_producto, 0, 0, 0)
+    escribir("YX=[" + texto(yx_n0) + "," + texto(yx_n1) + "," + texto(yx_n2) + "," + texto(yx_n3) + "]\n")
+
+    // Base YY: 256 ejecuciones individuales y cuatro conteos.
+    sea mutable yy_n0: Entero32 = 0
+    sea mutable yy_n1: Entero32 = 0
+    sea mutable yy_n2: Entero32 = 0
+    sea mutable yy_n3: Entero32 = 0
+    sea mutable yy_i: Entero32 = 0
+    mientras yy_i < 256 {
+        sea yy_m = ejecutar(yy)
+        si entero128_operador(yy_m) == 8 {
+            sea yy_r = entero128_a(yy_m)
+            si yy_r == 0 { yy_n0 = yy_n0 + 1 }
+            si yy_r == 1 { yy_n1 = yy_n1 + 1 }
+            si yy_r == 2 { yy_n2 = yy_n2 + 1 }
+            si yy_r == 3 { yy_n3 = yy_n3 + 1 }
+        }
+        yy_i = yy_i + 1
+    }
+    sea yy_q0 = yy_n0 + yy_n1 - yy_n2 - yy_n3
+    sea yy_q1 = yy_n0 - yy_n1 + yy_n2 - yy_n3
+    sea yy_producto = yy_n0 - yy_n1 - yy_n2 + yy_n3
+    sea yy_total = yy_n0 + yy_n1 + yy_n2 + yy_n3
+    sea ok_yy = yy_total == 256 && verificar_coeficientes(yy_q0, yy_q1, yy_producto, 0, -130, 104)
+    escribir("YY=[" + texto(yy_n0) + "," + texto(yy_n1) + "," + texto(yy_n2) + "," + texto(yy_n3) + "]\n")
+
+    si ok_zz && ok_zx && ok_zy && ok_xz && ok_xx && ok_xy && ok_yz && ok_yx && ok_yy {
+        escribir("TOMOGRAFIA=VERIFICADA\n")
+        retornar 0
+    }
+
+    escribir("TOMOGRAFIA=FALLIDA\n")
+    retornar 1
+}

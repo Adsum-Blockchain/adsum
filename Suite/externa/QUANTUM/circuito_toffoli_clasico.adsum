@@ -1,0 +1,45 @@
+#español
+// Toffoli sobre los ocho estados de la base de 3 qubits: el objetivo (qubit 2)
+// cambia sólo si los dos controles (qubits 0 y 1) están en 1. El qubit 0 es
+// el bit más significativo del índice, así que |110⟩ = 6 va a |111⟩ = 7 y
+// |111⟩ = 7 vuelve a 6. Cada circuito termina en un estado de la base: se
+// mide sin depender del azar.
+funcion principal(): Entero32 {
+    sea c0_0 = circuito(3)
+    sea t0 = toffoli(c0_0, 0, 1, 2)
+    escribir("0 -> " + texto(ejecutar(t0)) + "\n")
+    sea c1_0 = circuito(3)
+    sea c1_1 = pauli_x(c1_0, 2)
+    sea t1 = toffoli(c1_1, 0, 1, 2)
+    escribir("1 -> " + texto(ejecutar(t1)) + "\n")
+    sea c2_0 = circuito(3)
+    sea c2_1 = pauli_x(c2_0, 1)
+    sea t2 = toffoli(c2_1, 0, 1, 2)
+    escribir("2 -> " + texto(ejecutar(t2)) + "\n")
+    sea c3_0 = circuito(3)
+    sea c3_1 = pauli_x(c3_0, 1)
+    sea c3_2 = pauli_x(c3_1, 2)
+    sea t3 = toffoli(c3_2, 0, 1, 2)
+    escribir("3 -> " + texto(ejecutar(t3)) + "\n")
+    sea c4_0 = circuito(3)
+    sea c4_1 = pauli_x(c4_0, 0)
+    sea t4 = toffoli(c4_1, 0, 1, 2)
+    escribir("4 -> " + texto(ejecutar(t4)) + "\n")
+    sea c5_0 = circuito(3)
+    sea c5_1 = pauli_x(c5_0, 0)
+    sea c5_2 = pauli_x(c5_1, 2)
+    sea t5 = toffoli(c5_2, 0, 1, 2)
+    escribir("5 -> " + texto(ejecutar(t5)) + "\n")
+    sea c6_0 = circuito(3)
+    sea c6_1 = pauli_x(c6_0, 0)
+    sea c6_2 = pauli_x(c6_1, 1)
+    sea t6 = toffoli(c6_2, 0, 1, 2)
+    escribir("6 -> " + texto(ejecutar(t6)) + "\n")
+    sea c7_0 = circuito(3)
+    sea c7_1 = pauli_x(c7_0, 0)
+    sea c7_2 = pauli_x(c7_1, 1)
+    sea c7_3 = pauli_x(c7_2, 2)
+    sea t7 = toffoli(c7_3, 0, 1, 2)
+    escribir("7 -> " + texto(ejecutar(t7)) + "\n")
+    retornar 0
+}

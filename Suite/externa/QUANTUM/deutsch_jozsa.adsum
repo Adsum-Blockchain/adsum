@@ -1,0 +1,65 @@
+#español
+
+/*
+    deutsch_jozsa(n, f) decide con UNA consulta si f es constante o
+    balanceada (vale 1 en la mitad exacta de las entradas). Responde 1 si
+    es constante y 0 si es balanceada. El resultado es seguro, no
+    probable: no depende del azar de la medicion.
+
+    Seis funciones de 3 bits (8 entradas): las dos constantes y cuatro
+    balanceadas. Lo esperado sale de la definicion de cada funcion.
+*/
+
+// Escribe la etiqueta y el resultado del algoritmo: su valor si es un
+// VALOR (operador 8), o "sin valor" y el operador si no lo es.
+funcion mostrar(etiqueta: Texto, m: Entero128): Vacio {
+    si entero128_operador(m) == 8 {
+        escribir(etiqueta + " " + texto(entero128_a(m)) + "\n")
+    } sino {
+        escribir(etiqueta + " sin valor, operador " + texto(entero128_operador(m)) + "\n")
+    }
+}
+
+// 1 si x tiene encendido el bit de ese peso (1, 2, 4, 8...), 0 si no.
+funcion bit(x: Entero32, peso: Entero32): Entero32 {
+    si x % (2 * peso) >= peso {
+        retornar 1
+    }
+    retornar 0
+}
+
+funcion siempre_cero(x: Entero32): Booleano {
+    retornar falso
+}
+
+funcion siempre_uno(x: Entero32): Booleano {
+    retornar verdadero
+}
+
+funcion bit_bajo(x: Entero32): Booleano {
+    retornar bit(x, 1) == 1
+}
+
+funcion bit_alto(x: Entero32): Booleano {
+    retornar bit(x, 4) == 1
+}
+
+// Paridad de los tres bits: 1 en 1, 2, 4 y 7.
+funcion paridad(x: Entero32): Booleano {
+    retornar (bit(x, 1) + bit(x, 2) + bit(x, 4)) % 2 == 1
+}
+
+// 1 en 0, 3, 5 y 6: balanceada sin ser un bit ni la paridad.
+funcion mezcla(x: Entero32): Booleano {
+    retornar x == 0 || x == 3 || x == 5 || x == 6
+}
+
+funcion principal(): Vacio {
+    mostrar("constante 0:", deutsch_jozsa(3, siempre_cero))
+    mostrar("constante 1:", deutsch_jozsa(3, siempre_uno))
+    mostrar("balanceada, bit bajo:", deutsch_jozsa(3, bit_bajo))
+    mostrar("balanceada, bit alto:", deutsch_jozsa(3, bit_alto))
+    mostrar("balanceada, paridad:", deutsch_jozsa(3, paridad))
+    mostrar("balanceada, 0 3 5 6:", deutsch_jozsa(3, mezcla))
+    salir(0)
+}
