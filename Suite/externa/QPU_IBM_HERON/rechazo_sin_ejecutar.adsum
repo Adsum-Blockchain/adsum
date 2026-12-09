@@ -1,0 +1,7 @@
+#español
+// Sin ejecutar no hay circuito que enviar.
+funcion principal(): Entero32 {
+    sea c0 = circuito(2)
+    sea c1 = hadamard(c0, 0)
+    retornar 0
+}

@@ -1,0 +1,9 @@
+#español
+// Dos ejecuciones serían dos trabajos: la QPU recibe un solo circuito.
+funcion principal(): Entero32 {
+    sea c0 = circuito(1)
+    sea c1 = hadamard(c0, 0)
+    sea r = ejecutar(c1)
+    sea s = ejecutar(c0)
+    retornar 0
+}

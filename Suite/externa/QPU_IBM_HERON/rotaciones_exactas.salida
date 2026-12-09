@@ -1,0 +1,18 @@
+OPENQASM 3.0;
+// tomas: 256
+include "stdgates.inc";
+// fase global: pi*3/8
+// ubicación final: q0=$0, q1=$1
+bit[2] c;
+rz(pi*1/2) $0;
+sx $0;
+rz(pi*4/3) $0;
+sx $0;
+rz(pi*3/4) $0;
+sx $1;
+rz(pi*7/5) $1;
+sx $1;
+rz(pi*5/4) $1;
+cz $0, $1;
+c[1] = measure $0;
+c[0] = measure $1;

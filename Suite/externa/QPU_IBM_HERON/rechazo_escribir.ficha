@@ -1,0 +1,5 @@
+{
+  "descripcion": "Compilando para la QPU, escribir no es cuántico: se rechaza en su línea",
+  "destino": "ibm_heron",
+  "compila": false
+}

@@ -1,0 +1,4 @@
+{
+  "descripcion": "Bell en Heron: H y CNOT pasan a rz, sx y cz exactos, con su fase global, y las 1000 tomas van en el archivo",
+  "destino": "ibm_heron"
+}

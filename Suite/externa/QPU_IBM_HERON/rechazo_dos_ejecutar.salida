@@ -1,0 +1,2 @@
+Error. Compilando para ibm_heron, el programa ejecuta un circuito más de una vez: un programa para una QPU lleva un solo circuito.
+  --> rechazo_dos_ejecutar.adsum:7

@@ -1,0 +1,5 @@
+{
+  "descripcion": "Un programa para la QPU lleva un solo circuito: el segundo ejecutar se rechaza en su línea",
+  "destino": "ibm_heron",
+  "compila": false
+}

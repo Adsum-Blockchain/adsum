@@ -1,0 +1,5 @@
+{
+  "descripcion": "Un programa para la QPU que no ejecuta ningún circuito se rechaza",
+  "destino": "ibm_heron",
+  "compila": false
+}

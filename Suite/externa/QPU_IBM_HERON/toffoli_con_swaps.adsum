@@ -1,0 +1,12 @@
+#español
+// Toffoli sobre |110⟩ en un chip en línea de 5 qubits: las cz entre qubits
+// no vecinos se ubican con SWAP, y la medición lee cada qubit lógico donde
+// quedó.
+funcion principal(): Entero32 {
+    sea c0 = circuito(3)
+    sea c1 = pauli_x(c0, 0)
+    sea c2 = pauli_x(c1, 1)
+    sea c3 = toffoli(c2, 0, 1, 2)
+    sea r = ejecutar_muestras(c3, 100)
+    retornar 0
+}

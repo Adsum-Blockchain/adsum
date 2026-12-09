@@ -1,0 +1,12 @@
+#español
+// La QPU no llama funciones del programa.
+funcion doble(n: Entero32): Entero32 {
+    retornar n + n
+}
+
+funcion principal(): Entero32 {
+    sea c0 = circuito(1)
+    sea c1 = hadamard(c0, 0)
+    sea r = ejecutar(c1)
+    retornar 0
+}

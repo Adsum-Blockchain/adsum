@@ -1,0 +1,10 @@
+#español
+// ejecutar (sin muestras) es una sola toma.
+funcion principal(): Entero32 {
+    sea c0 = circuito(3)
+    sea c1 = hadamard(c0, 0)
+    sea c2 = no_controlado(c1, 0, 1)
+    sea c3 = no_controlado(c2, 1, 2)
+    sea r = ejecutar(c3)
+    retornar 0
+}

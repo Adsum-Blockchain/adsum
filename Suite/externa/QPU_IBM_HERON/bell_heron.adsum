@@ -1,0 +1,10 @@
+#español
+// Estado de Bell compilado para IBM Heron: el resultado es un programa
+// OpenQASM 3, no un binario.
+funcion principal(): Entero32 {
+    sea c0 = circuito(2)
+    sea c1 = hadamard(c0, 0)
+    sea c2 = no_controlado(c1, 0, 1)
+    sea r = ejecutar_muestras(c2, 1000)
+    retornar 0
+}

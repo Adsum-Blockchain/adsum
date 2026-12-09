@@ -1,0 +1,4 @@
+{
+  "descripcion": "Toffoli en un chip en línea: el qubit 0 y el 2 no son vecinos, así que se mueven con SWAP y la medición sigue a cada qubit",
+  "destino": "ibm_heron"
+}

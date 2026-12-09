@@ -1,0 +1,5 @@
+{
+  "descripcion": "Un programa para la QPU tiene solo su función principal: otra función se rechaza en su línea",
+  "destino": "ibm_heron",
+  "compila": false
+}

@@ -1,0 +1,9 @@
+#español
+// A la QPU solo viaja el circuito: escribir no tiene dónde ejecutarse.
+funcion principal(): Entero32 {
+    sea c0 = circuito(1)
+    sea c1 = hadamard(c0, 0)
+    sea r = ejecutar(c1)
+    escribir("hola\n")
+    retornar 0
+}

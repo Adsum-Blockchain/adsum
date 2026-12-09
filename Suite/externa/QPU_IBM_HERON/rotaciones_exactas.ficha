@@ -1,0 +1,4 @@
+{
+  "descripcion": "Rotaciones π/3, 2π/5 y −π/4 en Heron: cada ángulo sale como fracción exacta de π, nunca como decimal",
+  "destino": "ibm_heron"
+}

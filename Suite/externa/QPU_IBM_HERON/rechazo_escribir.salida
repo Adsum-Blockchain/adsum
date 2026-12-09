@@ -1,0 +1,2 @@
+Error. Compilando para ibm_heron, a la máquina solo viaja el circuito cuántico, y esta línea no es cuántica. Un programa para una QPU tiene solo su función principal: declara circuitos, ejecuta uno de ellos una vez y retorna un número.
+  --> rechazo_escribir.adsum:7

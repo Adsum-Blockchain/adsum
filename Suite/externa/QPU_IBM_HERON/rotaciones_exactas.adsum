@@ -1,0 +1,14 @@
+#español
+// Rotaciones con ángulos no diádicos: en el archivo cada ángulo es pi*p/q
+// exacto, y las rz seguidas se juntan.
+funcion principal(): Entero32 {
+    sea c0 = circuito(2)
+    sea c1 = rotar_x(c0, 0, 1, 3)
+    sea c2 = rotar_y(c1, 1, 2, 5)
+    sea c3 = rotar_z(c2, 0, -1, 4)
+    sea c4 = fase_t(c3, 1)
+    sea c5 = fase_s(c4, 0)
+    sea c6 = z_controlada(c5, 0, 1)
+    sea r = ejecutar_muestras(c6, 256)
+    retornar 0
+}

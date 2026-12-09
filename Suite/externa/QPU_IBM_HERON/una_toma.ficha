@@ -1,0 +1,4 @@
+{
+  "descripcion": "ejecutar compila con una sola toma: GHZ de 3 qubits",
+  "destino": "ibm_heron"
+}
