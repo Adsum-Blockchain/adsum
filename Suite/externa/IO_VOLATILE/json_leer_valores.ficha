@@ -1,0 +1,3 @@
+{
+    "descripcion": "JSON: textos, enteros con sus extremos, booleanos, null y objetos anidados se leen como dice el documento"
+}

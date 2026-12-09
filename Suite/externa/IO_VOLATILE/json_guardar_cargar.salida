@@ -1,0 +1,6 @@
+1. guardar 1, nombre Adsum, lista[2] 30, ok si
+2. guardar 1, longitud 3, [0] 10
+3. a = 7
+4. archivo que no existe: existe no
+5. JSON cortado: existe no
+6. carpeta que no existe: guardar 0

@@ -1,0 +1,6 @@
+1. enlazar 0, y el mismo puerto otra vez: falla
+2. enviados 7 6 10 3 bytes
+3. llegan 7 [primero.........]
+3. llegan 6 [añ€::::::::::]
+4. llegan 4 [0123------------]
+4. llegan 3 [fin+++++++++++++]

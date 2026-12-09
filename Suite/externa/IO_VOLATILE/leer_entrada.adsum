@@ -1,0 +1,18 @@
+#español
+
+/*
+    leer() devuelve la linea que llega por la entrada estandar, sin el
+    salto de linea del final. Cuando ya no queda nada devuelve el texto
+    vacio.
+
+    La ficha le entrega una linea con tildes: "canción número 1" (16
+    caracteres, 18 bytes en UTF-8).
+*/
+
+funcion principal(): Vacio {
+    sea linea: Texto = leer()
+    escribir("leido: [" + linea + "], " + texto(longitud(linea)) + " bytes\n")
+    sea otra: Texto = leer()
+    escribir("cuando no queda nada: [" + otra + "], " + texto(longitud(otra)) + " bytes\n")
+    salir(0)
+}

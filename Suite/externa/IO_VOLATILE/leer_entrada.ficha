@@ -1,0 +1,4 @@
+{
+    "descripcion": "leer: devuelve la línea de la entrada estándar sin el salto final, y vacío cuando no queda nada",
+    "entrada": "canción número 1\n"
+}

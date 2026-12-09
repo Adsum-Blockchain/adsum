@@ -1,0 +1,42 @@
+#español
+
+/*
+    json_guardar escribe un valor JSON en un archivo y json_cargar lo lee.
+    La prueba corre en una carpeta vacia.
+
+    1. Guardar un documento y cargarlo: se leen los mismos valores.
+    2. Guardar solo una parte del documento (el array) y cargarla.
+    3. Cargar un archivo escrito a mano con saltos de linea y espacios
+       alrededor.
+    4. Cargar un archivo que no existe: el valor no existe.
+    5. Cargar un archivo con JSON cortado: el valor no existe.
+    6. Guardar en una carpeta que no existe: devuelve 0.
+*/
+
+funcion sn(b: Booleano): Texto {
+    si b { retornar "si" }
+    retornar "no"
+}
+
+funcion principal(): Vacio {
+    sea v: ValorJSON = texto_a_json("{\"nombre\": \"Adsum\", \"lista\": [10, 20, 30], \"ok\": true}")
+    sea g1: Entero32 = json_guardar(v, "doc.json")
+    sea c1: ValorJSON = json_cargar("doc.json")
+    escribir("1. guardar " + texto(g1) + ", nombre " + json_extraer_texto(json_buscar_clave(c1, "nombre")) + ", lista[2] " + texto(json_extraer_entero(json_indice_array(json_buscar_clave(c1, "lista"), 2))) + ", ok " + sn(json_extraer_booleano(json_buscar_clave(c1, "ok"))) + "\n")
+
+    sea g2: Entero32 = json_guardar(json_buscar_clave(v, "lista"), "lista.json")
+    sea c2: ValorJSON = json_cargar("lista.json")
+    escribir("2. guardar " + texto(g2) + ", longitud " + texto(json_longitud_array(c2)) + ", [0] " + texto(json_extraer_entero(json_indice_array(c2, 0))) + "\n")
+
+    sea a_mano: Texto = "\n  { \"a\" :\n 7 }\n\n"
+    sea w3: Entero32 = escribir_archivo("mano.json", a_mano, longitud(a_mano))
+    escribir("3. a = " + texto(json_extraer_entero(json_buscar_clave(json_cargar("mano.json"), "a"))) + "\n")
+
+    escribir("4. archivo que no existe: existe " + sn(json_existe(json_cargar("no_esta.json"))) + "\n")
+
+    sea w5: Entero32 = escribir_archivo("cortado.json", "[1, 2", 5)
+    escribir("5. JSON cortado: existe " + sn(json_existe(json_cargar("cortado.json"))) + "\n")
+
+    escribir("6. carpeta que no existe: guardar " + texto(json_guardar(v, "no/existe/doc.json")) + "\n")
+    salir(0)
+}

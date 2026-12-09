@@ -1,0 +1,55 @@
+#español
+
+/*
+    UDP dentro de la misma maquina: el programa abre dos sockets, enlaza
+    uno al puerto 47811 y desde el otro le envia datagramas a 127.0.0.1.
+
+    La direccion IP es un Entero32 con los bytes en orden de red:
+    127.0.0.1 es 16777343 (1*16777216 + 0*65536 + 0*256 + 127).
+
+    1. Enlazar el receptor da 0. Enlazar OTRO socket al mismo puerto falla
+       (numero negativo): el puerto ya esta ocupado.
+    2. Se envian cuatro datagramas; udp_enviar devuelve los bytes de cada
+       uno. El segundo lleva tildes y euro: 6 bytes en UTF-8.
+    3. Llegan en el mismo orden. udp_recibir devuelve cuantos bytes
+       llegaron y los escribe al principio del bufer; el resto del bufer
+       queda como estaba.
+    4. El tercer datagrama tiene 10 bytes y se recibe con maximo 4: llegan
+       los 4 primeros y el resto se pierde, no aparece en el siguiente.
+
+    Cada bufer se escribe con un relleno distinto a proposito: dos textos
+    literales iguales comparten la misma memoria.
+*/
+
+funcion principal(): Vacio {
+    sea receptor: Entero32 = udp_crear()
+    sea emisor: Entero32 = udp_crear()
+    sea otro: Entero32 = udp_crear()
+    sea e1: Entero32 = udp_enlazar(receptor, 47811)
+    sea e2: Entero32 = udp_enlazar(otro, 47811)
+    si e2 < 0 { escribir("1. enlazar " + texto(e1) + ", y el mismo puerto otra vez: falla\n") } sino { escribir("1. enlazar " + texto(e1) + ", y el mismo puerto otra vez: " + texto(e2) + "\n") }
+
+    sea s1: Entero32 = udp_enviar(emisor, "primero", 7, 16777343, 47811)
+    sea s2: Entero32 = udp_enviar(emisor, "añ€", 6, 16777343, 47811)
+    sea s3: Entero32 = udp_enviar(emisor, "0123456789", 10, 16777343, 47811)
+    sea s4: Entero32 = udp_enviar(emisor, "fin", 3, 16777343, 47811)
+    escribir("2. enviados " + texto(s1) + " " + texto(s2) + " " + texto(s3) + " " + texto(s4) + " bytes\n")
+
+    sea a: Texto = "................"
+    sea n1: Entero32 = udp_recibir(receptor, a, 16)
+    escribir("3. llegan " + texto(n1) + " [" + a + "]\n")
+    sea b: Texto = "::::::::::::::::"
+    sea n2: Entero32 = udp_recibir(receptor, b, 16)
+    escribir("3. llegan " + texto(n2) + " [" + b + "]\n")
+    sea c: Texto = "----------------"
+    sea n3: Entero32 = udp_recibir(receptor, c, 4)
+    escribir("4. llegan " + texto(n3) + " [" + c + "]\n")
+    sea d: Texto = "++++++++++++++++"
+    sea n4: Entero32 = udp_recibir(receptor, d, 16)
+    escribir("4. llegan " + texto(n4) + " [" + d + "]\n")
+
+    cerrar_socket(receptor)
+    cerrar_socket(emisor)
+    cerrar_socket(otro)
+    salir(0)
+}

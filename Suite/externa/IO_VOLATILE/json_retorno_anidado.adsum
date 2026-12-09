@@ -1,0 +1,25 @@
+#español
+funcion crear_fila(): ValorJSON {
+    sea a: ValorJSON = texto_a_json("[]")
+    sea b: ValorJSON = json_append_array(a, texto_a_json("3"))
+    sea c: ValorJSON = json_append_array(b, texto_a_json("5"))
+    retornar c
+}
+funcion crear_matriz(): ValorJSON {
+    sea filas: ValorJSON = texto_a_json("[]")
+    sea fila: ValorJSON = crear_fila()
+    sea resultado: ValorJSON = json_append_array(filas, fila)
+    retornar resultado
+}
+funcion principal(): Entero32 {
+    sea matriz: ValorJSON = crear_matriz()
+    sea fila: ValorJSON = json_indice_array(matriz, 0)
+    sea tres: Texto = json_a_texto(json_indice_array(fila, 0))
+    sea cinco: Texto = json_a_texto(json_indice_array(fila, 1))
+    si json_longitud_array(matriz) == 1 && json_longitud_array(fila) == 2 && tres == "3" && cinco == "5" {
+        escribir("OK\n")
+        retornar 0
+    }
+    escribir("FALLO\n")
+    retornar 1
+}

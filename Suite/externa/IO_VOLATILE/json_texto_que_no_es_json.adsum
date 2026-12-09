@@ -1,0 +1,22 @@
+#español
+
+/*
+    Un texto que no es JSON no produce un valor: json_existe da falso y el
+    programa sigue.
+
+    Cinco textos que el modulo json de Python tambien rechaza.
+*/
+
+funcion sn(b: Booleano): Texto {
+    si b { retornar "si" }
+    retornar "no"
+}
+
+funcion principal(): Vacio {
+    escribir("texto vacio: existe " + sn(json_existe(texto_a_json(""))) + "\n")
+    escribir("llave sin cerrar: existe " + sn(json_existe(texto_a_json("{"))) + "\n")
+    escribir("array sin cerrar: existe " + sn(json_existe(texto_a_json("[1, 2"))) + "\n")
+    escribir("una palabra: existe " + sn(json_existe(texto_a_json("hola"))) + "\n")
+    escribir("sobra texto despues: existe " + sn(json_existe(texto_a_json("{\"a\": 1} sobra"))) + "\n")
+    salir(0)
+}

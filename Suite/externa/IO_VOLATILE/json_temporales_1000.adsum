@@ -1,0 +1,23 @@
+#español
+funcion fabricar(n: Entero32): Entero32 {
+    sea base: ValorJSON = texto_a_json("[]")
+    sea uno: ValorJSON = json_append_array(base, texto_a_json(texto(n)))
+    sea dos: ValorJSON = json_append_array(uno, texto_a_json(texto(n + 1)))
+    sea x: Entero32 = json_extraer_entero(json_indice_array(dos, 0))
+    sea y: Entero32 = json_extraer_entero(json_indice_array(dos, 1))
+    retornar x + y
+}
+funcion principal(): Entero32 {
+    sea mutable i: Entero32 = 0
+    sea mutable suma: Entero32 = 0
+    mientras i < 1000 {
+        suma = suma + fabricar(i)
+        i = i + 1
+    }
+    si i == 1000 && suma == 1000000 {
+        escribir("OK\n")
+        retornar 0
+    }
+    escribir("FALLO " + texto(suma) + "\n")
+    retornar 1
+}

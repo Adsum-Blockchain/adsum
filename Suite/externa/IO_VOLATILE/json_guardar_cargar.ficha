@@ -1,0 +1,3 @@
+{
+    "descripcion": "JSON: lo guardado en un archivo se carga igual, y un archivo ausente o cortado no da un valor"
+}

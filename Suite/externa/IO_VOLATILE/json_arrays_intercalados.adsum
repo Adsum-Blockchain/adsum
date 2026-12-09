@@ -1,0 +1,31 @@
+#español
+funcion principal(): Entero32 {
+    sea mutable a: ValorJSON = texto_a_json("[]")
+    sea mutable b: ValorJSON = texto_a_json("[]")
+    sea mutable c: ValorJSON = texto_a_json("[]")
+    sea mutable i: Entero32 = 0
+    sea mutable sa: Entero32 = 0
+    sea mutable sb: Entero32 = 0
+    sea mutable sc: Entero32 = 0
+    mientras i < 64 {
+        a = json_append_array(a, texto_a_json(texto(i)))
+        b = json_append_array(b, texto_a_json(texto(i + 100)))
+        c = json_append_array(c, texto_a_json(texto(i + 200)))
+        i = i + 1
+    }
+    i = 0
+    mientras i < 64 {
+        sa = sa + json_extraer_entero(json_indice_array(a, i))
+        sb = sb + json_extraer_entero(json_indice_array(b, i))
+        sc = sc + json_extraer_entero(json_indice_array(c, i))
+        i = i + 1
+    }
+    si json_longitud_array(a) == 64 && json_longitud_array(b) == 64 && json_longitud_array(c) == 64 {
+        si sa == 2016 && sb == 8416 && sc == 14816 {
+            escribir("OK\n")
+            retornar 0
+        }
+    }
+    escribir("FALLO\n")
+    retornar 1
+}

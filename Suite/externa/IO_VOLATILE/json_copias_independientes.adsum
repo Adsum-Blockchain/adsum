@@ -1,0 +1,17 @@
+#español
+funcion principal(): Entero32 {
+    sea base: ValorJSON = texto_a_json("[]")
+    sea uno: ValorJSON = json_append_array(base, texto_a_json("11"))
+    sea dos: ValorJSON = json_append_array(base, texto_a_json("22"))
+    sea tbase: Texto = json_a_texto(base)
+    sea tuno: Texto = json_a_texto(json_indice_array(uno, 0))
+    sea tdos: Texto = json_a_texto(json_indice_array(dos, 0))
+    si json_longitud_array(base) == 0 && json_longitud_array(uno) == 1 && json_longitud_array(dos) == 1 {
+        si tbase == "[]" && tuno == "11" && tdos == "22" {
+            escribir("OK\n")
+            retornar 0
+        }
+    }
+    escribir("FALLO\n")
+    retornar 1
+}

@@ -1,0 +1,17 @@
+existe el documento: si
+nombre: Adsum
+version: 205
+ver: 7
+eco: version
+negativo: -17
+maximo: 2147483647
+minimo: -2147483648
+activo: si
+apagado: no
+nada: existe si, es nulo si
+no_esta: existe no, es nulo no
+x en el primer nivel: existe no
+dentro.x: 1
+dentro.y: dos
+dentro como JSON: {"x": 1, "y": "dos"}
+frase: año ñandú "cita" barra \ fin

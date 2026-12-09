@@ -1,0 +1,3 @@
+{
+  "descripcion": "Dos arrays derivados de una misma base conservan contenidos independientes; se valida serialización y longitud."
+}

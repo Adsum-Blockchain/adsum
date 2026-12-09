@@ -1,0 +1,5 @@
+servidor: enlazar 0, escuchar 0
+cliente: conectado
+servidor: conexion aceptada
+cliente envia 4 bytes y el servidor lee [ping]
+servidor responde 5 bytes y el cliente recibe [pong!]

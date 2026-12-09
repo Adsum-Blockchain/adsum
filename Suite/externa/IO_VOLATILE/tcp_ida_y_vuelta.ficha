@@ -1,0 +1,3 @@
+{
+    "descripcion": "TCP en 127.0.0.1: el programa escucha, se conecta a sí mismo y cruza un mensaje en cada sentido"
+}

@@ -1,0 +1,32 @@
+#español
+
+/*
+    Pedirle a un valor JSON algo que no es: el programa no se cae y recibe
+    el valor neutro.
+
+      - el entero de un texto es 0;
+      - el texto de un entero es el texto vacio;
+      - el booleano de un entero es falso;
+      - la longitud de algo que no es un array es 0;
+      - buscar un campo o un indice donde no hay objeto ni array no existe.
+*/
+
+funcion sn(b: Booleano): Texto {
+    si b { retornar "si" }
+    retornar "no"
+}
+
+funcion principal(): Vacio {
+    sea v: ValorJSON = texto_a_json("{\"texto\": \"hola\", \"numero\": 5}")
+    sea t: ValorJSON = json_buscar_clave(v, "texto")
+    sea n: ValorJSON = json_buscar_clave(v, "numero")
+    escribir("entero de un texto: " + texto(json_extraer_entero(t)) + "\n")
+    escribir("texto de un entero: [" + json_extraer_texto(n) + "]\n")
+    escribir("booleano de un entero: " + sn(json_extraer_booleano(n)) + "\n")
+    escribir("longitud de un objeto: " + texto(json_longitud_array(v)) + "\n")
+    escribir("longitud de un entero: " + texto(json_longitud_array(n)) + "\n")
+    escribir("indice 0 de un objeto: existe " + sn(json_existe(json_indice_array(v, 0))) + "\n")
+    escribir("campo de un entero: existe " + sn(json_existe(json_buscar_clave(n, "texto"))) + "\n")
+    escribir("agregar a un objeto: existe " + sn(json_existe(json_append_array(v, texto_a_json("1")))) + "\n")
+    salir(0)
+}

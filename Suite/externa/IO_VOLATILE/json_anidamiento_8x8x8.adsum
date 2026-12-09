@@ -1,0 +1,43 @@
+#español
+funcion principal(): Entero32 {
+    sea mutable cubo: ValorJSON = texto_a_json("[]")
+    sea mutable x: Entero32 = 0
+    sea mutable suma: Entero32 = 0
+    mientras x < 8 {
+        sea mutable plano: ValorJSON = texto_a_json("[]")
+        sea mutable y: Entero32 = 0
+        mientras y < 8 {
+            sea mutable fila: ValorJSON = texto_a_json("[]")
+            sea mutable z: Entero32 = 0
+            mientras z < 8 {
+                fila = json_append_array(fila, texto_a_json(texto(x * 64 + y * 8 + z)))
+                z = z + 1
+            }
+            plano = json_append_array(plano, fila)
+            y = y + 1
+        }
+        cubo = json_append_array(cubo, plano)
+        x = x + 1
+    }
+    x = 0
+    mientras x < 8 {
+        sea plano_lectura: ValorJSON = json_indice_array(cubo, x)
+        sea mutable y2: Entero32 = 0
+        mientras y2 < 8 {
+            sea fila_lectura: ValorJSON = json_indice_array(plano_lectura, y2)
+            sea mutable z2: Entero32 = 0
+            mientras z2 < 8 {
+                suma = suma + json_extraer_entero(json_indice_array(fila_lectura, z2))
+                z2 = z2 + 1
+            }
+            y2 = y2 + 1
+        }
+        x = x + 1
+    }
+    si json_longitud_array(cubo) == 8 && suma == 130816 {
+        escribir("OK\n")
+        retornar 0
+    }
+    escribir("FALLO\n")
+    retornar 1
+}

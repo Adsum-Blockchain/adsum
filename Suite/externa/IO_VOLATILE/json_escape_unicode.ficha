@@ -1,0 +1,3 @@
+{
+    "descripcion": "JSON: los caracteres escritos como \\uXXXX se leen como el carácter (RFC 8259)"
+}

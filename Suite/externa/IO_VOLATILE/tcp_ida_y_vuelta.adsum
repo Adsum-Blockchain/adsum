@@ -1,0 +1,44 @@
+#español
+
+/*
+    TCP dentro de la misma maquina: el programa es servidor y cliente a la
+    vez. Abre un socket, lo enlaza al puerto 47812 y lo pone a escuchar;
+    despues se conecta a ese puerto en 127.0.0.1 (16777343, con los bytes
+    en orden de red), acepta la conexion y cruza un mensaje en cada
+    sentido.
+
+    Lo que se envia es lo que tiene que llegar: "ping" del cliente al
+    servidor (4 bytes) y "pong!" del servidor al cliente (5 bytes).
+
+    Si el cliente no logra conectarse el programa lo dice y termina, sin
+    quedarse esperando.
+*/
+
+funcion principal(): Vacio {
+    sea servidor: Entero32 = crear_socket()
+    sea enlazado: Entero32 = enlazar_socket(servidor, 47812)
+    sea escucha: Entero32 = escuchar_socket(servidor, 4)
+    escribir("servidor: enlazar " + texto(enlazado) + ", escuchar " + texto(escucha) + "\n")
+
+    sea cliente: Entero32 = conectar_tcp(16777343, 47812)
+    si cliente > 0 {
+        escribir("cliente: conectado\n")
+        sea atendido: Entero32 = aceptar_socket(servidor)
+        si atendido > 0 { escribir("servidor: conexion aceptada\n") } sino { escribir("servidor: no acepto la conexion\n") }
+
+        sea enviados: Entero32 = enviar_tcp(cliente, "ping", 4)
+        sea pedido: Texto = leer_socket(atendido, 1024, 500)
+        escribir("cliente envia " + texto(enviados) + " bytes y el servidor lee [" + pedido + "]\n")
+
+        sea escritos: Entero32 = escribir_socket(atendido, "pong!", 5)
+        sea respuesta: Texto = recibir_tcp(cliente)
+        escribir("servidor responde " + texto(escritos) + " bytes y el cliente recibe [" + respuesta + "]\n")
+
+        cerrar_tcp(cliente)
+        cerrar_socket(atendido)
+    } sino {
+        escribir("cliente: no pudo conectarse al puerto 47812\n")
+    }
+    cerrar_socket(servidor)
+    salir(0)
+}

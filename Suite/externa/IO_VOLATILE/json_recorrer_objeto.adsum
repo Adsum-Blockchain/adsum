@@ -1,0 +1,30 @@
+#español
+
+/*
+    Recorrer un objeto JSON sin conocer sus campos.
+
+    json_clave_por_indice(objeto, i) devuelve el nombre del campo numero i,
+    en el orden del documento, y deja de existir cuando se acaban. Con ese
+    nombre, json_buscar_clave da el valor.
+
+    El objeto tiene cuatro campos de cuatro tipos: numero, array, objeto y
+    texto.
+*/
+
+funcion sn(b: Booleano): Texto {
+    si b { retornar "si" }
+    retornar "no"
+}
+
+funcion principal(): Vacio {
+    sea o: ValorJSON = texto_a_json("{\"uno\": 1, \"dos\": [2, 2], \"tres\": {\"t\": 3}, \"cuatro\": \"4\"}")
+    sea mutable i: Entero32 = 0
+    mientras json_existe(json_clave_por_indice(o, i)) {
+        sea campo: Texto = json_extraer_texto(json_clave_por_indice(o, i))
+        escribir("campo " + texto(i) + ": " + campo + " = " + json_a_texto(json_buscar_clave(o, campo)) + "\n")
+        i = i + 1
+    }
+    escribir("campos: " + texto(i) + "\n")
+    escribir("un objeto vacio tiene campo 0: " + sn(json_existe(json_clave_por_indice(texto_a_json("{}"), 0))) + "\n")
+    salir(0)
+}

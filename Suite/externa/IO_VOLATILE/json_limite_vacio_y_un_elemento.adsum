@@ -1,0 +1,12 @@
+#español
+funcion principal(): Entero32 {
+    sea vacio: ValorJSON = texto_a_json("[]")
+    sea unitario: ValorJSON = json_append_array(vacio, texto_a_json("42"))
+    sea valor: Texto = json_a_texto(json_indice_array(unitario, 0))
+    si json_longitud_array(vacio) == 0 && json_longitud_array(unitario) == 1 && valor == "42" {
+        escribir("OK\n")
+        retornar 0
+    }
+    escribir("FALLO\n")
+    retornar 1
+}

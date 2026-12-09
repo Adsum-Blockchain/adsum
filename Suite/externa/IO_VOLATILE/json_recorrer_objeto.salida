@@ -1,0 +1,6 @@
+campo 0: uno = 1
+campo 1: dos = [2, 2]
+campo 2: tres = {"t": 3}
+campo 3: cuatro = "4"
+campos: 4
+un objeto vacio tiene campo 0: no

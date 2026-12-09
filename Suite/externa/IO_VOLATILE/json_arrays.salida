@@ -1,0 +1,5 @@
+1. longitud 3, [0]=10, [1]=20, [2]=30, [3] existe no, [-1] existe no
+2. recorrido: 10 20 30
+3. longitudes 3 4 5 6, [3]=40, [4]=cinco, [5].k[0]=6
+4. longitud 300, [299]=2093, recorridos 300, suma 313950
+5. vacio: existe si, longitud 0, [0] existe no

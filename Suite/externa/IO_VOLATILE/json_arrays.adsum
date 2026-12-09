@@ -1,0 +1,61 @@
+#español
+
+/*
+    Arrays de JSON.
+
+    1. json_longitud_array y json_indice_array sobre [10, 20, 30]; un
+       indice fuera del array (3 y -1) no existe.
+    2. json_siguiente_elemento recorre el array desde el primer elemento
+       hasta que ya no existe.
+    3. json_append_array devuelve un array NUEVO con un elemento mas; el
+       original queda como estaba. Se agregan un numero, un texto y un
+       objeto.
+    4. Un array de 300 elementos hecho con json_append_array (0, 7, 14...
+       2093): su longitud, su ultimo elemento, y la suma al recorrerlo con
+       json_siguiente_elemento. La suma es 7 * (0 + 1 + ... + 299) =
+       313950.
+    5. El array vacio.
+*/
+
+funcion sn(b: Booleano): Texto {
+    si b { retornar "si" }
+    retornar "no"
+}
+
+funcion principal(): Vacio {
+    sea l: ValorJSON = texto_a_json("[10, 20, 30]")
+    escribir("1. longitud " + texto(json_longitud_array(l)) + ", [0]=" + texto(json_extraer_entero(json_indice_array(l, 0))) + ", [1]=" + texto(json_extraer_entero(json_indice_array(l, 1))) + ", [2]=" + texto(json_extraer_entero(json_indice_array(l, 2))))
+    escribir(", [3] existe " + sn(json_existe(json_indice_array(l, 3))) + ", [-1] existe " + sn(json_existe(json_indice_array(l, 0 - 1))) + "\n")
+
+    escribir("2. recorrido:")
+    sea mutable e: ValorJSON = json_indice_array(l, 0)
+    mientras json_existe(e) {
+        escribir(" " + texto(json_extraer_entero(e)))
+        e = json_siguiente_elemento(e)
+    }
+    escribir("\n")
+
+    sea a1: ValorJSON = json_append_array(l, texto_a_json("40"))
+    sea a2: ValorJSON = json_append_array(a1, texto_a_json("\"cinco\""))
+    sea a3: ValorJSON = json_append_array(a2, texto_a_json("{\"k\": [6]}"))
+    escribir("3. longitudes " + texto(json_longitud_array(l)) + " " + texto(json_longitud_array(a1)) + " " + texto(json_longitud_array(a2)) + " " + texto(json_longitud_array(a3)))
+    escribir(", [3]=" + texto(json_extraer_entero(json_indice_array(a3, 3))) + ", [4]=" + json_extraer_texto(json_indice_array(a3, 4)) + ", [5].k[0]=" + texto(json_extraer_entero(json_indice_array(json_buscar_clave(json_indice_array(a3, 5), "k"), 0))) + "\n")
+
+    sea mutable grande: ValorJSON = texto_a_json("[]")
+    para n en 0..300 {
+        grande = json_append_array(grande, texto_a_json(texto(n * 7)))
+    }
+    sea mutable suma: Entero32 = 0
+    sea mutable cuenta: Entero32 = 0
+    e = json_indice_array(grande, 0)
+    mientras json_existe(e) {
+        suma = suma + json_extraer_entero(e)
+        cuenta = cuenta + 1
+        e = json_siguiente_elemento(e)
+    }
+    escribir("4. longitud " + texto(json_longitud_array(grande)) + ", [299]=" + texto(json_extraer_entero(json_indice_array(grande, 299))) + ", recorridos " + texto(cuenta) + ", suma " + texto(suma) + "\n")
+
+    sea vacio: ValorJSON = texto_a_json("[]")
+    escribir("5. vacio: existe " + sn(json_existe(vacio)) + ", longitud " + texto(json_longitud_array(vacio)) + ", [0] existe " + sn(json_existe(json_indice_array(vacio, 0))) + "\n")
+    salir(0)
+}

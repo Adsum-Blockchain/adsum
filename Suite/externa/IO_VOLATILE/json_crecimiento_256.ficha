@@ -1,0 +1,3 @@
+{
+  "descripcion": "Un array crece con 256 anexiones; se verifican longitud, extremos y suma de todos los elementos."
+}

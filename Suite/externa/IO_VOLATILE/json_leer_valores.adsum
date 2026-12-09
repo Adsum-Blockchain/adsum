@@ -1,0 +1,48 @@
+#español
+
+/*
+    Leer valores de un documento JSON que llega como texto.
+
+    texto_a_json lo convierte; json_buscar_clave encuentra un campo;
+    json_extraer_texto, json_extraer_entero y json_extraer_booleano sacan
+    su valor; json_es_nulo y json_existe distinguen un campo que vale null
+    de uno que no esta; json_a_texto devuelve el JSON de un valor.
+
+    El documento tiene trampas a proposito:
+      - "ver" y "version" son campos distintos;
+      - la palabra version aparece tambien como VALOR del campo "eco";
+      - "x" solo existe dentro de "dentro", no en el primer nivel;
+      - los extremos de Entero32;
+      - un texto con tildes, comillas escapadas y una barra invertida.
+
+    Lo esperado es lo que dice el documento, leido con el modulo json de
+    Python.
+*/
+
+funcion sn(b: Booleano): Texto {
+    si b { retornar "si" }
+    retornar "no"
+}
+
+funcion principal(): Vacio {
+    sea v: ValorJSON = texto_a_json("{\"nombre\": \"Adsum\", \"version\": 205, \"negativo\": -17, \"maximo\": 2147483647, \"minimo\": -2147483648, \"activo\": true, \"apagado\": false, \"nada\": null, \"dentro\": {\"x\": 1, \"y\": \"dos\"}, \"frase\": \"año ñandú \\\"cita\\\" barra \\\\ fin\", \"ver\": 7, \"eco\": \"version\"}")
+    escribir("existe el documento: " + sn(json_existe(v)) + "\n")
+    escribir("nombre: " + json_extraer_texto(json_buscar_clave(v, "nombre")) + "\n")
+    escribir("version: " + texto(json_extraer_entero(json_buscar_clave(v, "version"))) + "\n")
+    escribir("ver: " + texto(json_extraer_entero(json_buscar_clave(v, "ver"))) + "\n")
+    escribir("eco: " + json_extraer_texto(json_buscar_clave(v, "eco")) + "\n")
+    escribir("negativo: " + texto(json_extraer_entero(json_buscar_clave(v, "negativo"))) + "\n")
+    escribir("maximo: " + texto(json_extraer_entero(json_buscar_clave(v, "maximo"))) + "\n")
+    escribir("minimo: " + texto(json_extraer_entero(json_buscar_clave(v, "minimo"))) + "\n")
+    escribir("activo: " + sn(json_extraer_booleano(json_buscar_clave(v, "activo"))) + "\n")
+    escribir("apagado: " + sn(json_extraer_booleano(json_buscar_clave(v, "apagado"))) + "\n")
+    escribir("nada: existe " + sn(json_existe(json_buscar_clave(v, "nada"))) + ", es nulo " + sn(json_es_nulo(json_buscar_clave(v, "nada"))) + "\n")
+    escribir("no_esta: existe " + sn(json_existe(json_buscar_clave(v, "no_esta"))) + ", es nulo " + sn(json_es_nulo(json_buscar_clave(v, "no_esta"))) + "\n")
+    escribir("x en el primer nivel: existe " + sn(json_existe(json_buscar_clave(v, "x"))) + "\n")
+    sea dentro: ValorJSON = json_buscar_clave(v, "dentro")
+    escribir("dentro.x: " + texto(json_extraer_entero(json_buscar_clave(dentro, "x"))) + "\n")
+    escribir("dentro.y: " + json_extraer_texto(json_buscar_clave(dentro, "y")) + "\n")
+    escribir("dentro como JSON: " + json_a_texto(dentro) + "\n")
+    escribir("frase: " + json_extraer_texto(json_buscar_clave(v, "frase")) + "\n")
+    salir(0)
+}

@@ -1,0 +1,18 @@
+#español
+
+/*
+    En JSON un caracter se puede escribir con su codigo: \u00f1 es la
+    enie (RFC 8259, seccion 7). json_extraer_texto tiene que devolver el
+    caracter, en UTF-8, igual que hace con \t o con \".
+
+    Lo esperado es lo que lee el modulo json de Python.
+*/
+
+funcion principal(): Vacio {
+    sea v: ValorJSON = texto_a_json("{\"letra\": \"\\u00f1\", \"palabra\": \"ca\\u00f1\\u00f3n\", \"euro\": \"\\u20ac\", \"tab\": \"a\\tb\"}")
+    escribir("letra: " + json_extraer_texto(json_buscar_clave(v, "letra")) + "\n")
+    escribir("palabra: " + json_extraer_texto(json_buscar_clave(v, "palabra")) + "\n")
+    escribir("euro: " + json_extraer_texto(json_buscar_clave(v, "euro")) + "\n")
+    escribir("tab: " + json_extraer_texto(json_buscar_clave(v, "tab")) + "\n")
+    salir(0)
+}

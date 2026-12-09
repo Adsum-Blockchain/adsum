@@ -1,0 +1,24 @@
+#español
+
+/*
+    Cinco textos con las llaves y corchetes bien cerrados que NO son JSON
+    segun el RFC 8259: un campo sin valor, un campo sin dos puntos, una
+    coma al final, comillas simples y dos comas seguidas.
+
+    El modulo json de Python los rechaza los cinco. texto_a_json tampoco
+    debe dar un valor para ellos.
+*/
+
+funcion sn(b: Booleano): Texto {
+    si b { retornar "si" }
+    retornar "no"
+}
+
+funcion principal(): Vacio {
+    escribir("campo sin valor: existe " + sn(json_existe(texto_a_json("{\"a\": }"))) + "\n")
+    escribir("campo sin dos puntos: existe " + sn(json_existe(texto_a_json("{\"a\" 1}"))) + "\n")
+    escribir("coma al final: existe " + sn(json_existe(texto_a_json("{\"a\": 1,}"))) + "\n")
+    escribir("comillas simples: existe " + sn(json_existe(texto_a_json("{'a': 1}"))) + "\n")
+    escribir("dos comas seguidas: existe " + sn(json_existe(texto_a_json("[1,,2]"))) + "\n")
+    salir(0)
+}
