@@ -1,0 +1,1 @@
+QPU IBM Heron (OpenQASM 3, chip de prueba en línea de 5 qubit)
