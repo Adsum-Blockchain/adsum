@@ -1,0 +1,12 @@
+bloque firmado: 132 bytes, igual a la referencia si
+baliza firmada de radio 2: 128 bytes, igual a la referencia si
+baliza firmada de radio 0: 128 bytes, igual a la referencia si
+baliza firmada de radio 200: 128 bytes, igual a la referencia si
+fragmento 0 de 3, 3000 bytes por WIFI: 1096 bytes, igual a la referencia si
+fragmento 2 de 3, 3000 bytes por WIFI: 1096 bytes, igual a la referencia si
+fragmento 0 de 3, 300 bytes por LORA: 196 bytes, igual a la referencia si
+fragmento 2 de 3, 300 bytes por LORA: 196 bytes, igual a la referencia si
+secuencia 3 de un mensaje de 3 fragmentos: 0
+mensaje que no cabe en 256 fragmentos de LORA: 0
+secuencia 4 de un mensaje de 3 fragmentos: 0
+secuencia 65535 de un mensaje de 3 fragmentos: 0

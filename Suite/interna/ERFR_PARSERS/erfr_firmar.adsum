@@ -1,0 +1,76 @@
+#español
+
+/*
+    Lo esperado no sale de Adsum: cada paquete de referencia de la carpeta
+    datos/ lo construyo ERFR/protocol_spec.py (header_bytes, fragmentar,
+    ack_selectivo...) y, si va firmado, un Ed25519 escrito aparte segun el
+    RFC 8032. igual(a, b, n) dice si los n primeros bytes de dos textos son
+    los mismos (compara su SHA-256).
+
+    La configuracion es la de ERFR/erfr.conf tal como se distribuye:
+    contexto CASA (TTL maximo 8), medio WIFI. El nodo usa la clave privada
+    del vector 1 del RFC 8032; su identificador es SHA-256(clave publica)
+    [0:2] = 65057.
+
+    1. erfr_firmar_bloque(datos, longitud, clave, flujo): un BLOCK COMPLETO
+       con la carga detras, firmado sobre vista_firmada (seccion 7). Su TTL
+       no lo pone el programa: es ttl_para del contexto (8 en CASA).
+    2. erfr_firmar_baliza(radio, clave): una baliza COMPLETO de 128 bytes
+       con la clave publica como carga y TTL ttl_de_radio (2, 1 y 8).
+    3. erfr_firmar_fragmento(datos, longitud, clave, flujo, mensaje,
+       secuencia): cada fragmento es el que da fragmentar() (seccion 10),
+       firmado. 3000 bytes por WIFI son 3 fragmentos; 300 por LORA, 3.
+    4. Una secuencia que no existe (3, 4 o 65535), o un mensaje que no cabe en 256
+       fragmentos, no produce paquete: devuelve 0.
+
+    Ed25519 es determinista: la misma clave y los mismos bytes dan siempre
+    la misma firma, asi que el paquete firmado se compara entero.
+*/
+
+funcion sn(b: Booleano): Texto {
+    si b { retornar "si" }
+    retornar "no"
+}
+
+funcion igual(a: Texto, b: Texto, n: Entero32): Texto {
+    peligroso {
+        si comparar_texto(texto(sha256_nativo(a, n)), texto(sha256_nativo(b, n))) == 1 { retornar "si" }
+    }
+    retornar "no"
+}
+
+funcion principal(): Vacio {
+    erfr_escribir_id_nodo(65057)
+    sea k: ClavePrivada = hex_a_clave_privada("9d61b19deffd5a60ba844af492ec2cc44449c5697b326919703bac031cae7f60")
+    peligroso {
+        sea nb: Entero32 = erfr_firmar_bloque("Adsum ERFR: bloque publico de prueba", 36, k, 7)
+        escribir("bloque firmado: " + texto(nb) + " bytes, igual a la referencia " + igual(erfr_buffer_tx(), leer_archivo("bloque.bin"), 132) + "\n")
+        sea z2: Entero32 = erfr_firmar_baliza(2, k)
+        escribir("baliza firmada de radio 2: " + texto(z2) + " bytes, igual a la referencia " + igual(erfr_buffer_tx(), leer_archivo("baliza_radio2.bin"), 128) + "\n")
+        sea z0: Entero32 = erfr_firmar_baliza(0, k)
+        escribir("baliza firmada de radio 0: " + texto(z0) + " bytes, igual a la referencia " + igual(erfr_buffer_tx(), leer_archivo("baliza_radio0.bin"), 128) + "\n")
+        sea z200: Entero32 = erfr_firmar_baliza(200, k)
+        escribir("baliza firmada de radio 200: " + texto(z200) + " bytes, igual a la referencia " + igual(erfr_buffer_tx(), leer_archivo("baliza_radio200.bin"), 128) + "\n")
+        sea m: Texto = leer_archivo("mensaje.bin")
+        erfr_escribir_medio(3)
+        sea f30: Entero32 = erfr_firmar_fragmento(m, 3000, k, 7, 168496141, 0)
+        escribir("fragmento 0 de 3, 3000 bytes por WIFI: " + texto(f30) + " bytes, igual a la referencia " + igual(erfr_buffer_tx(), leer_archivo("fragmento_wifi_0.bin"), 1096) + "\n")
+        erfr_escribir_medio(3)
+        sea f32: Entero32 = erfr_firmar_fragmento(m, 3000, k, 7, 168496141, 2)
+        escribir("fragmento 2 de 3, 3000 bytes por WIFI: " + texto(f32) + " bytes, igual a la referencia " + igual(erfr_buffer_tx(), leer_archivo("fragmento_wifi_2.bin"), 1096) + "\n")
+        erfr_escribir_medio(0)
+        sea f00: Entero32 = erfr_firmar_fragmento(m, 300, k, 7, 168496141, 0)
+        escribir("fragmento 0 de 3, 300 bytes por LORA: " + texto(f00) + " bytes, igual a la referencia " + igual(erfr_buffer_tx(), leer_archivo("fragmento_lora_0.bin"), 196) + "\n")
+        erfr_escribir_medio(0)
+        sea f02: Entero32 = erfr_firmar_fragmento(m, 300, k, 7, 168496141, 2)
+        escribir("fragmento 2 de 3, 300 bytes por LORA: " + texto(f02) + " bytes, igual a la referencia " + igual(erfr_buffer_tx(), leer_archivo("fragmento_lora_2.bin"), 196) + "\n")
+        erfr_escribir_medio(3)
+        escribir("secuencia 3 de un mensaje de 3 fragmentos: " + texto(erfr_firmar_fragmento(m, 3000, k, 7, 168496141, 3)) + "\n")
+        erfr_escribir_medio(0)
+        escribir("mensaje que no cabe en 256 fragmentos de LORA: " + texto(erfr_firmar_fragmento(m, 32257, k, 7, 168496141, 0)) + "\n")
+        erfr_escribir_medio(3)
+        escribir("secuencia 4 de un mensaje de 3 fragmentos: " + texto(erfr_firmar_fragmento(m, 3000, k, 7, 168496141, 4)) + "\n")
+        escribir("secuencia 65535 de un mensaje de 3 fragmentos: " + texto(erfr_firmar_fragmento(m, 3000, k, 7, 168496141, 65535)) + "\n")
+    }
+    salir(0)
+}

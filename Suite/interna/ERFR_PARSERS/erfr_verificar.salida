@@ -1,0 +1,18 @@
+el paquete integro: 1
+el TTL bajado en un salto (hueco de la firma): 1
+contexto y medio cambiados (hueco de la firma): 1
+un byte de la carga: 0
+el TTL inicial: 0
+el origen: 0
+un byte de la firma: 0
+un byte menos: 0
+un byte mas: 0
+con otra clave publica: 0
+un MSG firmado (MSG no se firma): 0
+TTL actual 6 con TTL inicial 4: 0
+baliza integra: 1
+baliza con un origen que no es el de su clave: 0
+baliza firmada por otra clave: 0
+baliza con 33 bytes de carga: 0
+un BLOCK con una clave como carga: 0
+baliza con un byte de la clave cambiado: 0

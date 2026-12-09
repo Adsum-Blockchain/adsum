@@ -1,0 +1,20 @@
+{
+    "descripcion": "ERFR: la firma verifica con los huecos cambiados y se rechaza cualquier otro cambio, también en balizas",
+    "archivos": {
+        "integro.bin": "datos/erfr_verificar_integro.bin",
+        "ttl_bajado.bin": "datos/erfr_verificar_ttl_bajado.bin",
+        "contexto_medio.bin": "datos/erfr_verificar_contexto_medio.bin",
+        "carga.bin": "datos/erfr_verificar_carga.bin",
+        "ttl_inicial.bin": "datos/erfr_verificar_ttl_inicial.bin",
+        "origen.bin": "datos/erfr_verificar_origen.bin",
+        "firma.bin": "datos/erfr_verificar_firma.bin",
+        "msg.bin": "datos/erfr_verificar_msg.bin",
+        "ttl_subido.bin": "datos/erfr_verificar_ttl_subido.bin",
+        "baliza.bin": "datos/erfr_verificar_baliza.bin",
+        "baliza_origen.bin": "datos/erfr_verificar_baliza_origen.bin",
+        "baliza_otra_clave.bin": "datos/erfr_verificar_baliza_otra_clave.bin",
+        "baliza_33.bin": "datos/erfr_verificar_baliza_33.bin",
+        "bloque_con_clave.bin": "datos/erfr_verificar_bloque_con_clave.bin",
+        "baliza_clave.bin": "datos/erfr_verificar_baliza_clave.bin"
+    }
+}

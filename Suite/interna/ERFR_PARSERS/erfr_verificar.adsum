@@ -1,0 +1,52 @@
+#español
+
+/*
+    Lo esperado no sale de Adsum: cada paquete de referencia de la carpeta
+    datos/ lo construyo ERFR/protocol_spec.py (header_bytes, fragmentar,
+    ack_selectivo...) y, si va firmado, un Ed25519 escrito aparte segun el
+    RFC 8032. igual(a, b, n) dice si los n primeros bytes de dos textos son
+    los mismos (compara su SHA-256).
+
+    La configuracion es la de ERFR/erfr.conf tal como se distribuye:
+    contexto CASA (TTL maximo 8), medio WIFI. El nodo usa la clave privada
+    del vector 1 del RFC 8032; su identificador es SHA-256(clave publica)
+    [0:2] = 65057.
+
+    erfr_verificar(paquete, longitud, clave) da 1 solo si la firma Ed25519
+    verifica sobre vista_firmada (seccion 7): el contexto, el medio y el
+    TTL actual pueden cambiar en cada salto (son los huecos de la firma);
+    cualquier otro byte, la longitud o la clave no. Tambien rechaza un MSG
+    (no lleva firma) y un TTL actual mayor que el inicial (seccion 8,
+    regla 3).
+
+    erfr_verificar_baliza(paquete, longitud) verifica con la clave que la
+    baliza trae como carga, y exige que el origen sea SHA-256(clave)[0:2].
+
+    Cada paquete de datos/ lo firmo la referencia; los alterados cambian un
+    solo bit.
+*/
+
+
+funcion principal(): Vacio {
+    peligroso {
+        escribir("el paquete integro: " + texto(erfr_verificar(leer_archivo("integro.bin"), 132, hex_a_clave_publica("d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a"))) + "\n")
+        escribir("el TTL bajado en un salto (hueco de la firma): " + texto(erfr_verificar(leer_archivo("ttl_bajado.bin"), 132, hex_a_clave_publica("d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a"))) + "\n")
+        escribir("contexto y medio cambiados (hueco de la firma): " + texto(erfr_verificar(leer_archivo("contexto_medio.bin"), 132, hex_a_clave_publica("d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a"))) + "\n")
+        escribir("un byte de la carga: " + texto(erfr_verificar(leer_archivo("carga.bin"), 132, hex_a_clave_publica("d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a"))) + "\n")
+        escribir("el TTL inicial: " + texto(erfr_verificar(leer_archivo("ttl_inicial.bin"), 132, hex_a_clave_publica("d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a"))) + "\n")
+        escribir("el origen: " + texto(erfr_verificar(leer_archivo("origen.bin"), 132, hex_a_clave_publica("d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a"))) + "\n")
+        escribir("un byte de la firma: " + texto(erfr_verificar(leer_archivo("firma.bin"), 132, hex_a_clave_publica("d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a"))) + "\n")
+        escribir("un byte menos: " + texto(erfr_verificar(leer_archivo("integro.bin"), 131, hex_a_clave_publica("d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a"))) + "\n")
+        escribir("un byte mas: " + texto(erfr_verificar(leer_archivo("integro.bin"), 133, hex_a_clave_publica("d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a"))) + "\n")
+        escribir("con otra clave publica: " + texto(erfr_verificar(leer_archivo("integro.bin"), 132, hex_a_clave_publica("03a107bff3ce10be1d70dd18e74bc09967e4d6309ba50d5f1ddc8664125531b8"))) + "\n")
+        escribir("un MSG firmado (MSG no se firma): " + texto(erfr_verificar(leer_archivo("msg.bin"), 132, hex_a_clave_publica("d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a"))) + "\n")
+        escribir("TTL actual 6 con TTL inicial 4: " + texto(erfr_verificar(leer_archivo("ttl_subido.bin"), 132, hex_a_clave_publica("d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a"))) + "\n")
+        escribir("baliza integra: " + texto(erfr_verificar_baliza(leer_archivo("baliza.bin"), 128)) + "\n")
+        escribir("baliza con un origen que no es el de su clave: " + texto(erfr_verificar_baliza(leer_archivo("baliza_origen.bin"), 128)) + "\n")
+        escribir("baliza firmada por otra clave: " + texto(erfr_verificar_baliza(leer_archivo("baliza_otra_clave.bin"), 128)) + "\n")
+        escribir("baliza con 33 bytes de carga: " + texto(erfr_verificar_baliza(leer_archivo("baliza_33.bin"), 129)) + "\n")
+        escribir("un BLOCK con una clave como carga: " + texto(erfr_verificar_baliza(leer_archivo("bloque_con_clave.bin"), 128)) + "\n")
+        escribir("baliza con un byte de la clave cambiado: " + texto(erfr_verificar_baliza(leer_archivo("baliza_clave.bin"), 128)) + "\n")
+    }
+    salir(0)
+}

@@ -1,0 +1,14 @@
+{
+    "descripcion": "ERFR: bloque, baliza y fragmentos firmados iguales byte a byte a protocol_spec con Ed25519",
+    "archivos": {
+        "bloque.bin": "datos/erfr_firmar_bloque.bin",
+        "baliza_radio2.bin": "datos/erfr_firmar_baliza_radio2.bin",
+        "baliza_radio0.bin": "datos/erfr_firmar_baliza_radio0.bin",
+        "baliza_radio200.bin": "datos/erfr_firmar_baliza_radio200.bin",
+        "mensaje.bin": "datos/erfr_firmar_mensaje.bin",
+        "fragmento_wifi_0.bin": "datos/erfr_firmar_fragmento_wifi_0.bin",
+        "fragmento_wifi_2.bin": "datos/erfr_firmar_fragmento_wifi_2.bin",
+        "fragmento_lora_0.bin": "datos/erfr_firmar_fragmento_lora_0.bin",
+        "fragmento_lora_2.bin": "datos/erfr_firmar_fragmento_lora_2.bin"
+    }
+}
