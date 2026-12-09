@@ -1,0 +1,25 @@
+#español
+
+/*
+    leer_clave_privada(): lee de la entrada estandar una clave privada
+    escrita en hexadecimal (64 caracteres) y la deja en el arena de claves
+    privadas. Al terminar de leer escribe un salto de linea, porque en una
+    terminal la clave se teclea sin eco: por eso la salida empieza con una
+    linea vacia.
+
+    La ficha le entrega 64 caracteres donde el ultimo no es hexadecimal
+    (una g). No hay clave: sale vacia, no ocupa el arena, no deriva, no
+    firma, y el programa lo avisa una vez por la salida de error.
+*/
+
+funcion principal(): Vacio {
+    sea k: ClavePrivada = leer_clave_privada()
+    escribir("clave valida: " + texto(es_valida(k)) + "\n")
+    escribir("bytes en el arena de claves privadas: " + texto(arena_pico(7)) + "\n")
+    sea p: ClavePublica = derivar_clave_publica(k)
+    escribir("clave publica: " + texto(p) + "\n")
+    sea f: Firma = firmar("", 0, k)
+    escribir("firma del mensaje vacio: " + texto(f) + "\n")
+    escribir("la firma verifica con la clave publica del RFC: " + texto(verificar_firma("", 0, f, hex_a_clave_publica("d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a"))) + "\n")
+    salir(0)
+}

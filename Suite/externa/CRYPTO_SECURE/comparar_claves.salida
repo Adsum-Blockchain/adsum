@@ -1,0 +1,5 @@
+1. la misma clave escrita dos veces: 1 1 1
+2. un bit distinto al principio, en el medio y al final: 0 0 0
+3. claves distintas, en los dos sentidos: 0 0 0 0 0 0
+4. la derivada contra la publicada: 1 1 1
+5. la derivada contra la de otra clave: 0 0 0

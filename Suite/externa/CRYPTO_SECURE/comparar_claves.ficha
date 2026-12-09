@@ -1,0 +1,3 @@
+{
+    "descripcion": "comparar_claves: 1 sólo si las dos claves públicas son idénticas, con las claves del RFC 8032"
+}

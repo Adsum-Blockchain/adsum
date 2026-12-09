@@ -1,0 +1,4 @@
+{
+    "descripcion": "leer_clave_privada: la clave tecleada es la del RFC 8032 y con ella deriva y firma lo que publica el RFC",
+    "entrada": "9d61b19deffd5a60ba844af492ec2cc44449c5697b326919703bac031cae7f60\n"
+}

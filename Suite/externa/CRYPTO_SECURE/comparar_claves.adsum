@@ -1,0 +1,42 @@
+#español
+
+/*
+    comparar_claves(a, b): 1 si las dos claves publicas son la misma, 0 si no.
+
+    Las claves son las de los tres primeros vectores del RFC 8032, seccion
+    7.1. Cada linea dice que se compara y lo que tiene que dar.
+
+    1. Una clave con ella misma, escrita dos veces.
+    2. Claves que difieren en un solo bit: en el primer byte, en uno del
+       medio y en el ultimo.
+    3. Las tres claves del RFC entre si, en los dos sentidos.
+    4. La clave que se deriva de cada clave privada del RFC contra la clave
+       publica que el RFC publica para ella.
+    5. La derivada de una clave privada contra la publica de otra.
+*/
+
+funcion principal(): Vacio {
+    sea a1: ClavePublica = hex_a_clave_publica("d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a")
+    sea a2: ClavePublica = hex_a_clave_publica("3d4017c3e843895a92b70aa74d1b7ebc9c982ccf2ec4968cc0cd55f12af4660c")
+    sea a3: ClavePublica = hex_a_clave_publica("fc51cd8e6218a1a38da47ed00230f0580816ed13ba3303ac5deb911548908025")
+
+    sea otra: ClavePublica = hex_a_clave_publica("d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a")
+    escribir("1. la misma clave escrita dos veces: " + texto(comparar_claves(a1, otra)) + " " + texto(comparar_claves(otra, a1)) + " " + texto(comparar_claves(a1, a1)) + "\n")
+
+    sea primero: ClavePublica = hex_a_clave_publica("d65a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a")
+    sea medio: ClavePublica = hex_a_clave_publica("d75a980182b10ab7d54bfed3c964073a1ee172f3daa62325af021a68f707511a")
+    sea ultimo: ClavePublica = hex_a_clave_publica("d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511b")
+    escribir("2. un bit distinto al principio, en el medio y al final: " + texto(comparar_claves(a1, primero)) + " " + texto(comparar_claves(a1, medio)) + " " + texto(comparar_claves(a1, ultimo)) + "\n")
+
+    escribir("3. claves distintas, en los dos sentidos: " + texto(comparar_claves(a1, a2)) + " " + texto(comparar_claves(a2, a1)) + " " + texto(comparar_claves(a2, a3)) + " " + texto(comparar_claves(a3, a2)) + " " + texto(comparar_claves(a1, a3)) + " " + texto(comparar_claves(a3, a1)) + "\n")
+
+    sea k1: ClavePrivada = hex_a_clave_privada("9d61b19deffd5a60ba844af492ec2cc44449c5697b326919703bac031cae7f60")
+    sea k2: ClavePrivada = hex_a_clave_privada("4ccd089b28ff96da9db6c346ec114e0f5b8a319f35aba624da8cf6ed4fb8a6fb")
+    sea k3: ClavePrivada = hex_a_clave_privada("c5aa8df43f9f837bedb7442f31dcb7b166d38535076f094b85ce3a2e0b4458f7")
+    sea p1: ClavePublica = derivar_clave_publica(k1)
+    sea p2: ClavePublica = derivar_clave_publica(k2)
+    sea p3: ClavePublica = derivar_clave_publica(k3)
+    escribir("4. la derivada contra la publicada: " + texto(comparar_claves(p1, a1)) + " " + texto(comparar_claves(p2, a2)) + " " + texto(comparar_claves(p3, a3)) + "\n")
+    escribir("5. la derivada contra la de otra clave: " + texto(comparar_claves(p1, a2)) + " " + texto(comparar_claves(p2, a3)) + " " + texto(comparar_claves(p3, a1)) + "\n")
+    salir(0)
+}
